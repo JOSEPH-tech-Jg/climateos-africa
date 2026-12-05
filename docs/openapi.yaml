@@ -1,0 +1,1609 @@
+openapi: 3.1.0
+info:
+  title: ClimateOS Africa API
+  version: 0.1.0
+  description: |
+    ClimateOS Africa API for climate resilience, food security, and agricultural commerce.
+    Authentication via Azure AD / Entra ID OAuth2.
+servers:
+  - url: https://api.climateos.example/v1
+    description: Production API
+  - url: http://localhost:3001/v1
+    description: Local development API
+security:
+  - bearerAuth: []
+tags:
+  - name: System
+  - name: ClimatePulse
+  - name: ClimateShield
+  - name: ClimateFinance
+  - name: ClimateCarbon
+  - name: ClimateMarket
+  - name: ClimateLivestock
+  - name: ClimateInsurance
+  - name: ClimateLogistics
+  - name: ClimateWater
+  - name: ClimateGov
+  - name: ClimateCommunity
+  - name: ClimateAI
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      security: []
+      summary: Liveness probe
+      responses:
+        "200":
+          description: Service is running
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string }
+                  service: { type: string }
+
+  /climatepulse/observations:
+    get:
+      tags: [ClimatePulse]
+      summary: List climate observations
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: variable
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of observations
+
+    post:
+      tags: [ClimatePulse]
+      summary: Create observation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                source: { type: string }
+                variable: { type: string }
+                value: { type: number }
+                unit: { type: string }
+                observedAt: { type: string }
+      responses:
+        "201":
+          description: Observation created
+
+  /climatepulse/predictions:
+    get:
+      tags: [ClimatePulse]
+      summary: List predictions
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of predictions
+
+    post:
+      tags: [ClimatePulse]
+      summary: Create prediction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Prediction created
+
+  /climatepulse/alerts:
+    get:
+      tags: [ClimatePulse]
+      summary: List alerts
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of alerts
+
+    post:
+      tags: [ClimatePulse]
+      summary: Create alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Alert created
+
+  /climateshield/farms:
+    get:
+      tags: [ClimateShield]
+      summary: List farms
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of farms
+
+    post:
+      tags: [ClimateShield]
+      summary: Create farm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Farm created
+
+  /climateshield/fields:
+    get:
+      tags: [ClimateShield]
+      summary: List fields
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of fields
+
+    post:
+      tags: [ClimateShield]
+      summary: Create field
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Field created
+
+  /climateshield/advisories:
+    get:
+      tags: [ClimateShield]
+      summary: List advisories
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of advisories
+
+    post:
+      tags: [ClimateShield]
+      summary: Create advisory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Advisory created
+
+  /climateshield/credit-score/{farmerId}:
+    get:
+      tags: [ClimateShield]
+      summary: Get credit score
+      parameters:
+        - in: path
+          name: farmerId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Credit score
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  score: { type: number }
+                  band: { type: string }
+                  factors: { type: array }
+
+  /climatefinance/loans:
+    get:
+      tags: [ClimateFinance]
+      summary: List loans
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of loans
+
+    post:
+      tags: [ClimateFinance]
+      summary: Create loan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Loan created
+
+  /climatefinance/policies:
+    get:
+      tags: [ClimateFinance]
+      summary: List insurance policies
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of policies
+
+    post:
+      tags: [ClimateFinance]
+      summary: Create policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Policy created
+
+  /climatefinance/claims:
+    get:
+      tags: [ClimateFinance]
+      summary: List claims
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of claims
+
+    post:
+      tags: [ClimateFinance]
+      summary: Create claim
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Claim created
+
+  /climatecarbon/projects:
+    get:
+      tags: [ClimateCarbon]
+      summary: List carbon projects
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of projects
+
+    post:
+      tags: [ClimateCarbon]
+      summary: Create project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Project created
+
+  /climatecarbon/measurements:
+    get:
+      tags: [ClimateCarbon]
+      summary: List carbon measurements
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: projectId
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of measurements
+
+    post:
+      tags: [ClimateCarbon]
+      summary: Record measurement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Measurement created
+
+  /climatemarket/listings:
+    get:
+      tags: [ClimateMarket]
+      summary: List market listings
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of listings
+
+    post:
+      tags: [ClimateMarket]
+      summary: Create listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Listing created
+
+  /climatemarket/orders:
+    get:
+      tags: [ClimateMarket]
+      summary: List orders
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of orders
+
+    post:
+      tags: [ClimateMarket]
+      summary: Create order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Order created
+
+  /climatelivestock/animals:
+    get:
+      tags: [ClimateLivestock]
+      summary: List animals
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of animals
+
+    post:
+      tags: [ClimateLivestock]
+      summary: Create animal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Animal created
+
+  /climatelivestock/herds:
+    get:
+      tags: [ClimateLivestock]
+      summary: List herds
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of herds
+
+    post:
+      tags: [ClimateLivestock]
+      summary: Create herd
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Herd created
+
+  /climateinsurance/crop-policies:
+    get:
+      tags: [ClimateInsurance]
+      summary: List crop insurance policies
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of crop policies
+
+    post:
+      tags: [ClimateInsurance]
+      summary: Create crop insurance policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Policy created
+
+  /climateinsurance/livestock-policies:
+    get:
+      tags: [ClimateInsurance]
+      summary: List livestock insurance policies
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of livestock policies
+
+    post:
+      tags: [ClimateInsurance]
+      summary: Create livestock insurance policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Policy created
+
+  /climateinsurance/property-policies:
+    get:
+      tags: [ClimateInsurance]
+      summary: List property insurance policies
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of property policies
+
+    post:
+      tags: [ClimateInsurance]
+      summary: Create property insurance policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Policy created
+
+  /climateinsurance/claims:
+    get:
+      tags: [ClimateInsurance]
+      summary: List insurance claims
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of claims
+
+    post:
+      tags: [ClimateInsurance]
+      summary: Create insurance claim
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Claim created
+
+  /climatelogistics/truck-bookings:
+    get:
+      tags: [ClimateLogistics]
+      summary: List truck bookings
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of truck bookings
+
+    post:
+      tags: [ClimateLogistics]
+      summary: Create truck booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Booking created
+
+  /climatelogistics/warehouse-bookings:
+    get:
+      tags: [ClimateLogistics]
+      summary: List warehouse bookings
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of warehouse bookings
+
+    post:
+      tags: [ClimateLogistics]
+      summary: Create warehouse booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Booking created
+
+  /climatelogistics/cold-storage-bookings:
+    get:
+      tags: [ClimateLogistics]
+      summary: List cold storage bookings
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of cold storage bookings
+
+    post:
+      tags: [ClimateLogistics]
+      summary: Create cold storage booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Booking created
+
+  /climatelogistics/delivery-schedules:
+    get:
+      tags: [ClimateLogistics]
+      summary: List delivery schedules
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of delivery schedules
+
+    post:
+      tags: [ClimateLogistics]
+      summary: Create delivery schedule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Schedule created
+
+  /climatelogistics/delivery-tracking:
+    get:
+      tags: [ClimateLogistics]
+      summary: List delivery tracking
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of delivery tracking
+
+    post:
+      tags: [ClimateLogistics]
+      summary: Track delivery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Tracking created
+
+  /climatewater/river-monitoring:
+    get:
+      tags: [ClimateWater]
+      summary: List river monitoring data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of river monitoring data
+
+    post:
+      tags: [ClimateWater]
+      summary: Record river monitoring
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Record created
+
+  /climatewater/dam-monitoring:
+    get:
+      tags: [ClimateWater]
+      summary: List dam monitoring data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of dam monitoring data
+
+    post:
+      tags: [ClimateWater]
+      summary: Record dam monitoring
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Record created
+
+  /climatewater/borehole-monitoring:
+    get:
+      tags: [ClimateWater]
+      summary: List borehole monitoring data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of borehole monitoring data
+
+    post:
+      tags: [ClimateWater]
+      summary: Record borehole monitoring
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Record created
+
+  /climatewater/reservoir-monitoring:
+    get:
+      tags: [ClimateWater]
+      summary: List reservoir monitoring data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of reservoir monitoring data
+
+    post:
+      tags: [ClimateWater]
+      summary: Record reservoir monitoring
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Record created
+
+  /climatewater/irrigation:
+    get:
+      tags: [ClimateWater]
+      summary: List irrigation records
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of irrigation records
+
+    post:
+      tags: [ClimateWater]
+      summary: Record irrigation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Record created
+
+  /climatewater/allocations:
+    get:
+      tags: [ClimateWater]
+      summary: List water allocations
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of water allocations
+
+    post:
+      tags: [ClimateWater]
+      summary: Allocate water
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Allocation created
+
+  /climatewater/risk-analyses:
+    get:
+      tags: [ClimateWater]
+      summary: List water risk analyses
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of risk analyses
+
+    post:
+      tags: [ClimateWater]
+      summary: Analyze water risk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Analysis created
+
+  /climatewater/shortage-predictions:
+    get:
+      tags: [ClimateWater]
+      summary: List water shortage predictions
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of predictions
+
+    post:
+      tags: [ClimateWater]
+      summary: Predict water shortage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Prediction created
+
+  /climatewater/demand-forecasts:
+    get:
+      tags: [ClimateWater]
+      summary: List water demand forecasts
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of forecasts
+
+    post:
+      tags: [ClimateWater]
+      summary: Forecast water demand
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Forecast created
+
+  /climategov/national/food-security:
+    get:
+      tags: [ClimateGov]
+      summary: List national food security data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of food security data
+
+    post:
+      tags: [ClimateGov]
+      summary: Create national food security data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Data created
+
+  /climategov/national/climate:
+    get:
+      tags: [ClimateGov]
+      summary: List national climate data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of climate data
+
+    post:
+      tags: [ClimateGov]
+      summary: Create national climate data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Data created
+
+  /climategov/national/risk:
+    get:
+      tags: [ClimateGov]
+      summary: List national risk data
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of risk data
+
+    post:
+      tags: [ClimateGov]
+      summary: Create national risk data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Data created
+
+  /climategov/county/climate-score:
+    get:
+      tags: [ClimateGov]
+      summary: List county climate scores
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of climate scores
+
+    post:
+      tags: [ClimateGov]
+      summary: Create county climate score
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Score created
+
+  /climategov/county/food-security:
+    get:
+      tags: [ClimateGov]
+      summary: List county food security scores
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of food security scores
+
+    post:
+      tags: [ClimateGov]
+      summary: Create county food security score
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Score created
+
+  /climategov/county/resilience-score:
+    get:
+      tags: [ClimateGov]
+      summary: List county resilience scores
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of resilience scores
+
+    post:
+      tags: [ClimateGov]
+      summary: Create county resilience score
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Score created
+
+  /climategov/emergency-plans:
+    get:
+      tags: [ClimateGov]
+      summary: List emergency plans
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of emergency plans
+
+    post:
+      tags: [ClimateGov]
+      summary: Create emergency plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Plan created
+
+  /climategov/resource-allocations:
+    get:
+      tags: [ClimateGov]
+      summary: List resource allocations
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of allocations
+
+    post:
+      tags: [ClimateGov]
+      summary: Allocate resources
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Allocation created
+
+  /climategov/humanitarian-targets:
+    get:
+      tags: [ClimateGov]
+      summary: List humanitarian targets
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of targets
+
+    post:
+      tags: [ClimateGov]
+      summary: Target humanitarian
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Target created
+
+  /climategov/policy-simulations:
+    get:
+      tags: [ClimateGov]
+      summary: List policy simulations
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of simulations
+
+    post:
+      tags: [ClimateGov]
+      summary: Simulate policy
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Simulation created
+
+  /climategov/economic-impact-forecasts:
+    get:
+      tags: [ClimateGov]
+      summary: List economic impact forecasts
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of forecasts
+
+    post:
+      tags: [ClimateGov]
+      summary: Forecast economic impact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Forecast created
+
+  /climategov/adaptation-plans:
+    get:
+      tags: [ClimateGov]
+      summary: List adaptation plans
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of adaptation plans
+
+    post:
+      tags: [ClimateGov]
+      summary: Create adaptation plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Plan created
+
+  /climatecommunity/cooperatives:
+    get:
+      tags: [ClimateCommunity]
+      summary: List cooperatives
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of cooperatives
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create cooperative
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Cooperative created
+
+  /climatecommunity/group-financing:
+    get:
+      tags: [ClimateCommunity]
+      summary: List group financing
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of financing
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create group financing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Financing created
+
+  /climatecommunity/group-insurance:
+    get:
+      tags: [ClimateCommunity]
+      summary: List group insurance
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of insurance
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create group insurance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Insurance created
+
+  /climatecommunity/courses:
+    get:
+      tags: [ClimateCommunity]
+      summary: List courses
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of courses
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Course created
+
+  /climatecommunity/certifications:
+    get:
+      tags: [ClimateCommunity]
+      summary: List certifications
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of certifications
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create certification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Certification created
+
+  /climatecommunity/enrollments:
+    get:
+      tags: [ClimateCommunity]
+      summary: List enrollments
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of enrollments
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create enrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Enrollment created
+
+  /climatecommunity/discussions:
+    get:
+      tags: [ClimateCommunity]
+      summary: List discussions
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of discussions
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create discussion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Discussion created
+
+  /climatecommunity/expert-panels:
+    get:
+      tags: [ClimateCommunity]
+      summary: List expert panels
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of panels
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create expert panel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Panel created
+
+  /climatecommunity/expert-advice:
+    get:
+      tags: [ClimateCommunity]
+      summary: List expert advice
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of advice
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create expert advice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Advice created
+
+  /climatecommunity/green-jobs:
+    get:
+      tags: [ClimateCommunity]
+      summary: List green jobs
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of jobs
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create green job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Job created
+
+  /climatecommunity/climate-jobs:
+    get:
+      tags: [ClimateCommunity]
+      summary: List climate jobs
+      parameters:
+        - in: query
+          name: tenantId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Page of jobs
+
+    post:
+      tags: [ClimateCommunity]
+      summary: Create climate job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Job created
+
+  /ai/models:
+    get:
+      tags: [ClimateAI]
+      summary: List AI models
+      responses:
+        "200":
+          description: List of models
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  models:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name: { type: string }
+                        version: { type: string }
+                        type: { type: string }
+                        status: { type: string }
+
+  /ai/predict/{modelName}:
+    post:
+      tags: [ClimateAI]
+      summary: Get prediction
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                inputs:
+                  type: object
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                type: object
+
+    get:
+      tags: [ClimateAI]
+      summary: Get prediction (GET)
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema: { type: string }
+        - in: query
+          name: tenant_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                type: object
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      format: bearer

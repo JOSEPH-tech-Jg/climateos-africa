@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:15-3.3
+    environment:
+      POSTGRES_DB: climateos
+      POSTGRES_USER: climateos
+      POSTGRES_PASSWORD: climateos
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U climateos -d climateos"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  api-gateway:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
+      - REDIS_URL=redis://redis:6379
+      - PORT=8000
+
+  climate-service:
+    build:
+      context: ./services/climate-service
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
+      - REDIS_URL=redis://redis:6379
+      - PORT=8001
+
+  shield-service:
+    build:
+      context: ./services/shield-service
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
+      - REDIS_URL=redis://redis:6379
+      - PORT=8002
+
+  finance-service:
+    build:
+      context: ./services/finance-service
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8003"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
+      - REDIS_URL=redis://redis:6379
+      - PORT=8003
+
+  carbon-service:
+    build:
+      context: ./services/carbon-service
+      dockerfile: Dockerfile
+    ports:
+      - "8004:8004"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
+      - REDIS_URL=redis://redis:6379
+      - PORT=8004
+
+  market-service:
+    build:
+      context: ./services/market-service
+      dockerfile: Dockerfile
+    ports:
+      - "8005:8005"
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
+      - REDIS_URL=redis://redis:6379
+      - PORT=8005
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+      - climate-service
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/v1
+      - NEXT_PUBLIC_API_URL=http://api.climateos.example/v1
+
+volumes:
+  postgres_data:
+  redis_data:

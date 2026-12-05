@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"],
+      "@climateos/ui/*": ["packages/ui/src/*"],
+      "@climateos/maps/*": ["packages/maps/src/*"],
+      "@climateos/charts/*": ["packages/charts/src/*"],
+      "@climateos/components/*": ["packages/components/src/*"],
+      "@climateos/utilities/*": ["packages/utilities/src/*"],
+      "@climateos/auth-service/*": ["services/auth-service/src/*"],
+      "@climateos/climate-service/*": ["services/climate-service/src/*"],
+      "@climateos/shield-service/*": ["services/shield-service/src/*"],
+      "@climateos/finance-service/*": ["services/finance-service/src/*"],
+      "@climateos/carbon-service/*": ["services/carbon-service/src/*"],
+      "@climateos/market-service/*": ["services/market-service/src/*"],
+      "@climateos/notification-service/*": ["services/notification-service/src/*"],
+      "@climateos/mapping-service/*": ["services/mapping-service/src/*"],
+      "@climateos/reporting-service/*": ["services/reporting-service/src/*"],
+      "@climateos/document-service/*": ["services/document-service/src/*"],
+      "@climateos/climate-ai/*": ["ai-engine/climate-ai/src/*"],
+      "@climateos/agriculture-ai/*": ["ai-engine/agriculture-ai/src/*"],
+      "@climateos/finance-ai/*": ["ai-engine/finance-ai/src/*"],
+      "@climateos/carbon-ai/*": ["ai-engine/carbon-ai/src/*"],
+      "@climateos/market-ai/*": ["ai-engine/market-ai/src/*"],
+      "@climateos/copilot-ai/*": ["ai-engine/copilot-ai/src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "dist", "build"]
+}
