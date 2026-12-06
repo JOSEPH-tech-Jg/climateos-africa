@@ -1,0 +1,14 @@
+{
+  "name": "@climateos/mapping-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "start:dev": "tsx watch src/main.ts"
+  },
+  "dependencies": {
+    "@climateos/server-kit": "*",
+    "@climateos/utilities": "*"
+  }
+}

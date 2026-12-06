@@ -5,21 +5,30 @@
   "description": "ClimateOS Africa - AI-powered operating system for climate resilience",
   "workspaces": [
     "apps/web",
+    "apps/admin",
+    "apps/government",
+    "apps/analytics",
     "backend",
     "packages/ui",
     "packages/maps",
     "packages/charts",
     "packages/components",
     "packages/utilities",
-    "packages/server-kit"
+    "packages/server-kit",
+    "services/*"
   ],
   "scripts": {
     "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev --workspace=apps/web\" \"npm run start:dev --workspace=backend\"",
-    "build": "npm run build --workspace=backend && npm run build --workspace=apps/web",
+    "build": "npm run build --workspace=backend && npm run build --workspace=apps/web && npm run build --workspace=apps/admin && npm run build --workspace=apps/government && npm run build --workspace=apps/analytics",
+    "build:apps": "npm run build --workspace=apps/web && npm run build --workspace=apps/admin && npm run build --workspace=apps/government && npm run build --workspace=apps/analytics",
+    "dev:apps": "concurrently -n web,admin,gov,bi -c cyan,yellow,green,magenta \"npm run dev --workspace=apps/web\" \"npm run dev --workspace=apps/admin\" \"npm run dev --workspace=apps/government\" \"npm run dev --workspace=apps/analytics\"",
     "start": "concurrently -n web,api -c cyan,magenta \"npm run start --workspace=apps/web\" \"npm run start:prod --workspace=backend\"",
     "test": "npm run test --workspace=backend && node tests/docs-compliance.test.cjs",
     "test:e2e": "npm run test:e2e --workspace=apps/web",
-    "typecheck": "tsc -p backend/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "typecheck": "tsc -p backend/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && tsc -p apps/admin/tsconfig.json --noEmit && tsc -p apps/government/tsconfig.json --noEmit && tsc -p apps/analytics/tsconfig.json --noEmit && npm run typecheck:services",
+    "typecheck:services": "tsc -p services/auth-service/tsconfig.json --noEmit && tsc -p services/climate-service/tsconfig.json --noEmit && tsc -p services/shield-service/tsconfig.json --noEmit && tsc -p services/finance-service/tsconfig.json --noEmit && tsc -p services/carbon-service/tsconfig.json --noEmit && tsc -p services/market-service/tsconfig.json --noEmit && tsc -p services/notification-service/tsconfig.json --noEmit && tsc -p services/mapping-service/tsconfig.json --noEmit && tsc -p services/reporting-service/tsconfig.json --noEmit && tsc -p services/document-service/tsconfig.json --noEmit",
+    "ai:test": "python -m pytest ai-engine -q || python ai-engine/run_tests.py",
+    "services:dev": "concurrently -n auth,climate,shield,finance,carbon,market,notify,map,report,doc -c blue,green,yellow,magenta,cyan,red,gray,white,blueBright,greenBright \"npm run start:dev --workspace=@climateos/auth-service\" \"npm run start:dev --workspace=@climateos/climate-service\" \"npm run start:dev --workspace=@climateos/shield-service\" \"npm run start:dev --workspace=@climateos/finance-service\" \"npm run start:dev --workspace=@climateos/carbon-service\" \"npm run start:dev --workspace=@climateos/market-service\" \"npm run start:dev --workspace=@climateos/notification-service\" \"npm run start:dev --workspace=@climateos/mapping-service\" \"npm run start:dev --workspace=@climateos/reporting-service\" \"npm run start:dev --workspace=@climateos/document-service\"",
     "lint": "npm run lint --workspace=apps/web",
     "prisma:generate": "npm run prisma:generate --workspace=backend",
     "db:migrate": "npm run prisma:migrate --workspace=backend",
@@ -35,6 +44,7 @@
     "concurrently": "^8.2.2",
     "prettier": "^3.2.5",
     "tailwindcss": "^3.4.19",
+    "tsx": "^4.19.2",
     "typescript": "^5.4.5"
   },
   "dependencies": {

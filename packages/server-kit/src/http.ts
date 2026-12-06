@@ -1,6 +1,6 @@
 import http from "node:http";
 
-export type Json = Record<string, unknown> | unknown[] | string | number | boolean | null;
+export type Json = unknown;
 
 export interface RequestContext {
   method: string;
