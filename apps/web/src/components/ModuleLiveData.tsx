@@ -226,8 +226,13 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
 
   const rows = useMemo<Record<string, unknown>[]>(() => {
     if (Array.isArray(data)) return data as Record<string, unknown>[];
-    if (data && typeof data === "object" && Array.isArray((data as any).data)) {
-      return (data as any).data as Record<string, unknown>[];
+    if (data && typeof data === "object") {
+      const record = data as Record<string, unknown>;
+      for (const key of ["data", "models", "items", "results"]) {
+        if (Array.isArray(record[key])) {
+          return record[key] as Record<string, unknown>[];
+        }
+      }
     }
     return [];
   }, [data]);
