@@ -1,21 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { queueSize } from "@/lib/offline-queue";
 
 /** Offline chip. Only announced when the connection actually drops. */
 export function OfflineStatus() {
   const [offline, setOffline] = useState(false);
+  const [queued, setQueued] = useState(0);
 
   useEffect(() => {
     if (typeof navigator === "undefined") return;
     setOffline(!navigator.onLine);
+    setQueued(queueSize());
     const onOnline = () => setOffline(false);
     const onOffline = () => setOffline(true);
+    const onQueue = () => setQueued(queueSize());
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
+    window.addEventListener("climateos:queue", onQueue);
     return () => {
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
+      window.removeEventListener("climateos:queue", onQueue);
     };
   }, []);
 
@@ -24,7 +30,10 @@ export function OfflineStatus() {
   return (
     <div className="offline-status" role="alert" aria-live="assertive">
       <span aria-hidden="true">📴</span>
-      <span>Offline — saved to your phone. Will sync when you reconnect.</span>
+      <span>
+        Offline — saved to your phone. Will sync when you reconnect
+        {queued > 0 ? ` (${queued} queued)` : ""}.
+      </span>
     </div>
   );
 }

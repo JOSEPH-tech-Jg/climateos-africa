@@ -1,125 +1,91 @@
-version: '3.8'
+version: "3.9"
+
+# Local and single-host production topology.
+#   docker compose up --build
+# The web app proxies /api to the API service (see apps/web/next.config.js).
 
 services:
   postgres:
-    image: postgis/postgis:15-3.3
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: climateos
-      POSTGRES_USER: climateos
-      POSTGRES_PASSWORD: climateos
+      POSTGRES_DB: ${POSTGRES_DB:-climateos}
+      POSTGRES_USER: ${POSTGRES_USER:-climateos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-climateos}
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U climateos -d climateos"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-climateos} -d ${POSTGRES_DB:-climateos}"]
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 20
 
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
-  api-gateway:
+  api:
     build:
-      context: ./services/auth-service
-      dockerfile: Dockerfile
-    ports:
-      - "8000:8000"
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     environment:
-      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
-      - REDIS_URL=redis://redis:6379
-      - PORT=8000
-
-  climate-service:
-    build:
-      context: ./services/climate-service
-      dockerfile: Dockerfile
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-climateos}:${POSTGRES_PASSWORD:-climateos}@postgres:5432/${POSTGRES_DB:-climateos}?schema=public
+      REDIS_URL: redis://redis:6379
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3020}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-compose-access-secret-change-me-please}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-local-compose-refresh-secret-change-me-please}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      EXPOSE_OTP: ${EXPOSE_OTP:-true}
+      AFRICASTALKING_USERNAME: ${AFRICASTALKING_USERNAME:-}
+      AFRICASTALKING_API_KEY: ${AFRICASTALKING_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MPESA_CONSUMER_KEY: ${MPESA_CONSUMER_KEY:-}
+      MPESA_CONSUMER_SECRET: ${MPESA_CONSUMER_SECRET:-}
+      MPESA_SHORTCODE: ${MPESA_SHORTCODE:-}
+      MPESA_PASSKEY: ${MPESA_PASSKEY:-}
     ports:
-      - "8001:8001"
-    depends_on:
-      - postgres
-      - redis
-    environment:
-      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
-      - REDIS_URL=redis://redis:6379
-      - PORT=8001
-
-  shield-service:
-    build:
-      context: ./services/shield-service
-      dockerfile: Dockerfile
-    ports:
-      - "8002:8002"
-    depends_on:
-      - postgres
-      - redis
-    environment:
-      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
-      - REDIS_URL=redis://redis:6379
-      - PORT=8002
-
-  finance-service:
-    build:
-      context: ./services/finance-service
-      dockerfile: Dockerfile
-    ports:
-      - "8003:8003"
-    depends_on:
-      - postgres
-      - redis
-    environment:
-      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
-      - REDIS_URL=redis://redis:6379
-      - PORT=8003
-
-  carbon-service:
-    build:
-      context: ./services/carbon-service
-      dockerfile: Dockerfile
-    ports:
-      - "8004:8004"
-    depends_on:
-      - postgres
-      - redis
-    environment:
-      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
-      - REDIS_URL=redis://redis:6379
-      - PORT=8004
-
-  market-service:
-    build:
-      context: ./services/market-service
-      dockerfile: Dockerfile
-    ports:
-      - "8005:8005"
-    depends_on:
-      - postgres
-      - redis
-    environment:
-      - DATABASE_URL=postgresql://climateos:climateos@postgres:5432/climateos?schema=public
-      - REDIS_URL=redis://redis:6379
-      - PORT=8005
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
 
   web:
     build:
-      context: ./apps/web
-      dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
     depends_on:
-      - api-gateway
-      - climate-service
+      api:
+        condition: service_healthy
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000/v1
-      - NEXT_PUBLIC_API_URL=http://api.climateos.example/v1
+      NODE_ENV: production
+      PORT: 3020
+      NEXT_PUBLIC_API_URL: ""
+      NEXT_PUBLIC_API_PROXY_TARGET: http://api:4000
+    ports:
+      - "3020:3020"
 
 volumes:
   postgres_data:

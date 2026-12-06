@@ -1,10 +1,50 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { api, errorMessage } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 
 export default function ContactPage() {
+  const { t } = useI18n();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [organization, setOrganization] = useState("");
+  const [message, setMessage] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError("");
+    if (!name.trim() || !email.trim() || message.trim().length < 5) {
+      setError(t("contact.error"));
+      return;
+    }
+    setStatus("sending");
+    try {
+      await api.post("/system/contact", {
+        name: name.trim(),
+        email: email.trim(),
+        subject: organization.trim() || undefined,
+        message: message.trim(),
+        consent,
+      });
+      setStatus("sent");
+      setName("");
+      setEmail("");
+      setOrganization("");
+      setMessage("");
+      setConsent(false);
+    } catch (caught) {
+      setStatus("idle");
+      setError(errorMessage(caught));
+    }
+  };
+
   return (
     <div className="bg-background text-primary-foreground min-h-screen" id="main-content">
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
@@ -79,26 +119,86 @@ export default function ContactPage() {
             </div>
 
             <div className="glass-card p-8">
-              <h2 className="text-2xl font-bold text-primary-foreground mb-6">Send a Message</h2>
-              <form className="space-y-4">
+              <h2 className="text-2xl font-bold text-primary-foreground mb-6">{t("contact.formTitle")}</h2>
+              {status === "sent" && (
+                <p className="mb-4 rounded-xl border border-emerald-400/40 bg-emerald-400/10 p-3 text-sm text-emerald-100" role="status">
+                  {t("contact.success")}
+                </p>
+              )}
+              {error && (
+                <p className="mb-4 rounded-xl border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-100" role="alert">
+                  {error}
+                </p>
+              )}
+              <form className="space-y-4" onSubmit={submit} noValidate>
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-primary-foreground">Full Name</label>
-                  <Input placeholder="John Doe" />
+                  <label htmlFor="contact-name" className="text-sm font-medium text-primary-foreground">
+                    {t("contact.name")}
+                  </label>
+                  <Input
+                    id="contact-name"
+                    autoComplete="name"
+                    placeholder="John Doe"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    required
+                  />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-primary-foreground">Email</label>
-                  <Input type="email" placeholder="john@example.com" />
+                  <label htmlFor="contact-email" className="text-sm font-medium text-primary-foreground">
+                    {t("contact.email")}
+                  </label>
+                  <Input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="john@example.com"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    required
+                  />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-primary-foreground">Organization</label>
-                  <Input placeholder="Your organization name" />
+                  <label htmlFor="contact-organization" className="text-sm font-medium text-primary-foreground">
+                    {t("contact.organization")}
+                  </label>
+                  <Input
+                    id="contact-organization"
+                    autoComplete="organization"
+                    placeholder="Your organization name"
+                    value={organization}
+                    onChange={(event) => setOrganization(event.target.value)}
+                  />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-primary-foreground">Message</label>
-                  <textarea className="input-field h-24" placeholder="How can we help?" rows={4} />
+                  <label htmlFor="contact-message" className="text-sm font-medium text-primary-foreground">
+                    {t("contact.message")}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    className="input-field h-24"
+                    placeholder="How can we help?"
+                    rows={4}
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    required
+                  />
                 </div>
-                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-3">
-                  Send Message
+                <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-4 w-4 flex-none rounded border border-border"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                  />
+                  <span>{t("contact.consent")}</span>
+                </label>
+                <Button
+                  type="submit"
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-3"
+                  disabled={status === "sending"}
+                >
+                  {status === "sending" ? t("contact.sending") : t("contact.send")}
                 </Button>
               </form>
             </div>
@@ -108,4 +208,3 @@ export default function ContactPage() {
     </div>
   );
 }
-

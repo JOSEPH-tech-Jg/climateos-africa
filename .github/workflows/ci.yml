@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build, typecheck and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run prisma:generate --workspace=backend
+      - run: npm run typecheck
+      - run: npm run build --workspace=backend
+      - run: npm test --workspace=backend
+      - run: node tests/docs-compliance.test.cjs
+      - run: npm run build --workspace=apps/web
+
+  e2e:
+    name: End-to-end smoke
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: climateos
+          POSTGRES_PASSWORD: climateos
+          POSTGRES_DB: climateos
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U climateos -d climateos"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://climateos:climateos@localhost:5432/climateos?schema=public
+      NODE_ENV: development
+      PORT: 4000
+      WEB_ORIGIN: http://localhost:3020
+      API_PUBLIC_URL: http://localhost:4000
+      JWT_ACCESS_SECRET: ci-access-secret-change-me-please-32-chars
+      JWT_REFRESH_SECRET: ci-refresh-secret-change-me-please-32-chars
+      JWT_ACCESS_TTL: 900
+      JWT_REFRESH_TTL: 2592000
+      COOKIE_SECURE: "false"
+      EXPOSE_OTP: "true"
+      SEED_DEMO_DATA: "true"
+      NEXT_PUBLIC_API_PROXY_TARGET: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Write backend environment
+        run: |
+          {
+            echo "NODE_ENV=development"
+            echo "PORT=4000"
+            echo "API_PUBLIC_URL=http://localhost:4000"
+            echo "WEB_ORIGIN=http://localhost:3020"
+            echo "DATABASE_URL=postgresql://climateos:climateos@localhost:5432/climateos?schema=public"
+            echo "JWT_ACCESS_SECRET=ci-access-secret-change-me-please-32-chars"
+            echo "JWT_REFRESH_SECRET=ci-refresh-secret-change-me-please-32-chars"
+            echo "JWT_ACCESS_TTL=900"
+            echo "JWT_REFRESH_TTL=2592000"
+            echo "COOKIE_SECURE=false"
+            echo "EXPOSE_OTP=true"
+            echo "SEED_DEMO_DATA=true"
+          } > backend/.env
+      - run: npm run prisma:generate --workspace=backend
+      - run: npm run prisma:deploy --workspace=backend
+      - run: npm run prisma:seed --workspace=backend
+      - run: npm run build
+      - name: Start API
+        run: |
+          npm run start:prod --workspace=backend &
+          for i in $(seq 1 45); do
+            if curl -sf http://localhost:4000/api/health > /dev/null; then
+              echo "API is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API did not start" >&2
+          exit 1
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm run test:e2e --workspace=apps/web
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
+          retention-days: 7

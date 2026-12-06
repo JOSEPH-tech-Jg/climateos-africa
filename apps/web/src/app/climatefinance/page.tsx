@@ -20,13 +20,13 @@ export default function ClimateFinancePage() {
         eyebrow: "ClimateFinance",
         title: "Input loan — KES 25,000",
         body: "9.5% rate, 6-month term. Funds available instantly via M-Pesa.",
-        action: { label: "Accept loan", onClick: () => {} },
+        action: { label: "Accept loan", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateFinance",
         title: "Credit score: 642",
         body: "Your score improved by 12 points this month.",
-        action: { label: "View details", onClick: () => {} },
+        action: { label: "View details", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

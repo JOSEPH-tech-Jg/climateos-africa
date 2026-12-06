@@ -20,13 +20,13 @@ export default function ClimateWaterPage() {
         eyebrow: "ClimateWater",
         title: "Water level alert — BH-042",
         body: "15m depth — critical. Schedule borehole recharge.",
-        action: { label: "View details", onClick: () => {} },
+        action: { label: "View details", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateWater",
         title: "Irrigation schedule",
         body: "Daily 6:00 AM for maize — 2 hours duration.",
-        action: { label: "View schedule", onClick: () => {} },
+        action: { label: "View schedule", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

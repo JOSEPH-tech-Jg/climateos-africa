@@ -20,13 +20,13 @@ export default function ClimateInsurancePage() {
         eyebrow: "ClimateInsurance",
         title: "Parametric Drought Insurance",
         body: "KES 500,000 cover. Active until 15 Dec 2026.",
-        action: { label: "View policy", onClick: () => {} },
+        action: { label: "View policy", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateInsurance",
         title: "Instant payout available",
         body: "KES 45,000 approved — sent to M-Pesa within 2 hours.",
-        action: { label: "Claim", onClick: () => {} },
+        action: { label: "Claim", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

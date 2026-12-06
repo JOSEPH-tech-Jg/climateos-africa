@@ -21,13 +21,13 @@ export default function ClimateShieldPage() {
         eyebrow: "ClimateShield",
         title: "Register farm",
         body: "Register a new farm with boundary mapping.",
-        action: { label: "Register", onClick: () => {} },
+        action: { label: "Register", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateShield",
         title: "Map field",
         body: "Create field boundaries with GPS coordinates.",
-        action: { label: "Map", onClick: () => {} },
+        action: { label: "Map", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

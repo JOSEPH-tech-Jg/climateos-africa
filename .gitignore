@@ -5,6 +5,8 @@ node_modules/
 
 # Testing
 coverage/
+playwright-report/
+test-results/
 
 # Next.js
 .next/
@@ -37,8 +39,10 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 
-# Prisma
-prisma/migrations
+# Prisma (migrations are source-controlled; generated client is not)
+backend/node_modules/.prisma/
+backend/prisma/*.db
+backend/prisma/*.db-journal
 
 # IDE
 .idea/

@@ -34,13 +34,13 @@ export default function ClimatePulsePage() {
         eyebrow: "ClimatePulse",
         title: "Drought watch — Turkana",
         body: "Rainfall is 40% below normal. Act now to protect your crop.",
-        action: { label: "View details", onClick: () => {} },
+        action: { label: "View details", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateShield",
         title: "Irrigation advised",
         body: "Soil moisture is low. Water your plot in the early morning.",
-        action: { label: "Set schedule", onClick: () => {} },
+        action: { label: "Set schedule", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

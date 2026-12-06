@@ -20,13 +20,13 @@ export default function ClimateLogisticsPage() {
         eyebrow: "ClimateLogistics",
         title: "TRK-001 — In Transit",
         body: "Nairobi → Mombasa. ETA: 4 hours. Temperature: -18°C.",
-        action: { label: "Track", onClick: () => {} },
+        action: { label: "Track", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateLogistics",
         title: "Cold storage available",
         body: "Nairobi Cold Store A has 15% capacity free.",
-        action: { label: "Book", onClick: () => {} },
+        action: { label: "Book", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

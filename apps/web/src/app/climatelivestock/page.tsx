@@ -22,13 +22,13 @@ export default function ClimateLivestockPage() {
         eyebrow: "ClimateLivestock",
         title: "Vaccination due — Bessie",
         body: "Rabies booster is overdue. Book a vet visit this week.",
-        action: { label: "Book vet", onClick: () => {} },
+        action: { label: "Book vet", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateLivestock",
         title: "Pasture rotation",
         body: "Move herd to North pasture — grass is ready.",
-        action: { label: "Rotate", onClick: () => {} },
+        action: { label: "Rotate", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

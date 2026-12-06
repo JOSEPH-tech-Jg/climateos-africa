@@ -1,0 +1,1162 @@
+// ClimateOS Africa system of record.
+// PostgreSQL + PostGIS. Tenant isolation is enforced in the API layer and
+// reinforced by the RLS migration in prisma/migrations/*_rls.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Identity, tenancy and security
+// ---------------------------------------------------------------------------
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  kind      String   @default("farmer")
+  country   String   @default("KE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([country])
+}
+
+model User {
+  id              String    @id @default(cuid())
+  tenantId        String
+  organizationId  String?
+  email           String    @unique
+  phone           String?   @unique
+  passwordHash    String
+  fullName        String
+  role            String    @default("farmer")
+  country         String    @default("KE")
+  status          String    @default("pending")
+  mfaEnabled      Boolean   @default(false)
+  mfaSecret       String?
+  language        String    @default("en")
+  emailVerifiedAt DateTime?
+  phoneVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([tenantId])
+  @@index([status])
+}
+
+model Farmer {
+  id          String   @id @default(cuid())
+  tenantId    String
+  userId      String
+  name        String
+  nationalId  String?
+  phone       String
+  county      String   @default("Nairobi")
+  country     String   @default("KE")
+  cooperative String?
+  hectares    Float    @default(1)
+  primaryCrop String   @default("Maize")
+  creditScore Int      @default(600)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model OtpCode {
+  id         String    @id @default(cuid())
+  userId     String?
+  identifier String
+  codeHash   String
+  purpose    String    @default("verify")
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([identifier, purpose])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  ip        String?
+  userAgent String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([actorId])
+}
+
+// ---------------------------------------------------------------------------
+// Core farm and climate data
+// ---------------------------------------------------------------------------
+
+model Farm {
+  id        String   @id @default(cuid())
+  tenantId  String
+  farmerId  String?
+  name      String   @default("My farm")
+  county    String   @default("Nairobi")
+  country   String   @default("KE")
+  areaHa    Float    @default(1)
+  lat       Float?
+  lng       Float?
+  geometry  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([farmerId])
+}
+
+model Field {
+  id              String   @id @default(cuid())
+  tenantId        String
+  farmId          String?
+  name            String   @default("Field")
+  crop            String   @default("Maize")
+  areaHa          Float    @default(1)
+  soilType        String?
+  plantingWindow  String?
+  geometry        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([farmId])
+}
+
+model Observations {
+  id         String   @id @default(cuid())
+  tenantId   String
+  county     String?  @default("Nairobi")
+  country    String?  @default("KE")
+  source     String?  @default("api")
+  variable   String?  @default("rainfall")
+  value      Float?   @default(0)
+  unit       String?  @default("mm")
+  lat        Float?
+  lng        Float?
+  observedAt DateTime @default(now())
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tenantId, observedAt])
+  @@index([tenantId, variable])
+}
+
+model Predictions {
+  id           String   @id @default(cuid())
+  tenantId     String
+  model        String?  @default("crop-recommendation")
+  score        Float?   @default(0)
+  label        String?  @default("unknown")
+  drivers      String[] @default([])
+  horizonDays  Int?     @default(7)
+  confidence   Float?
+  generatedAt  DateTime @default(now())
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId, generatedAt])
+}
+
+model Alerts {
+  id         String   @id @default(cuid())
+  tenantId   String
+  farmerId   String?
+  county     String?  @default("Nairobi")
+  country    String?  @default("KE")
+  kind       String?  @default("weather")
+  alertType  String   @default("alert")
+  severity   String   @default("info")
+  message    String   @default("")
+  source     String?  @default("ClimatePulse")
+  actionUrl  String?
+  issuedAt   DateTime @default(now())
+  expiresAt  DateTime?
+  acknowledgedAt DateTime?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tenantId, alertType])
+  @@index([tenantId, issuedAt])
+}
+
+model WeatherSnapshot {
+  id         String   @id @default(cuid())
+  tenantId   String
+  county     String
+  country    String   @default("KE")
+  source     String
+  payload    Json
+  observedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([tenantId, county, observedAt])
+}
+
+// ---------------------------------------------------------------------------
+// ClimateShield / livestock
+// ---------------------------------------------------------------------------
+
+model LivestockAnimal {
+  id           String   @id @default(cuid())
+  tenantId     String
+  farmId       String?
+  tag          String?
+  species      String?  @default("cattle")
+  breed        String?
+  name         String?
+  sex          String?
+  ageMonths    Int?
+  healthStatus String   @default("stable")
+  lastVetVisit DateTime?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Herd {
+  id           String   @id @default(cuid())
+  tenantId     String
+  farmId       String?
+  name         String   @default("Herd")
+  species      String?  @default("cattle")
+  count        Int      @default(0)
+  pasture      String?
+  healthStatus String   @default("stable")
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// ClimateFinance / insurance / carbon / market
+// ---------------------------------------------------------------------------
+
+model LoanApplication {
+  id           String   @id @default(cuid())
+  tenantId     String
+  farmerId     String?
+  principal    Float    @default(0)
+  currency     String   @default("KES")
+  purpose      String?
+  status       String   @default("draft")
+  termMonths   Int?
+  interestRate Float?
+  creditScore  Int?
+  decisionNote String?
+  issuedAt     DateTime?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model InsurancePolicy {
+  id          String   @id @default(cuid())
+  tenantId    String
+  farmerId    String?
+  product     String   @default("crop")
+  premium     Float    @default(0)
+  coverage    Float    @default(0)
+  currency    String   @default("KES")
+  status      String   @default("quoted")
+  season      String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model InsuranceClaim {
+  id          String   @id @default(cuid())
+  tenantId    String
+  policyId    String?
+  farmerId    String?
+  amount      Float    @default(0)
+  currency    String   @default("KES")
+  status      String   @default("submitted")
+  reason      String?
+  evidenceUrl String?
+  decidedAt   DateTime?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model CropInsurancePolicy {
+  id        String   @id @default(cuid())
+  tenantId  String
+  farmerId  String?
+  crop      String?  @default("Maize")
+  sumInsured Float   @default(0)
+  premium   Float    @default(0)
+  status    String   @default("quoted")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model LivestockInsurancePolicy {
+  id        String   @id @default(cuid())
+  tenantId  String
+  farmerId  String?
+  species   String?  @default("cattle")
+  count     Int?     @default(0)
+  sumInsured Float   @default(0)
+  premium   Float    @default(0)
+  status    String   @default("quoted")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model PropertyInsurancePolicy {
+  id        String   @id @default(cuid())
+  tenantId  String
+  farmerId  String?
+  asset     String?  @default("farm")
+  sumInsured Float   @default(0)
+  premium   Float    @default(0)
+  status    String   @default("quoted")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model CarbonProject {
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String   @default("Carbon project")
+  county      String?  @default("Nairobi")
+  country     String?  @default("KE")
+  methodology String?  @default("AR-AMS0007")
+  status      String   @default("design")
+  areaHa      Float    @default(0)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model CarbonMeasurement {
+  id         String   @id @default(cuid())
+  tenantId   String
+  projectId  String?
+  metric     String?  @default("soil_carbon")
+  value      Float?   @default(0)
+  unit       String?  @default("tCO2e")
+  measuredAt DateTime @default(now())
+  verified   Boolean  @default(false)
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tenantId, measuredAt])
+}
+
+model TreeRecord {
+  id           String   @id @default(cuid())
+  tenantId     String
+  projectId    String?
+  species      String?  @default("Acacia")
+  lat          Float?
+  lng          Float?
+  plantedOn    DateTime?
+  health       String?  @default("good")
+  carbonTco2e  Float?   @default(0)
+  metadata     Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model CarbonCredit {
+  id        String   @id @default(cuid())
+  tenantId  String
+  projectId String?
+  vintage   Int?
+  tonnes    Float?   @default(0)
+  status    String   @default("pending")
+  priceUsd  Float?   @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model MarketListing {
+  id         String   @id @default(cuid())
+  tenantId   String
+  farmerId   String?
+  commodity  String   @default("Maize")
+  quantityKg Float    @default(0)
+  pricePerKg Float    @default(0)
+  currency   String   @default("KES")
+  county     String?  @default("Nairobi")
+  status     String   @default("open")
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model MarketOrder {
+  id          String   @id @default(cuid())
+  tenantId    String
+  listingId   String?
+  buyerName   String?
+  quantityKg  Float    @default(0)
+  pricePerKg  Float    @default(0)
+  currency    String   @default("KES")
+  status      String   @default("pending")
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model Wallet {
+  id        String   @id @default(cuid())
+  tenantId  String
+  farmerId  String?
+  currency  String   @default("KES")
+  balance   Float    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  tenantId  String
+  walletId  String?
+  amount    Float    @default(0)
+  currency  String   @default("KES")
+  kind      String   @default("credit")
+  reference String?
+  status    String   @default("pending")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// ClimateLogistics
+// ---------------------------------------------------------------------------
+
+model TruckBooking {
+  id         String   @id @default(cuid())
+  tenantId   String
+  farmerId   String?
+  pickup     String?
+  dropoff    String?
+  tonnes     Float?   @default(0)
+  scheduledFor DateTime?
+  status     String   @default("requested")
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([tenantId, status])
+}
+
+model RouteOptimization {
+  id        String   @id @default(cuid())
+  tenantId  String
+  origin    String?
+  stops     Json?
+  distanceKm Float?  @default(0)
+  status    String   @default("computed")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model FleetTracking {
+  id        String   @id @default(cuid())
+  tenantId  String
+  vehicleId String?
+  lat       Float?
+  lng       Float?
+  speedKph  Float?   @default(0)
+  status    String   @default("moving")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, createdAt])
+}
+
+model WarehouseBooking {
+  id        String   @id @default(cuid())
+  tenantId  String
+  warehouse String?
+  tonnes    Float?   @default(0)
+  startDate DateTime?
+  endDate   DateTime?
+  status    String   @default("requested")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Inventory {
+  id        String   @id @default(cuid())
+  tenantId  String
+  warehouse String?
+  commodity String?  @default("Maize")
+  quantityKg Float   @default(0)
+  grade     String?
+  status    String   @default("stored")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model ColdStorageBooking {
+  id        String   @id @default(cuid())
+  tenantId  String
+  facility  String?
+  tonnes    Float?   @default(0)
+  startDate DateTime?
+  endDate   DateTime?
+  status    String   @default("requested")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model TemperatureRecord {
+  id        String   @id @default(cuid())
+  tenantId  String
+  facility  String?
+  tempC     Float?   @default(0)
+  recordedAt DateTime @default(now())
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, recordedAt])
+}
+
+model DeliverySchedule {
+  id        String   @id @default(cuid())
+  tenantId  String
+  reference String?
+  scheduledFor DateTime?
+  status    String   @default("planned")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model DeliveryTracking {
+  id        String   @id @default(cuid())
+  tenantId  String
+  reference String?
+  lat       Float?
+  lng       Float?
+  status    String   @default("in_transit")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// ClimateWater
+// ---------------------------------------------------------------------------
+
+model RiverMonitoring {
+  id        String   @id @default(cuid())
+  tenantId  String
+  river     String?
+  levelM    Float?   @default(0)
+  flowM3s   Float?   @default(0)
+  observedAt DateTime @default(now())
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, observedAt])
+}
+
+model DamMonitoring {
+  id        String   @id @default(cuid())
+  tenantId  String
+  dam       String?
+  levelPct  Float?   @default(0)
+  inflowM3s Float?   @default(0)
+  observedAt DateTime @default(now())
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, observedAt])
+}
+
+model BoreholeMonitoring {
+  id        String   @id @default(cuid())
+  tenantId  String
+  borehole  String?
+  depthM    Float?   @default(0)
+  yieldM3h  Float?   @default(0)
+  observedAt DateTime @default(now())
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, observedAt])
+}
+
+model ReservoirMonitoring {
+  id        String   @id @default(cuid())
+  tenantId  String
+  reservoir String?
+  levelPct  Float?   @default(0)
+  observedAt DateTime @default(now())
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, observedAt])
+}
+
+model IrrigationRecord {
+  id        String   @id @default(cuid())
+  tenantId  String
+  fieldId   String?
+  method    String?  @default("drip")
+  volumeM3  Float?   @default(0)
+  scheduledFor DateTime?
+  status    String   @default("planned")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model WaterAllocation {
+  id        String   @id @default(cuid())
+  tenantId  String
+  source    String?
+  volumeM3  Float?   @default(0)
+  period    String?
+  status    String   @default("approved")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model WaterRiskAnalysis {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  score     Float?   @default(0)
+  severity  String?  @default("info")
+  summary   String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model WaterShortagePrediction {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  horizonDays Int?   @default(30)
+  probability Float? @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model WaterDemandForecast {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  demandM3  Float?   @default(0)
+  period    String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// ClimateGov
+// ---------------------------------------------------------------------------
+
+model NationalFoodSecurityDashboard {
+  id        String   @id @default(cuid())
+  tenantId  String
+  country   String?  @default("KE")
+  score     Float?   @default(0)
+  summary   String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model NationalClimateDashboard {
+  id        String   @id @default(cuid())
+  tenantId  String
+  country   String?  @default("KE")
+  temperatureC Float? @default(0)
+  rainfallMm Float?  @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model NationalRiskDashboard {
+  id        String   @id @default(cuid())
+  tenantId  String
+  country   String?  @default("KE")
+  score     Float?   @default(0)
+  hazards   Json?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model CountyClimateScore {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  score     Float?   @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model CountyFoodSecurityScore {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  score     Float?   @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model CountyResilienceScore {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  score     Float?   @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model EmergencyPlan {
+  id        String   @id @default(cuid())
+  tenantId  String
+  title     String?
+  county    String?
+  status    String   @default("draft")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model ResourceAllocation {
+  id        String   @id @default(cuid())
+  tenantId  String
+  resource  String?
+  quantity  Float?   @default(0)
+  county    String?
+  status    String   @default("approved")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model HumanitarianTarget {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  peopleTargeted Int? @default(0)
+  status    String   @default("active")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model ClimatePolicySimulation {
+  id        String   @id @default(cuid())
+  tenantId  String
+  policy    String?
+  scenario  Json?
+  outcome   Json?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model EconomicImpactForecast {
+  id        String   @id @default(cuid())
+  tenantId  String
+  county    String?
+  gdpImpactPct Float? @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model AdaptationPlan {
+  id        String   @id @default(cuid())
+  tenantId  String
+  title     String?
+  county    String?
+  status    String   @default("draft")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// ClimateCommunity
+// ---------------------------------------------------------------------------
+
+model Cooperative {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String   @default("Cooperative")
+  county    String?
+  members   Int?     @default(0)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model GroupFinancing {
+  id        String   @id @default(cuid())
+  tenantId  String
+  groupName String?
+  amount    Float?   @default(0)
+  currency  String   @default("KES")
+  status    String   @default("open")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model GroupInsurance {
+  id        String   @id @default(cuid())
+  tenantId  String
+  groupName String?
+  product   String?
+  premium   Float?   @default(0)
+  status    String   @default("quoted")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Course {
+  id        String   @id @default(cuid())
+  tenantId  String
+  title     String   @default("Course")
+  language  String   @default("en")
+  durationMinutes Int? @default(30)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Certification {
+  id        String   @id @default(cuid())
+  tenantId  String
+  name      String   @default("Certificate")
+  issuer    String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  tenantId  String
+  courseId  String?
+  userId    String?
+  status    String   @default("enrolled")
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model Discussion {
+  id        String   @id @default(cuid())
+  tenantId  String
+  title     String?
+  body      String?
+  authorId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, createdAt])
+}
+
+model ExpertPanel {
+  id        String   @id @default(cuid())
+  tenantId  String
+  topic     String?
+  experts   Json?
+  scheduledFor DateTime?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model ExpertAdvice {
+  id        String   @id @default(cuid())
+  tenantId  String
+  question  String?
+  answer    String?
+  expertId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model GreenJob {
+  id        String   @id @default(cuid())
+  tenantId  String
+  title     String?
+  organization String?
+  location  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+model ClimateJob {
+  id        String   @id @default(cuid())
+  tenantId  String
+  title     String?
+  organization String?
+  location  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}
+
+// ---------------------------------------------------------------------------
+// Platform operations
+// ---------------------------------------------------------------------------
+
+model Notification {
+  id         String    @id @default(cuid())
+  tenantId   String
+  userId     String?
+  channel    String    @default("sms")
+  to         String
+  message    String
+  status     String    @default("queued")
+  provider   String?
+  providerId String?
+  error      String?
+  sentAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([status])
+}
+
+model ConsentRecord {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  userId    String?
+  kind      String
+  version   String   @default("1.0")
+  granted   Boolean  @default(true)
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  userId    String?
+  name      String
+  properties Json?
+  sessionId String?
+  createdAt DateTime @default(now())
+
+  @@index([name, createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model DemoRequest {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  name         String
+  email        String
+  organization String
+  role         String?
+  country      String   @default("KE")
+  message      String?
+  status       String   @default("new")
+  createdAt    DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model ReportRecord {
+  id        String   @id @default(cuid())
+  tenantId  String
+  domain    String?
+  title     String?
+  format    String   @default("pdf")
+  status    String   @default("ready")
+  url       String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+}

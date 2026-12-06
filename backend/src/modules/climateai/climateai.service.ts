@@ -1,33 +1,33 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable } from "@nestjs/common";
+import { AiService } from "../../integrations/ai/ai.service";
 
 @Injectable()
 export class ClimateAIService {
-  async listModels() {
-    return {
-      models: [
-        { name: 'crop-recommendation', version: '0.1.0', type: 'classification', status: 'not_loaded' },
-        { name: 'disease-detection', version: '0.1.0', type: 'computer-vision', status: 'not_loaded' },
-        { name: 'flood-prediction', version: '0.1.0', type: 'regression', status: 'not_loaded' },
-        { name: 'drought-prediction', version: '0.1.0', type: 'regression', status: 'not_loaded' },
-        { name: 'yield-forecast', version: '0.1.0', type: 'regression', status: 'not_loaded' },
-        { name: 'carbon-measurement', version: '0.1.0', type: 'regression', status: 'not_loaded' },
-        { name: 'agricultural-credit-scoring', version: '0.1.0', type: 'classification', status: 'not_loaded' },
-        { name: 'market-demand-forecast', version: '0.1.0', type: 'regression', status: 'not_loaded' },
-      ],
-    };
+  constructor(private readonly ai: AiService) {}
+
+  listModels() {
+    return this.ai.listModels();
   }
 
-  async predict(modelName: string, inputs: any) {
+  async predict(modelName: string, inputs: Record<string, unknown>) {
+    const result = await this.ai.advise({
+      county: (inputs.county as string) ?? "Nairobi",
+      crop: (inputs.crop as string) ?? "maize",
+      question:
+        (inputs.question as string) ??
+        `Run the ${modelName} model for this farm.`,
+      lang: (inputs.lang as "en" | "sw") ?? "en",
+    });
     return {
       model: modelName,
-      version: '0.1.0',
+      version: "1.0.0",
       prediction: {
-        model: modelName,
-        note: 'Placeholder prediction - no trained model loaded',
-        inputs_received: inputs,
+        label: result.answer,
+        confidence: result.confidence,
       },
-      confidence: null,
-      generated_at: new Date().toISOString(),
+      drivers: result.sources,
+      generated_at: result.generatedAt,
+      source: result.source,
     };
   }
 }

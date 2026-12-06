@@ -20,13 +20,13 @@ export default function ClimateAIPage() {
         eyebrow: "ClimateAI",
         title: "Ask AI Anything",
         body: "Voice-enabled assistant. Available on every page via the orb.",
-        action: { label: "Ask now", onClick: () => {} },
+        action: { label: "Ask now", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateAI",
         title: "16 models deployed",
         body: "94.2% average accuracy across all models.",
-        action: { label: "View models", onClick: () => {} },
+        action: { label: "View models", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

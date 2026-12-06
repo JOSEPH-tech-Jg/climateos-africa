@@ -20,13 +20,13 @@ export default function ClimateCommunityPage() {
         eyebrow: "ClimateCommunity",
         title: "Nairobi Smallholders Co-op",
         body: "124 members. Active. Maize farming focus.",
-        action: { label: "View coop", onClick: () => {} },
+        action: { label: "View coop", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateCommunity",
         title: "Green Jobs — 156 open",
         body: "Climate risk analyst, sustainable agriculture officer, carbon project coordinator.",
-        action: { label: "Browse jobs", onClick: () => {} },
+        action: { label: "Browse jobs", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

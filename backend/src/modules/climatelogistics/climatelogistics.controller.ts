@@ -1,4 +1,6 @@
 import { Controller, Get, Post, Body, Query } from '@nestjs/common';
+import { SanitizeRecordPipe } from '../../common/pipes/sanitize-record.pipe';
+import { Tenant } from '../../common/decorators/tenant.decorator';
 import { ClimateLogisticsService } from './climatelogistics.service';
 
 @Controller('climatelogistics')
@@ -6,92 +8,92 @@ export class ClimateLogisticsController {
   constructor(private readonly service: ClimateLogisticsService) {}
 
   @Get('truck-bookings')
-  async getTruckBookings(@Query('tenantId') tenantId: string) {
+  async getTruckBookings(@Tenant() tenantId: string) {
     return this.service.getTruckBookings(tenantId);
   }
 
   @Post('truck-bookings')
-  async createTruckBooking(@Body() data: any) {
+  async createTruckBooking(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createTruckBooking(data);
   }
 
   @Get('route-optimizations')
-  async getRouteOptimizations(@Query('tenantId') tenantId: string) {
+  async getRouteOptimizations(@Tenant() tenantId: string) {
     return this.service.getRouteOptimizations(tenantId);
   }
 
   @Post('route-optimizations')
-  async createRouteOptimization(@Body() data: any) {
+  async createRouteOptimization(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createRouteOptimization(data);
   }
 
   @Get('fleet-tracking')
-  async getFleetTracking(@Query('tenantId') tenantId: string) {
+  async getFleetTracking(@Tenant() tenantId: string) {
     return this.service.getFleetTracking(tenantId);
   }
 
   @Post('fleet-tracking')
-  async trackFleet(@Body() data: any) {
+  async trackFleet(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.trackFleet(data);
   }
 
   @Get('warehouse-bookings')
-  async getWarehouseBookings(@Query('tenantId') tenantId: string) {
+  async getWarehouseBookings(@Tenant() tenantId: string) {
     return this.service.getWarehouseBookings(tenantId);
   }
 
   @Post('warehouse-bookings')
-  async createWarehouseBooking(@Body() data: any) {
+  async createWarehouseBooking(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createWarehouseBooking(data);
   }
 
   @Get('inventory')
-  async getInventory(@Query('tenantId') tenantId: string) {
+  async getInventory(@Tenant() tenantId: string) {
     return this.service.getInventory(tenantId);
   }
 
   @Post('inventory')
-  async recordInventory(@Body() data: any) {
+  async recordInventory(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.recordInventory(data);
   }
 
   @Get('cold-storage-bookings')
-  async getColdStorageBookings(@Query('tenantId') tenantId: string) {
+  async getColdStorageBookings(@Tenant() tenantId: string) {
     return this.service.getColdStorageBookings(tenantId);
   }
 
   @Post('cold-storage-bookings')
-  async createColdStorageBooking(@Body() data: any) {
+  async createColdStorageBooking(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createColdStorageBooking(data);
   }
 
   @Get('temperature-records')
-  async getTemperatureRecords(@Query('tenantId') tenantId: string) {
+  async getTemperatureRecords(@Tenant() tenantId: string) {
     return this.service.getTemperatureRecords(tenantId);
   }
 
   @Post('temperature-records')
-  async recordTemperature(@Body() data: any) {
+  async recordTemperature(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.recordTemperature(data);
   }
 
   @Get('delivery-schedules')
-  async getDeliverySchedules(@Query('tenantId') tenantId: string) {
+  async getDeliverySchedules(@Tenant() tenantId: string) {
     return this.service.getDeliverySchedules(tenantId);
   }
 
   @Post('delivery-schedules')
-  async createDeliverySchedule(@Body() data: any) {
+  async createDeliverySchedule(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createDeliverySchedule(data);
   }
 
   @Get('delivery-tracking')
-  async getDeliveryTracking(@Query('tenantId') tenantId: string) {
+  async getDeliveryTracking(@Tenant() tenantId: string) {
     return this.service.getDeliveryTracking(tenantId);
   }
 
   @Post('delivery-tracking')
-  async trackDelivery(@Body() data: any) {
+  async trackDelivery(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.trackDelivery(data);
   }
 }

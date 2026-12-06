@@ -20,13 +20,13 @@ export default function ClimateGovPage() {
         eyebrow: "ClimateGov",
         title: "Emergency response activated",
         body: "Turkana County — drought watch level elevated. Resources dispatched.",
-        action: { label: "View response", onClick: () => {} },
+        action: { label: "View response", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateGov",
         title: "Resource allocations — 24 this week",
         body: "Food, water, and medical supplies distributed to 3 counties.",
-        action: { label: "View allocations", onClick: () => {} },
+        action: { label: "View allocations", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

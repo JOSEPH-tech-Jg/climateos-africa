@@ -20,13 +20,13 @@ export default function ClimateCarbonPage() {
         eyebrow: "ClimateCarbon",
         title: "Carbon credits earned",
         body: "1,240 credits registered. Ready for marketplace sale.",
-        action: { label: "Sell credits", onClick: () => {} },
+        action: { label: "Sell credits", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateCarbon",
         title: "Restoration project",
         body: "Mount Kenya reforestation — 3.2 ktCO₂ measured this quarter.",
-        action: { label: "View project", onClick: () => {} },
+        action: { label: "View project", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

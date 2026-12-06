@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Cloud, Leaf, Wallet, ShieldAlert, Users, Droplets, Menu, Sun, Truck, BarChart3 } from "lucide-react";
+import { Cloud, Leaf, Wallet, ShieldAlert, Users, Droplets, Sun, Truck, BarChart3 } from "lucide-react";
 import { LivingLand, type Moment, type ScenePin } from "@/components/LivingLand";
 import { SeasonRibbon } from "@/components/SeasonRibbon";
 import { MomentPanel, type MomentPanelCard } from "@/components/MomentPanel";
@@ -9,7 +9,9 @@ import { OfflineStatus } from "@/components/OfflineStatus";
 import { FullViewDrawer } from "@/components/FullViewDrawer";
 import { SceneHeader } from "@/components/SceneHeader";
 import { AskPrompt } from "@/components/AskPrompt";
+import { ModuleLiveData } from "@/components/ModuleLiveData";
 import { useSeasonMoment } from "@/lib/use-season-moment";
+import { useI18n } from "@/lib/i18n";
 
 const MODULE_ICONS: Record<string, typeof Sun> = {
   climatepulse: Cloud,
@@ -54,9 +56,9 @@ export function ScenePageLayout({
   children,
 }: ScenePageLayoutProps) {
   const { moment, select, announcement } = useSeasonMoment(initialMoment);
+  const { lang, setLang, t } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
-  const [lang, setLang] = useState<"en" | "sw">("en");
 
   const openAsk = useCallback(() => setAskOpen(true), []);
 
@@ -87,8 +89,8 @@ export function ScenePageLayout({
       </div>
 
       <SceneHeader
-        label={`ClimateOS · ${moduleLabel}`}
-        sublabel="The Living Land"
+        label={`${t("brand.name")} · ${moduleLabel}`}
+        sublabel={t("brand.tagline")}
         lang={lang}
         onLangChange={setLang}
         onMenu={() => setDrawerOpen(true)}
@@ -103,7 +105,7 @@ export function ScenePageLayout({
         <div className="mb-6 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE2A8]">
           <ModuleIcon className="h-4 w-4" aria-hidden="true" />
           <span>
-            {moduleLabel} module · {moment === "now" ? "now" : moment === "rain" ? "in 2 weeks" : moment === "harvest" ? "harvest" : "next season"}
+            {moduleLabel} · {t(`moment.${moment}`)}
           </span>
         </div>
 
@@ -123,6 +125,13 @@ export function ScenePageLayout({
             {children}
           </section>
         )}
+
+        <section
+          className="mt-6 rounded-card border border-white/15 bg-[#0E081C]/60 p-4 backdrop-blur-md sm:p-6"
+          aria-label={`${moduleLabel} live data`}
+        >
+          <ModuleLiveData moduleKey={moduleKey} />
+        </section>
 
         <p className="sr-only" aria-live="polite">
           {announcement}

@@ -1,4 +1,6 @@
 import { Controller, Get, Post, Body, Query } from '@nestjs/common';
+import { SanitizeRecordPipe } from '../../common/pipes/sanitize-record.pipe';
+import { Tenant } from '../../common/decorators/tenant.decorator';
 import { ClimateCommunityService } from './climatecommunity.service';
 
 @Controller('climatecommunity')
@@ -6,112 +8,112 @@ export class ClimateCommunityController {
   constructor(private readonly service: ClimateCommunityService) {}
 
   @Get('cooperatives')
-  async getCooperatives(@Query('tenantId') tenantId: string) {
+  async getCooperatives(@Tenant() tenantId: string) {
     return this.service.getCooperatives(tenantId);
   }
 
   @Post('cooperatives')
-  async createCooperative(@Body() data: any) {
+  async createCooperative(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createCooperative(data);
   }
 
   @Get('group-financing')
-  async getGroupFinancing(@Query('tenantId') tenantId: string) {
+  async getGroupFinancing(@Tenant() tenantId: string) {
     return this.service.getGroupFinancing(tenantId);
   }
 
   @Post('group-financing')
-  async createGroupFinancing(@Body() data: any) {
+  async createGroupFinancing(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createGroupFinancing(data);
   }
 
   @Get('group-insurance')
-  async getGroupInsurance(@Query('tenantId') tenantId: string) {
+  async getGroupInsurance(@Tenant() tenantId: string) {
     return this.service.getGroupInsurance(tenantId);
   }
 
   @Post('group-insurance')
-  async createGroupInsurance(@Body() data: any) {
+  async createGroupInsurance(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createGroupInsurance(data);
   }
 
   @Get('courses')
-  async getCourses(@Query('tenantId') tenantId: string) {
+  async getCourses(@Tenant() tenantId: string) {
     return this.service.getCourses(tenantId);
   }
 
   @Post('courses')
-  async createCourse(@Body() data: any) {
+  async createCourse(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createCourse(data);
   }
 
   @Get('certifications')
-  async getCertifications(@Query('tenantId') tenantId: string) {
+  async getCertifications(@Tenant() tenantId: string) {
     return this.service.getCertifications(tenantId);
   }
 
   @Post('certifications')
-  async createCertification(@Body() data: any) {
+  async createCertification(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createCertification(data);
   }
 
   @Get('enrollments')
-  async getEnrollments(@Query('tenantId') tenantId: string) {
+  async getEnrollments(@Tenant() tenantId: string) {
     return this.service.getEnrollments(tenantId);
   }
 
   @Post('enrollments')
-  async createEnrollment(@Body() data: any) {
+  async createEnrollment(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createEnrollment(data);
   }
 
   @Get('discussions')
-  async getDiscussions(@Query('tenantId') tenantId: string) {
+  async getDiscussions(@Tenant() tenantId: string) {
     return this.service.getDiscussions(tenantId);
   }
 
   @Post('discussions')
-  async createDiscussion(@Body() data: any) {
+  async createDiscussion(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createDiscussion(data);
   }
 
   @Get('expert-panels')
-  async getExpertPanels(@Query('tenantId') tenantId: string) {
+  async getExpertPanels(@Tenant() tenantId: string) {
     return this.service.getExpertPanels(tenantId);
   }
 
   @Post('expert-panels')
-  async createExpertPanel(@Body() data: any) {
+  async createExpertPanel(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createExpertPanel(data);
   }
 
   @Get('expert-advice')
-  async getExpertAdvice(@Query('tenantId') tenantId: string) {
+  async getExpertAdvice(@Tenant() tenantId: string) {
     return this.service.getExpertAdvice(tenantId);
   }
 
   @Post('expert-advice')
-  async createExpertAdvice(@Body() data: any) {
+  async createExpertAdvice(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createExpertAdvice(data);
   }
 
   @Get('green-jobs')
-  async getGreenJobs(@Query('tenantId') tenantId: string) {
+  async getGreenJobs(@Tenant() tenantId: string) {
     return this.service.getGreenJobs(tenantId);
   }
 
   @Post('green-jobs')
-  async createGreenJob(@Body() data: any) {
+  async createGreenJob(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createGreenJob(data);
   }
 
   @Get('climate-jobs')
-  async getClimateJobs(@Query('tenantId') tenantId: string) {
+  async getClimateJobs(@Tenant() tenantId: string) {
     return this.service.getClimateJobs(tenantId);
   }
 
   @Post('climate-jobs')
-  async createClimateJob(@Body() data: any) {
+  async createClimateJob(@Body(SanitizeRecordPipe) data: Record<string, unknown>) {
     return this.service.createClimateJob(data);
   }
 }

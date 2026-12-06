@@ -20,13 +20,13 @@ export default function ClimateMarketPage() {
         eyebrow: "ClimateMarket",
         title: "Forward contract — maize",
         body: "East Africa Processors wants 5,000 kg at KES 90/kg.",
-        action: { label: "Accept offer", onClick: () => {} },
+        action: { label: "Accept offer", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateLogistics",
         title: "Cold-chain truck available",
         body: "Book a 3-ton truck for harvest transport.",
-        action: { label: "Book truck", onClick: () => {} },
+        action: { label: "Book truck", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [

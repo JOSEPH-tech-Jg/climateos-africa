@@ -9,20 +9,23 @@ import { FullViewDrawer, PetalNav } from "@/components/FullViewDrawer";
 import { SceneHeader } from "@/components/SceneHeader";
 import { AskPrompt } from "@/components/AskPrompt";
 import { useSeasonMoment } from "@/lib/use-season-moment";
+import { useI18n } from "@/lib/i18n";
+import { useAuth } from "@/lib/auth";
+import { useApi } from "@/lib/use-api";
 
 export type { Moment } from "@/components/LivingLand";
 
 type MomentCard = {
   eyebrow: string;
-  title: string;
-  body: string;
-  action?: { label: string; onClick: () => void };
+  titleKey: string;
+  bodyKey: string;
+  action?: { labelKey: string; path: string };
 };
 
 type MomentContent = {
-  eyebrow: string;
-  headline: string;
-  explanation: string;
+  eyebrowKey: string;
+  headlineKey: string;
+  explanationKey: string;
   cards: MomentCard[];
   pins: ScenePin[];
 };
@@ -33,22 +36,21 @@ const go = (path: string) => {
 
 const HOME_CONTENT: Record<Moment, MomentContent> = {
   now: {
-    eyebrow: "ClimatePulse · Sky",
-    headline: "Rain is holding. Your plot is at watch level.",
-    explanation:
-      "No rain today. Check your irrigation and watch for heat stress on maize.",
+    eyebrowKey: "home.now.eyebrow",
+    headlineKey: "home.now.headline",
+    explanationKey: "home.now.explanation",
     cards: [
       {
         eyebrow: "ClimatePulse",
-        title: "Drought watch — Turkana",
-        body: "Rainfall is 40% below normal. Act now to protect your crop.",
-        action: { label: "View details", onClick: () => go("/climatepulse") },
+        titleKey: "home.now.card1.title",
+        bodyKey: "home.now.card1.body",
+        action: { labelKey: "action.viewDetails", path: "/climatepulse" },
       },
       {
         eyebrow: "ClimateShield",
-        title: "Irrigation advised",
-        body: "Soil moisture is low. Water your plot early in the morning.",
-        action: { label: "Set schedule", onClick: () => go("/climateshield") },
+        titleKey: "home.now.card2.title",
+        bodyKey: "home.now.card2.body",
+        action: { labelKey: "action.setSchedule", path: "/climateshield" },
       },
     ],
     pins: [
@@ -57,22 +59,21 @@ const HOME_CONTENT: Record<Moment, MomentContent> = {
     ],
   },
   rain: {
-    eyebrow: "ClimatePulse · Forecast",
-    headline: "Rain is coming in two weeks.",
-    explanation:
-      "Prepare your fields now. Expect 45 mm over five days and plant in the first week.",
+    eyebrowKey: "home.rain.eyebrow",
+    headlineKey: "home.rain.headline",
+    explanationKey: "home.rain.explanation",
     cards: [
       {
         eyebrow: "ClimateShield",
-        title: "Planting window opens",
-        body: "Maize and beans — plant in the first week after the rain starts.",
-        action: { label: "Get calendar", onClick: () => go("/climateshield") },
+        titleKey: "home.rain.card1.title",
+        bodyKey: "home.rain.card1.body",
+        action: { labelKey: "action.getCalendar", path: "/climateshield" },
       },
       {
         eyebrow: "ClimateFinance",
-        title: "Input loan pre-approved",
-        body: "KES 25,000 is ready for seeds and fertilizer.",
-        action: { label: "Accept loan", onClick: () => go("/climatefinance") },
+        titleKey: "home.rain.card2.title",
+        bodyKey: "home.rain.card2.body",
+        action: { labelKey: "action.acceptLoan", path: "/climatefinance" },
       },
     ],
     pins: [
@@ -81,22 +82,21 @@ const HOME_CONTENT: Record<Moment, MomentContent> = {
     ],
   },
   harvest: {
-    eyebrow: "ClimateMarket · Prices",
-    headline: "Buyers are waiting. Maize is KES 85 a kilo.",
-    explanation:
-      "Three buyers have open orders. Your harvest could sell in ten days.",
+    eyebrowKey: "home.harvest.eyebrow",
+    headlineKey: "home.harvest.headline",
+    explanationKey: "home.harvest.explanation",
     cards: [
       {
         eyebrow: "ClimateMarket",
-        title: "Forward contract — maize",
-        body: "East Africa Processors wants 5,000 kg at KES 90 per kilo.",
-        action: { label: "Accept offer", onClick: () => go("/climatemarket") },
+        titleKey: "home.harvest.card1.title",
+        bodyKey: "home.harvest.card1.body",
+        action: { labelKey: "action.acceptOffer", path: "/climatemarket" },
       },
       {
         eyebrow: "ClimateLogistics",
-        title: "Cold-chain truck available",
-        body: "Book a three-ton truck to move your harvest safely.",
-        action: { label: "Book truck", onClick: () => go("/climatelogistics") },
+        titleKey: "home.harvest.card2.title",
+        bodyKey: "home.harvest.card2.body",
+        action: { labelKey: "action.bookTruck", path: "/climatelogistics" },
       },
     ],
     pins: [
@@ -105,22 +105,21 @@ const HOME_CONTENT: Record<Moment, MomentContent> = {
     ],
   },
   next: {
-    eyebrow: "ClimateFinance · Planning",
-    headline: "Plan for next season.",
-    explanation:
-      "Renew insurance, save for inputs, and book carbon verification before March.",
+    eyebrowKey: "home.next.eyebrow",
+    headlineKey: "home.next.headline",
+    explanationKey: "home.next.explanation",
     cards: [
       {
         eyebrow: "ClimateInsurance",
-        title: "Policy renewal due",
-        body: "Your drought cover ends in 30 days. Renew now to stay protected.",
-        action: { label: "Renew", onClick: () => go("/climateinsurance") },
+        titleKey: "home.next.card1.title",
+        bodyKey: "home.next.card1.body",
+        action: { labelKey: "action.renew", path: "/climateinsurance" },
       },
       {
         eyebrow: "ClimateCarbon",
-        title: "Credits earned",
-        body: "1.2 tonnes of CO₂ verified. KES 18,000 is ready to claim.",
-        action: { label: "Claim", onClick: () => go("/climatecarbon") },
+        titleKey: "home.next.card2.title",
+        bodyKey: "home.next.card2.body",
+        action: { labelKey: "action.claim", path: "/climatecarbon" },
       },
     ],
     pins: [
@@ -130,15 +129,50 @@ const HOME_CONTENT: Record<Moment, MomentContent> = {
   },
 };
 
-type FarmerProfile = { name?: string; county?: string; crop?: string };
+type WeatherForecast = {
+  source: "open-meteo" | "synthetic";
+  county: string;
+  generatedAt: string;
+  current: {
+    tempC: number;
+    rainfallMm: number;
+    humidityPct: number;
+    windKph: number;
+    soilMoisturePct: number;
+  };
+  daily: Array<{
+    date: string;
+    rainfallMm: number;
+    tempMaxC: number;
+    tempMinC: number;
+    precipitationProbability: number;
+  }>;
+  advisory: { en: string; sw: string };
+};
+
+function WeatherStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-2xl border border-white/15 bg-white/5 px-3 py-2">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/55">
+        {label}
+      </p>
+      <p className="mt-0.5 text-sm font-bold text-white">{value}</p>
+    </div>
+  );
+}
 
 export default function HomePage() {
-  const { moment, select, announcement, meta } = useSeasonMoment("now");
-  const [lang, setLang] = useState<"en" | "sw">("en");
+  const { moment, select, announcement } = useSeasonMoment("now");
+  const { lang, setLang, t } = useI18n();
+  const { user, farmer } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
   const [clock, setClock] = useState("");
-  const [farmer, setFarmer] = useState<FarmerProfile | null>(null);
+
+  const county = farmer?.county || "Nairobi";
+  const { data: weather, loading: weatherLoading, error: weatherError } = useApi<WeatherForecast>(
+    `/integrations/weather?county=${encodeURIComponent(county)}`,
+  );
 
   useEffect(() => {
     const tick = () => {
@@ -155,18 +189,9 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem("climateos:farmer");
-      if (raw) setFarmer(JSON.parse(raw));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
         setAskOpen(true);
       }
     };
@@ -175,11 +200,20 @@ export default function HomePage() {
   }, []);
 
   const content = HOME_CONTENT[moment];
-  const candidate = farmer?.county || "Nairobi";
   const greeting = farmer?.name
-    ? `Habari, ${farmer.name.split(" ")[0]}`
-    : "The Living Land";
-  const sublabel = `${greeting} · ${candidate}${clock ? ` · ${clock}` : ""}`;
+    ? `${t("home.habari")}, ${farmer.name.split(" ")[0]}`
+    : t("home.greeting");
+  const sublabel = `${greeting} · ${county}${clock ? ` · ${clock}` : ""}`;
+  const rainFiveDays = weather
+    ? Math.round(
+        weather.daily
+          .slice(0, 5)
+          .reduce((sum, day) => sum + (day.rainfallMm || 0), 0),
+      )
+    : null;
+  const swahiliAdvice =
+    weather?.advisory?.sw ?? `${t(content.headlineKey)} ${t(content.explanationKey)}`;
+  const liveAdvisory = weather?.advisory?.[lang];
 
   return (
     <div className="relative min-h-screen w-full" data-moment={moment}>
@@ -190,7 +224,7 @@ export default function HomePage() {
       </div>
 
       <SceneHeader
-        label="ClimateOS · Africa"
+        label={t("brand.name")}
         sublabel={sublabel}
         lang={lang}
         onLangChange={setLang}
@@ -205,18 +239,84 @@ export default function HomePage() {
         <section className="moment-panel" aria-label="Your moment">
           <div className="min-w-0">
             <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE2A8]">
-              <span>{meta.label}</span>
+              <span>{t(`moment.${moment}`)}</span>
               <span aria-hidden="true" className="text-white/40">
                 ·
               </span>
-              <span className="text-white/80">{candidate}</span>
+              <span className="text-white/80">{county}</span>
               <span aria-hidden="true" className="text-white/40">
                 ·
               </span>
               <span className="text-white/80">{clock || "—"}</span>
             </p>
-            <h1 className="headline-display">{content.headline}</h1>
-            <p className="explanation">{content.explanation}</p>
+            <h1 className="headline-display">{t(content.headlineKey)}</h1>
+            <p className="explanation">{t(content.explanationKey)}</p>
+
+            {!user && (
+              <a
+                href="/login"
+                className="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-[#FFD58A]/40 bg-[#FFD58A]/10 px-4 text-sm font-semibold text-[#FFE2A8] hover:bg-[#FFD58A]/20"
+              >
+                {t("home.signInForFarm")}
+              </a>
+            )}
+
+            <div className="mt-5 rounded-2xl border border-white/15 bg-[#0E081C]/50 p-3 backdrop-blur-sm">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFE2A8]">
+                  {t("home.liveWeather")}
+                  {weather ? ` · ${weather.source}` : ""}
+                </p>
+                {weather && (
+                  <span className="text-[10px] uppercase tracking-wider text-white/50">
+                    {weather.county}
+                  </span>
+                )}
+              </div>
+
+              {weatherLoading && !weather && (
+                <p className="text-xs text-white/60">{t("state.loading")}</p>
+              )}
+              {weatherError && !weather && (
+                <p className="text-xs text-amber-100">{t("home.weatherUnavailable")}</p>
+              )}
+
+              {weather && (
+                <>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <WeatherStat
+                      label={t("home.temp")}
+                      value={`${Math.round(weather.current.tempC)}°C`}
+                    />
+                    <WeatherStat
+                      label={t("home.soil")}
+                      value={`${Math.round(weather.current.soilMoisturePct)}%`}
+                    />
+                    <WeatherStat
+                      label={t("home.rain")}
+                      value={rainFiveDays === null ? "—" : `${rainFiveDays} mm`}
+                    />
+                    <WeatherStat
+                      label={t("home.humidity")}
+                      value={`${Math.round(weather.current.humidityPct)}%`}
+                    />
+                  </div>
+                  {liveAdvisory && (
+                    <div className="mt-2 flex flex-wrap items-start gap-2">
+                      <p className="min-w-0 flex-1 text-xs leading-relaxed text-white/80">
+                        {liveAdvisory}
+                      </p>
+                      <AdvicePlayer
+                        text={swahiliAdvice}
+                        lang="sw"
+                        label={lang === "sw" ? "Sikia kwa Kiswahili" : "Hear it in Kiswahili"}
+                        compact
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
 
             {/* Mobile — orb-first, thumb-friendly */}
             <div className="relative mx-auto mt-8 flex w-[320px] max-w-full justify-center md:hidden">
@@ -230,24 +330,24 @@ export default function HomePage() {
           <div className="card-stack mt-8 md:mt-0">
             {content.cards.map((card, index) => (
               <article
-                key={card.title}
+                key={card.titleKey}
                 className={`glass-card${index > 0 ? " hidden md:block" : ""}`}
               >
                 <span className="eyebrow">{card.eyebrow}</span>
-                <h2 className="title">{card.title}</h2>
-                <p className="body">{card.body}</p>
+                <h2 className="title">{t(card.titleKey)}</h2>
+                <p className="body">{t(card.bodyKey)}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   {card.action && (
                     <button
                       type="button"
                       className="pill-btn primary"
-                      onClick={card.action.onClick}
+                      onClick={() => go(card.action!.path)}
                     >
-                      {card.action.label}
+                      {t(card.action.labelKey)}
                     </button>
                   )}
                   <AdvicePlayer
-                    text={`${card.title}. ${card.body}`}
+                    text={`${t(card.titleKey)}. ${t(card.bodyKey)}`}
                     lang="sw"
                     label="Hear it in Kiswahili"
                     compact
@@ -259,13 +359,18 @@ export default function HomePage() {
         </section>
 
         <p className="sr-only" aria-live="polite">
-          {announcement}
+          {t(`home.announce.${moment}`) || announcement}
         </p>
       </main>
 
       <SeasonRibbon moment={moment} onChange={select} />
       <FullViewDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
-      <AskPrompt open={askOpen} onClose={() => setAskOpen(false)} />
+      <AskPrompt
+        open={askOpen}
+        onClose={() => setAskOpen(false)}
+        county={county}
+        crop={farmer?.primaryCrop}
+      />
     </div>
   );
 }
