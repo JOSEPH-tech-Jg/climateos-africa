@@ -328,6 +328,11 @@ export default function HomePage() {
           </div>
 
           <div className="card-stack mt-8 md:mt-0">
+            <p className="mb-3 rounded-xl border border-white/12 bg-[#100b1b]/70 px-3 py-2 text-[11px] leading-relaxed text-white/60">
+              Story cards are illustrative. The weather panel above is the live data on
+              this page. Capability status is listed on{" "}
+              <a className="underline" href="/status">the status page</a>.
+            </p>
             {content.cards.map((card, index) => (
               <article
                 key={card.titleKey}

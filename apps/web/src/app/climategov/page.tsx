@@ -13,19 +13,19 @@ export default function ClimateGovPage() {
 
   const content = {
     eyebrow: "ClimateGov · National",
-    headline: "Drought emergency in Turkana County.",
-    explanation: "Severe drought conditions — emergency response activated. Resource allocations dispatched.",
+    headline: "County planning records, not an official emergency declaration.",
+    explanation: "Outlooks are built from tenant-entered county assessments. No national met or hydrology feed is connected.",
     cards: [
       {
         eyebrow: "ClimateGov",
-        title: "Emergency response activated",
-        body: "Turkana County — drought watch level elevated. Resources dispatched.",
+        title: "Food-security outlook",
+        body: "Ranks assessed counties, or returns insufficient_data when no assessment is stored. Never invents a ranking.",
         action: { label: "View response", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateGov",
-        title: "Resource allocations — 24 this week",
-        body: "Food, water, and medical supplies distributed to 3 counties.",
+        title: "Resource allocation records",
+        body: "Record what was allocated. ClimateOS does not dispatch supplies or measure their impact.",
         action: { label: "View allocations", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
@@ -36,15 +36,15 @@ export default function ClimateGovPage() {
   };
 
   const alerts = [
-    { type: "Drought", region: "Turkana County", severity: "emergency", description: "Severe drought conditions - emergency response activated", time: "2 hours ago" },
-    { type: "Flood", region: "Tana River Basin", severity: "warning", description: "River levels rising - monitor low-lying areas", time: "5 hours ago" },
-    { type: "Wildfire", region: "Mount Kenya Forest", severity: "watch", description: "Wildfire risk elevated - monitoring active", time: "yesterday" },
+    { type: "Drought", region: "Sample county", severity: "example", description: "Sample alert record; not an official warning", time: "—" },
+    { type: "Flood", region: "Sample basin", severity: "example", description: "Sample alert record; not an official warning", time: "—" },
+    { type: "Wildfire", region: "Sample forest", severity: "example", description: "Sample alert record; not an official warning", time: "—" },
   ];
 
   const allocations = [
-    { region: "Turkana County", resource: "Emergency Food", amount: "500 tons", status: "Dispatched", date: "2026-10-25" },
-    { region: "Tana River Basin", resource: "Flood Relief", amount: "300 kits", status: "In Transit", date: "2026-10-26" },
-    { region: "Mount Kenya", resource: "Firefighting Equipment", amount: "12 units", status: "Planned", date: "2026-10-28" },
+    { region: "Sample county", resource: "Emergency Food", amount: "Sample", status: "Example", date: "—" },
+    { region: "Sample basin", resource: "Flood Relief", amount: "Sample", status: "Example", date: "—" },
+    { region: "Sample forest", resource: "Firefighting Equipment", amount: "Sample", status: "Example", date: "—" },
   ];
 
   return (
@@ -60,10 +60,10 @@ export default function ClimateGovPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "National Alerts", value: "12", trend: "+3", unit: "this week", icon: ShieldAlert },
-            { name: "Active Disasters", value: "3", trend: "-1", unit: "active", icon: ShieldAlert },
-            { name: "Resource Allocations", value: "24", trend: "+5", unit: "this week", icon: Building },
-            { name: "Counties Covered", value: "47", trend: "+2", unit: "counties", icon: MapPin },
+            { name: "Alert Records", value: "0", trend: "", unit: "tenant records below", icon: ShieldAlert },
+            { name: "Disaster Records", value: "0", trend: "", unit: "no official feed", icon: ShieldAlert },
+            { name: "Allocation Records", value: "0", trend: "", unit: "tenant records below", icon: Building },
+            { name: "Counties Assessed", value: "0", trend: "", unit: "no national coverage", icon: MapPin },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">

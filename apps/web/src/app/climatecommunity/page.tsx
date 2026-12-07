@@ -13,19 +13,19 @@ export default function ClimateCommunityPage() {
 
   const content = {
     eyebrow: "ClimateCommunity · Cooperatives",
-    headline: "Your cooperative has KES 8.4M in group financing.",
-    explanation: "42 cooperatives registered. Group insurance covers 128 policies.",
+    headline: "Record cooperatives, courses and jobs in one tenant.",
+    explanation: "Community records are tenant-entered. ClimateOS does not verify membership, course enrolment or job listings.",
     cards: [
       {
         eyebrow: "ClimateCommunity",
-        title: "Nairobi Smallholders Co-op",
-        body: "124 members. Active. Maize farming focus.",
+        title: "Cooperative records",
+        body: "Keep member and cooperative details with the rest of the tenant. No external registry check.",
         action: { label: "View coop", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateCommunity",
-        title: "Green Jobs — 156 open",
-        body: "Climate risk analyst, sustainable agriculture officer, carbon project coordinator.",
+        title: "Learning and jobs",
+        body: "Publish course and job records. Listings are not verified and no placement is guaranteed.",
         action: { label: "Browse jobs", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
@@ -36,20 +36,20 @@ export default function ClimateCommunityPage() {
   };
 
   const cooperatives = [
-    { name: "Nairobi Smallholders Co-op", members: "124", location: "Kiambu, KE", focus: "Maize farming", status: "Active" },
-    { name: "Lake Basin Farmers Group", members: "85", location: "Kisumu, KE", focus: "Rice farming", status: "Active" },
-    { name: "Rift Valley Growers", members: "200", location: "Nakuru, KE", focus: "Wheat farming", status: "Active" },
-    { name: "Mount Kenya Reforestation Co-op", members: "67", location: "Nanyuki, KE", focus: "Tree planting", status: "Active" },
+    { name: "Nairobi Smallholders Co-op", members: "Sample", location: "Kiambu, KE", focus: "Maize farming", status: "Example" },
+    { name: "Lake Basin Farmers Group", members: "Sample", location: "Kisumu, KE", focus: "Rice farming", status: "Example" },
+    { name: "Rift Valley Growers", members: "Sample", location: "Nakuru, KE", focus: "Wheat farming", status: "Example" },
+    { name: "Mount Kenya Reforestation Co-op", members: "Sample", location: "Nanyuki, KE", focus: "Tree planting", status: "Example" },
   ];
 
   const courses = [
-    { name: "Climate Literacy Basics", provider: "ClimateOS Academy", duration: "4 weeks", level: "Beginner", students: "1,240", status: "Active" },
-    { name: "Sustainable Farming Practices", provider: "AgriExtension", duration: "6 weeks", level: "Intermediate", students: "890", status: "Active" },
+    { name: "Climate Literacy Basics", provider: "ClimateOS Academy", duration: "4 weeks", level: "Beginner", students: "Sample", status: "Example" },
+    { name: "Sustainable Farming Practices", provider: "AgriExtension", duration: "6 weeks", level: "Intermediate", students: "Sample", status: "Example" },
   ];
 
   const jobs = [
-    { title: "Climate Risk Analyst", company: "ClimateOS Africa", location: "Nairobi, KE", type: "Full-time", salary: "KES 120K/month", posted: "2 days ago" },
-    { title: "Sustainable Agriculture Officer", company: "Ministry of Agriculture", location: "Kiambu, KE", type: "Full-time", salary: "KES 95K/month", posted: "1 week ago" },
+    { title: "Climate Risk Analyst", company: "Sample employer", location: "Nairobi, KE", type: "Full-time", salary: "Not disclosed", posted: "Sample" },
+    { title: "Sustainable Agriculture Officer", company: "Sample employer", location: "Kiambu, KE", type: "Full-time", salary: "Not disclosed", posted: "Sample" },
   ];
 
   return (
@@ -65,10 +65,10 @@ export default function ClimateCommunityPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Cooperatives", value: "42", trend: "+5", unit: "registered", icon: Users },
-            { name: "Active Courses", value: "18", trend: "+3", unit: "active", icon: BookOpen },
-            { name: "Green Jobs", value: "156", trend: "+23", unit: "open", icon: Briefcase },
-            { name: "Discussion Topics", value: "312", trend: "+45", unit: "this week", icon: MessageCircle },
+            { name: "Cooperatives", value: "0", trend: "", unit: "tenant records below", icon: Users },
+            { name: "Courses", value: "0", trend: "", unit: "tenant records below", icon: BookOpen },
+            { name: "Jobs", value: "0", trend: "", unit: "unverified listings", icon: Briefcase },
+            { name: "Discussion Topics", value: "0", trend: "", unit: "tenant records below", icon: MessageCircle },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">

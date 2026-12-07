@@ -13,24 +13,24 @@ export default function ClimateCarbonPage() {
 
   const content = {
     eyebrow: "ClimateCarbon · Credits",
-    headline: "1.2 tCO₂ verified from your grass strip.",
-    explanation: "Payment of KES 18,000 will be sent to your M-Pesa next week.",
+    headline: "Record restoration; measure before you claim.",
+    explanation: "A measurement is evidence, not a credit. Credits stay non-tradable until a verifier records a registry name and ID.",
     cards: [
       {
         eyebrow: "ClimateCarbon",
-        title: "Carbon credits earned",
-        body: "1,240 credits registered. Ready for marketplace sale.",
-        action: { label: "Sell credits", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+        title: "Carbon credit lifecycle",
+        body: "verified_mrv → registered → retired. Buyers only see registered, issued or retired credits.",
+        action: { label: "See credits", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateCarbon",
-        title: "Restoration project",
-        body: "Mount Kenya reforestation — 3.2 ktCO₂ measured this quarter.",
+        title: "Registry entry is manual",
+        body: "ClimateOS records the registry name and ID a verifier supplies. It does not query a registry API.",
         action: { label: "View project", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "carbon", label: "Carbon plot — verified", x: 60, y: 50, color: "#FFD58A" },
+      { id: "carbon", label: "Carbon plot — records", x: 60, y: 50, color: "#FFD58A" },
       { id: "tree", label: "Tree registration zone", x: 80, y: 55 },
     ],
   };
@@ -48,10 +48,10 @@ export default function ClimateCarbonPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Registered Projects", value: "12", trend: "3", unit: "this quarter", icon: Leaf },
-            { name: "Land Restored", value: "840 ha", trend: "+15%", unit: "verified", icon: TreePine },
-            { name: "Carbon Sequestered", value: "12.4 ktCO₂", trend: "+8%", unit: "measured", icon: Droplet },
-            { name: "Carbon Earnings", value: "KES 3.2M", trend: "+18%", unit: "paid out", icon: Palette },
+            { name: "Projects Recorded", value: "0", trend: "", unit: "tenant records below", icon: Leaf },
+            { name: "Land Restored", value: "—", trend: "", unit: "no measured total", icon: TreePine },
+            { name: "Carbon Sequestered", value: "—", trend: "", unit: "no validated total", icon: Droplet },
+            { name: "Registry Credits", value: "Manual", trend: "", unit: "verifier-entered IDs", icon: Palette },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">
@@ -91,9 +91,9 @@ export default function ClimateCarbonPage() {
               <CardContent>
                 <div className="space-y-3">
                   {[
-                    { project: "Mount Kenya Reforestation", measured: "2026 Q2", amount: "3.2 ktCO₂", method: "Satellite + field", verified: "Yes" },
-                    { project: "Tana River Buffer", measured: "2026 Q2", amount: "2.1 ktCO₂", method: "Satellite + field", verified: "Yes" },
-                    { project: "Kakamega Agroforestry", measured: "2026 Q2", amount: "7.1 ktCO₂", method: "Satellite + field", verified: "Pending" },
+                    { project: "Mount Kenya Reforestation", measured: "Field record", amount: "Not validated", method: "No satellite feed", verified: "Internal" },
+                    { project: "Tana River Buffer", measured: "Field record", amount: "Not validated", method: "No satellite feed", verified: "Internal" },
+                    { project: "Kakamega Agroforestry", measured: "Field record", amount: "Not validated", method: "No satellite feed", verified: "Pending" },
                   ].map((m, idx) => (
                     <div key={idx} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
                       <div className="flex-1">
@@ -119,15 +119,15 @@ export default function ClimateCarbonPage() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-white/60">Carbon earnings</span>
-                    <span className="text-sm font-medium text-white">KES 3.2M</span>
+                    <span className="text-sm font-medium text-white">No settlement</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-white/60">Restoration earnings</span>
-                    <span className="text-sm font-medium text-white">KES 1.8M</span>
+                    <span className="text-sm font-medium text-white">No settlement</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-white/60">Biodiversity credits</span>
-                    <span className="text-sm font-medium text-white">KES 420K</span>
+                    <span className="text-sm font-medium text-white">Not offered</span>
                   </div>
                 </div>
               </CardContent>

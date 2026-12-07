@@ -13,25 +13,25 @@ export default function ClimateMarketPage() {
 
   const content = {
     eyebrow: "ClimateMarket · Prices",
-    headline: "Buyers are waiting. Maize at KES 85/kg.",
-    explanation: "Three buyers have open orders. Your harvest could sell in 10 days.",
+    headline: "Connect produce to buyers. Prices are asking prices, not transactions.",
+    explanation: "Listings and buy orders are tenant records. No exchange or settlement feed is connected.",
     cards: [
       {
         eyebrow: "ClimateMarket",
-        title: "Forward contract — maize",
-        body: "East Africa Processors wants 5,000 kg at KES 90/kg.",
-        action: { label: "Accept offer", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+        title: "Listings and buy orders",
+        body: "Record what you have and what buyers have offered. A match is a record, not a guaranteed sale.",
+        action: { label: "Open marketplace", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateLogistics",
-        title: "Cold-chain truck available",
-        body: "Book a 3-ton truck for harvest transport.",
+        title: "Transport records",
+        body: "Book and track a logistics record. Cold-chain availability is entered by the operator.",
         action: { label: "Book truck", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
       { id: "buyer", label: "Buyer — Nakuru", x: 85, y: 40, color: "#FFD58A" },
-      { id: "plot", label: "Your plot — 4.2 ha", x: 35, y: 60 },
+      { id: "plot", label: "Farm plot", x: 35, y: 60 },
     ],
   };
 
@@ -48,10 +48,10 @@ export default function ClimateMarketPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Active Listings", value: "156", trend: "+12", unit: "this week", icon: BarChart },
-            { name: "Active Buy Orders", value: "89", trend: "+23", unit: "open orders", icon: DollarSign },
-            { name: "Active Buyers", value: "2,840", trend: "+45", unit: "verified buyers", icon: Users },
-            { name: "Total Volume", value: "KES 18.5M", trend: "+22%", unit: "traded", icon: Wallet },
+            { name: "Open Listings", value: "0", trend: "", unit: "tenant records below", icon: BarChart },
+            { name: "Open Buy Orders", value: "0", trend: "", unit: "tenant records below", icon: DollarSign },
+            { name: "Buyers", value: "Unverified", trend: "", unit: "no identity check", icon: Users },
+            { name: "Trade Volume", value: "—", trend: "", unit: "no settled total", icon: Wallet },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">
@@ -72,7 +72,7 @@ export default function ClimateMarketPage() {
           <div className="lg:col-span-2">
             <Card className="p-0 h-[500px]">
               <CardHeader>
-                <CardTitle>Active Listings</CardTitle>
+                <CardTitle>Sample listings</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[380px] overflow-y-auto">
@@ -88,9 +88,9 @@ export default function ClimateMarketPage() {
                     </thead>
                     <tbody>
                       {[
-                        { name: "Maize Grain", seller: "Nairobi Smallholders Co-op", quantity: "5,000 kg", price: "KES 85/kg", status: "Active" },
-                        { name: "Rice Paddy", seller: "Lake Basin Farmers Group", quantity: "3,200 kg", price: "KES 110/kg", status: "Active" },
-                        { name: "Wheat Grain", seller: "Rift Valley Growers", quantity: "8,000 kg", price: "KES 95/kg", status: "Active" },
+                        { name: "Maize Grain", seller: "Sample seller", quantity: "Sample", price: "Asking price", status: "Example" },
+                        { name: "Rice Paddy", seller: "Sample seller", quantity: "Sample", price: "Asking price", status: "Example" },
+                        { name: "Wheat Grain", seller: "Sample seller", quantity: "Sample", price: "Asking price", status: "Example" },
                       ].map((listing) => (
                         <tr key={listing.name} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{listing.name}</td>
@@ -111,33 +111,33 @@ export default function ClimateMarketPage() {
           <div className="flex flex-col gap-6">
             <Card>
               <CardHeader>
-                <CardTitle>Market Intelligence</CardTitle>
+                <CardTitle>Asking-price basis</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-medium text-white">Maize Price Trend</div>
-                      <p className="text-xs text-white/60">↗ KES 85/kg (+5% vs last week)</p>
+                      <div className="text-xs font-medium text-white">Price range</div>
+                      <p className="text-xs text-white/60">Asking prices from open listings</p>
                     </div>
-                    <span className="text-xs font-bold text-white">↑ 5%</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-white" />
-                    <span className="text-xs font-medium text-white">Demand Increasing</span>
-                    <span className="text-xs font-bold text-white">+12%</span>
+                    <span className="text-xs font-bold text-white">No live feed</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-white/20" />
-                    <span className="text-xs font-medium text-white">Supply Decreasing</span>
-                    <span className="text-xs font-bold text-white">-8%</span>
+                    <span className="text-xs font-medium text-white">Transaction prices</span>
+                    <span className="text-xs font-bold text-white">Not available</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-white/20" />
+                    <span className="text-xs font-medium text-white">Price forecasting</span>
+                    <span className="text-xs font-bold text-white">Not validated</span>
                   </div>
                 </div>
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Open Buy Orders</CardTitle>
+                <CardTitle>Sample buy orders</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[180px] overflow-y-auto">
@@ -153,9 +153,9 @@ export default function ClimateMarketPage() {
                     </thead>
                     <tbody>
                       {[
-                        { name: "East Africa Processors", product: "Maize", quantity: "10,000 kg", offer: "KES 90/kg", status: "Open" },
-                        { name: "Nairobi Millers", product: "Wheat", quantity: "5,000 kg", price: "KES 100/kg", status: "Open" },
-                        { name: "Lake Basin Traders", product: "Rice", quantity: "4,000 kg", price: "KES 115/kg", status: "Open" },
+                        { name: "Sample buyer", product: "Maize", quantity: "Sample", offer: "Sample offer", status: "Example" },
+                        { name: "Sample buyer", product: "Wheat", quantity: "Sample", offer: "Sample offer", status: "Example" },
+                        { name: "Sample buyer", product: "Rice", quantity: "Sample", offer: "Sample offer", status: "Example" },
                       ].map((order, idx) => (
                         <tr key={order.name} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{order.name}</td>

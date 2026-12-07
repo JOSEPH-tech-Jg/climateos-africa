@@ -1,5 +1,11 @@
 # ClimateOS Africa - Business Model and Investor Pitch
 
+> **Targets and design intent, not verified results.** Market sizes are estimates.
+> Farmer counts, ARR and roadmap numbers are goals. Capability claims must be read
+> against [`claims-and-evidence.md`](claims-and-evidence.md): satellite
+> verification and instant payouts are not connected, and carbon registry checks
+> are manual.
+
 ## Mission
 
 ClimateOS Africa is an AI-powered operating system for climate resilience, food security, environmental restoration, agricultural finance, and agricultural commerce across Africa.
@@ -11,7 +17,7 @@ The goal is to help governments, NGOs, banks, insurers, agribusinesses, and farm
 ### Primary Markets
 - **Governments**: National and county climate dashboards, food security monitoring, disaster response
 - **Banks & MFIs**: Climate-smart loans, AI credit scoring, parametric insurance
-- **Insurers**: Parametric insurance, satellite-verified claims, instant payouts
+- **Insurers**: Parametric insurance design support, claims records (satellite verification and instant payouts are not connected)
 - **Agribusinesses**: Supply chain visibility, market intelligence, contract farming
 - **Farmers**: Farm registration, advisories, loans, insurance, carbon earnings
 

@@ -53,7 +53,7 @@ export default function NGOPage() {
               </div>
               <h3 className="text-lg font-bold text-primary-foreground mb-2">Restoration Tracking</h3>
               <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
-                Monitor reforestation, agroforestry, grassland restoration, and wetland restoration projects with satellite verification.
+                Record reforestation, agroforestry, grassland and wetland restoration projects from field measurements. Satellite verification is not connected; credits stay non-tradable until a verifier records a registry name and ID.
               </p>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-success" /> Tree registration</li>
@@ -67,11 +67,11 @@ export default function NGOPage() {
               </div>
               <h3 className="text-lg font-bold text-primary-foreground mb-2">Impact Reporting</h3>
               <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
-                Generate impact reports with validated data on carbon sequestration, restoration hectares, and farmer livelihood improvements.
+                Generate reports from tenant-entered measurements. Carbon and hectare totals are not validated unless a separate verification record says so.
               </p>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-success" /> Impact reporting</li>
-                <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-success" /> Satellite verification</li>
+                <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-success" /> Satellite verification (not connected)</li>
                 <li className="flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-success" /> Audit trails</li>
               </ul>
             </div>

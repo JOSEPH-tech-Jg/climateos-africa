@@ -13,24 +13,24 @@ export default function ClimateFinancePage() {
 
   const content = {
     eyebrow: "ClimateFinance · Loans",
-    headline: "KES 25,000 input loan pre-approved.",
-    explanation: "Accept now to buy seeds and fertilizer before the planting window opens.",
+    headline: "Record loans and applications. Settlement stays with licensed partners.",
+    explanation: "The credit indicator is decision support, not underwriting. M-Pesa is simulated unless the provider is configured.",
     cards: [
       {
         eyebrow: "ClimateFinance",
-        title: "Input loan — KES 25,000",
-        body: "9.5% rate, 6-month term. Funds available instantly via M-Pesa.",
-        action: { label: "Accept loan", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+        title: "Loan and application records",
+        body: "Request and track a loan record in the tenant. No funds move while payments are in simulator mode.",
+        action: { label: "Open records", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateFinance",
-        title: "Credit score: 642",
-        body: "Your score improved by 12 points this month.",
+        title: "Indicative credit indicator",
+        body: "Returns notLenderDecision: true. It is not underwriting and no bank uses it in production today.",
         action: { label: "View details", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "plot", label: "Your plot — 4.2 ha", x: 40, y: 55 },
+      { id: "plot", label: "Farm plot", x: 40, y: 55 },
       { id: "bank", label: "Nearest lender", x: 75, y: 45, color: "#FFD58A" },
     ],
   };
@@ -48,10 +48,10 @@ export default function ClimateFinancePage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Active Loans", value: "42", trend: "+5", unit: "this month", icon: Wallet },
-            { name: "Portfolio Value", value: "KES 18.2M", trend: "+12%", unit: "outstanding", icon: Wallet },
-            { name: "Insurance Policies", value: "128", trend: "+8", unit: "active", icon: Shield },
-            { name: "Avg Credit Score", value: "642", trend: "+12", unit: "points", icon: CreditCard },
+            { name: "Active Loan Records", value: "0", trend: "", unit: "tenant records below", icon: Wallet },
+            { name: "Portfolio Value", value: "—", trend: "", unit: "no settled total", icon: Wallet },
+            { name: "Insurance Records", value: "0", trend: "", unit: "tenant records below", icon: Shield },
+            { name: "Credit Indicator", value: "Indicative", trend: "", unit: "not a decision", icon: CreditCard },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">
@@ -72,7 +72,7 @@ export default function ClimateFinancePage() {
           <div className="lg:col-span-2">
             <Card className="p-0 h-[500px]">
               <CardHeader>
-                <CardTitle>Active Loans</CardTitle>
+                <CardTitle>Sample loan records</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[380px] overflow-y-auto">
@@ -88,9 +88,9 @@ export default function ClimateFinancePage() {
                     </thead>
                     <tbody>
                       {[
-                        { name: "Nairobi Smallholders Co-op", product: "Climate Loan", amount: "KES 50,000", rate: "9.5%", status: "Active" },
-                        { name: "Lake Basin Farmers Group", product: "Solar Irrigation", amount: "KES 75,000", rate: "8.0%", status: "Active" },
-                        { name: "Rift Valley Growers", product: "Equipment Financing", amount: "KES 120,000", rate: "10.0%", status: "Pending" },
+                        { name: "Nairobi Smallholders Co-op", product: "Climate Loan", amount: "Sample", rate: "Indicative", status: "Example" },
+                        { name: "Lake Basin Farmers Group", product: "Solar Irrigation", amount: "Sample", rate: "Indicative", status: "Example" },
+                        { name: "Rift Valley Growers", product: "Equipment Financing", amount: "Sample", rate: "Indicative", status: "Example" },
                       ].map((loan) => (
                         <tr key={loan.name} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{loan.name}</td>
@@ -133,10 +133,10 @@ export default function ClimateFinancePage() {
               <CardContent>
                 <div className="space-y-3">
                   {[
-                    { name: "Parametric Drought Insurance", type: "Drought", price: "KES 1,200", status: "Active" },
-                    { name: "Flood Insurance", type: "Flood", price: "KES 1,800", status: "Active" },
-                    { name: "Crop Insurance", type: "Crop Loss", price: "KES 1,500", status: "Active" },
-                    { name: "Livestock Insurance", type: "Mortality", price: "KES 900", status: "Available" },
+                    { name: "Parametric Drought Insurance", type: "Drought", price: "Indicative", status: "Sample" },
+                    { name: "Flood Insurance", type: "Flood", price: "Indicative", status: "Sample" },
+                    { name: "Crop Insurance", type: "Crop Loss", price: "Indicative", status: "Sample" },
+                    { name: "Livestock Insurance", type: "Mortality", price: "Indicative", status: "Sample" },
                   ].map((ins, idx) => (
                     <div key={ins.name} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
                       <div>

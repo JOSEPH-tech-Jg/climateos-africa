@@ -15,19 +15,19 @@ export default function ClimateLivestockPage() {
 
   const content = {
     eyebrow: "ClimateLivestock · Herd",
-    headline: "Bessie needs her rabies booster today.",
-    explanation: "Vaccination is due. Schedule a vet visit to keep your herd healthy.",
+    headline: "Record animals, health checks and grazing notes.",
+    explanation: "Livestock records are tenant-entered. Health advice is decision support for a qualified person to review.",
     cards: [
       {
         eyebrow: "ClimateLivestock",
-        title: "Vaccination due — Bessie",
-        body: "Rabies booster is overdue. Book a vet visit this week.",
-        action: { label: "Book vet", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+        title: "Health records",
+        body: "Log vaccinations and checks. ClimateOS does not replace a veterinarian's diagnosis.",
+        action: { label: "Open records", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateLivestock",
-        title: "Pasture rotation",
-        body: "Move herd to North pasture — grass is ready.",
+        title: "Grazing and pasture",
+        body: "Track rotation notes from the operator. No satellite pasture feed is connected.",
         action: { label: "Rotate", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
@@ -38,16 +38,16 @@ export default function ClimateLivestockPage() {
   };
 
   const animals = [
-    { name: "Bessie", breed: "Holstein", type: "Dairy Cow", age: "4 years", health: "Excellent", owner: "Nairobi Co-op", tag: "KE-001" },
-    { name: "Thunder", breed: "Boran", type: "Beef Cattle", age: "3 years", health: "Good", owner: "Rift Valley Growers", tag: "KE-002" },
-    { name: "Luna", breed: "Dorper", type: "Sheep", age: "2 years", health: "Good", owner: "Lake Basin Farmers", tag: "KE-003" },
-    { name: "Max", breed: "Boer", type: "Goat", age: "1 year", health: "Excellent", owner: "Western Co-op", tag: "KE-004" },
+    { name: "Sample animal", breed: "—", type: "Dairy Cow", age: "—", health: "Example", owner: "Sample cooperative", tag: "—" },
+    { name: "Sample animal", breed: "—", type: "Beef Cattle", age: "—", health: "Example", owner: "Sample cooperative", tag: "—" },
+    { name: "Sample animal", breed: "—", type: "Sheep", age: "—", health: "Example", owner: "Sample cooperative", tag: "—" },
+    { name: "Sample animal", breed: "—", type: "Goat", age: "—", health: "Example", owner: "Sample cooperative", tag: "—" },
   ];
 
   const advisories = [
-    { type: "Health", title: "Vaccination Due", detail: "Bessie - Rabies booster due", time: "1 day ago", severity: "warning" },
-    { type: "Grazing", title: "Pasture Rotation", detail: "Move herd to North pasture", time: "2 days ago", severity: "info" },
-    { type: "Health", title: "Pregnancy Check", detail: "Luna - Pregnancy confirmed", time: "3 days ago", severity: "success" },
+    { type: "Health", title: "Sample record", detail: "No live veterinary advisory feed", time: "—", severity: "warning" },
+    { type: "Grazing", title: "Sample record", detail: "Pasture notes are operator-entered", time: "—", severity: "info" },
+    { type: "Health", title: "Sample record", detail: "No live diagnostic feed", time: "—", severity: "success" },
   ];
 
   return (
@@ -63,10 +63,10 @@ export default function ClimateLivestockPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Registered Animals", value: "1,240", trend: "+12", unit: "this month", icon: Users },
-            { name: "Managed Herds", value: "85", trend: "+5", unit: "active herds", icon: Users },
-            { name: "Health Checks", value: "340", trend: "+18", unit: "this month", icon: Stethoscope },
-            { name: "Milk Production", value: "12.4k L", trend: "+8%", unit: "daily", icon: Droplet },
+            { name: "Registered Animals", value: "0", trend: "", unit: "tenant records below", icon: Users },
+            { name: "Managed Herds", value: "0", trend: "", unit: "tenant records below", icon: Users },
+            { name: "Health Checks", value: "0", trend: "", unit: "tenant records below", icon: Stethoscope },
+            { name: "Milk Production", value: "—", trend: "", unit: "not measured", icon: Droplet },
           ].map((stat) => (
             <Card key={stat.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScenePageLayout, type Moment } from "@/components/ScenePageLayout";
+import { DataModeNotice } from "@/components/DataModeNotice";
 
 export default function ClimateAIPage() {
   const [moment, setMoment] = useState<Moment>("now");
@@ -14,7 +15,7 @@ export default function ClimateAIPage() {
   const content = {
     eyebrow: "ClimateAI · AI Core",
     headline: "Ask about climate, crops, finance, or markets.",
-    explanation: "16 AI models across 6 categories power every module. Speak in English or Kiswahili.",
+    explanation: "17 reference models across 6 categories power the module logic. Their accuracy has not been independently validated, so no accuracy figure is published.",
     cards: [
       {
         eyebrow: "ClimateAI",
@@ -24,23 +25,23 @@ export default function ClimateAIPage() {
       },
       {
         eyebrow: "ClimateAI",
-        title: "16 models deployed",
-        body: "94.2% average accuracy across all models.",
+        title: "17 reference models",
+        body: "Rule-based implementations with a stable score contract. Validation is pending.",
         action: { label: "View models", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "ai", label: "AI Core — active", x: 50, y: 40, color: "#FFD58A" },
+      { id: "ai", label: "AI Core — reference models", x: 50, y: 40, color: "#FFD58A" },
     ],
   };
 
   const models = [
-    { name: "Flood Prediction", type: "Regression", accuracy: "94.2%", status: "Active", trained: "2 days ago", category: "Climate AI" },
-    { name: "Drought Prediction", type: "Regression", accuracy: "89.7%", status: "Active", trained: "1 day ago", category: "Climate AI" },
-    { name: "Weather Forecasting", type: "Regression", accuracy: "91.5%", status: "Active", trained: "6 hours ago", category: "Climate AI" },
-    { name: "Crop Recommendation", type: "Classification", accuracy: "91.5%", status: "Active", trained: "3 days ago", category: "Agricultural AI" },
-    { name: "Credit Scoring", type: "Classification", accuracy: "92.1%", status: "Active", trained: "1 week ago", category: "Finance AI" },
-    { name: "Price Prediction", type: "Regression", accuracy: "87.8%", status: "Active", trained: "4 days ago", category: "Market AI" },
+    { name: "Flood Prediction", type: "Regression", validation: "Not validated", status: "Reference", evidence: "Contract test only", category: "Climate AI" },
+    { name: "Drought Prediction", type: "Regression", validation: "Not validated", status: "Reference", evidence: "Contract test only", category: "Climate AI" },
+    { name: "Weather Forecasting", type: "Regression", validation: "Not validated", status: "Reference", evidence: "Contract test only", category: "Climate AI" },
+    { name: "Crop Recommendation", type: "Classification", validation: "Not validated", status: "Reference", evidence: "Contract test only", category: "Agricultural AI" },
+    { name: "Credit Scoring", type: "Classification", validation: "Not validated", status: "Reference", evidence: "Contract test only", category: "Finance AI" },
+    { name: "Price Prediction", type: "Regression", validation: "Not validated", status: "Reference", evidence: "Contract test only", category: "Market AI" },
   ];
 
   const categories = [
@@ -63,12 +64,21 @@ export default function ClimateAIPage() {
       moduleKey="climateai"
     >
       <div className="space-y-6">
+        <DataModeNotice
+          mode="partial"
+          title="Reference model catalogue, not a measured accuracy report"
+        >
+          The models below are implemented and contract-tested. They have not been
+          independently validated against field outcomes, so no accuracy, usage or
+          training-recency figure is shown. Treat every output as decision support
+          that a qualified person must review.
+        </DataModeNotice>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Active Models", value: "16", trend: "+2", unit: "deployed", icon: Brain },
-            { name: "Predictions Today", value: "12,840", trend: "+15%", unit: "predictions", icon: Bot },
-            { name: "Avg Accuracy", value: "94.2%", trend: "+2.3%", unit: "overall accuracy", icon: BarChart3 },
-            { name: "AI Interactions", value: "3,240", trend: "+45%", unit: "today", icon: Users },
+            { name: "Reference Models", value: "17", trend: "", unit: "in the AI engine", icon: Brain },
+            { name: "Validated Models", value: "0", trend: "", unit: "independent review pending", icon: Bot },
+            { name: "Accuracy Claims", value: "None", trend: "", unit: "until measured", icon: BarChart3 },
+            { name: "Guidance Mode", value: "Rules", trend: "", unit: "or external LLM when keyed", icon: Users },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">
@@ -99,10 +109,10 @@ export default function ClimateAIPage() {
                       <tr className="border-b border-white/10 text-left">
                         <th className="pb-3 text-xs font-medium text-white/60">Model</th>
                         <th className="pb-3 text-xs font-medium text-white/60">Type</th>
-                        <th className="pb-3 text-xs font-medium text-white/60">Accuracy</th>
+                        <th className="pb-3 text-xs font-medium text-white/60">Validation</th>
                         <th className="pb-3 text-xs font-medium text-white/60">Category</th>
                         <th className="pb-3 text-xs font-medium text-white/60">Status</th>
-                        <th className="pb-3 text-xs font-medium text-white/60">Last Trained</th>
+                        <th className="pb-3 text-xs font-medium text-white/60">Evidence</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -110,12 +120,12 @@ export default function ClimateAIPage() {
                         <tr key={m.name} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{m.name}</td>
                           <td className="py-3 text-sm text-white/60">{m.type}</td>
-                          <td className="py-3 text-sm font-medium text-white">{m.accuracy}</td>
+                          <td className="py-3 text-sm font-medium text-white">{m.validation}</td>
                           <td className="py-3 text-sm text-white/60">{m.category}</td>
                           <td className="py-3 text-sm">
                             <span className="px-2 py-0.5 rounded text-xs font-bold bg-white/10 text-white">{m.status}</span>
                           </td>
-                          <td className="py-3 text-sm text-white/60">{m.trained}</td>
+                          <td className="py-3 text-sm text-white/60">{m.evidence}</td>
                         </tr>
                       ))}
                     </tbody>

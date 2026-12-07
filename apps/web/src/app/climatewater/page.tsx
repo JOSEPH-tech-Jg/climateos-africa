@@ -13,45 +13,45 @@ export default function ClimateWaterPage() {
 
   const content = {
     eyebrow: "ClimateWater · Monitoring",
-    headline: "Borehole BH-042 is running low.",
-    explanation: "Water level at 15m — below alert threshold. Restrict non-essential use.",
+    headline: "Record water points, levels and irrigation plans.",
+    explanation: "Levels and schedules are operator-entered. No river gauge, borehole sensor or dam telemetry feed is connected.",
     cards: [
       {
         eyebrow: "ClimateWater",
-        title: "Water level alert — BH-042",
-        body: "15m depth — critical. Schedule borehole recharge.",
+        title: "Water point records",
+        body: "Record a level and the time it was observed. There is no live sensor reading.",
         action: { label: "View details", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateWater",
-        title: "Irrigation schedule",
-        body: "Daily 6:00 AM for maize — 2 hours duration.",
+        title: "Irrigation schedules",
+        body: "Keep a plan for the farm. ClimateOS does not control irrigation hardware.",
         action: { label: "View schedule", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "borehole", label: "Borehole BH-042 — Low", x: 75, y: 50, color: "#FFD58A" },
-      { id: "river", label: "Tana River Station", x: 40, y: 55 },
+      { id: "borehole", label: "Sample borehole", x: 75, y: 50, color: "#FFD58A" },
+      { id: "river", label: "Sample river station", x: 40, y: 55 },
     ],
   };
 
   const stations = [
-    { name: "Tana River Station", type: "River", location: "Embu, KE", level: "2.45 m", status: "Normal" },
-    { name: "Masinga Dam", type: "Dam", location: "Embu, KE", level: "85%", status: "Normal" },
-    { name: "Borehole BH-042", type: "Borehole", location: "Kiambu, KE", level: "15 m", status: "Low" },
-    { name: "Reservoir Alpha", type: "Reservoir", location: "Kiambu, KE", level: "90%", status: "Normal" },
+    { name: "Sample river station", type: "River", location: "Embu, KE", level: "Manual", status: "Example" },
+    { name: "Sample dam", type: "Dam", location: "Embu, KE", level: "Manual", status: "Example" },
+    { name: "Sample borehole", type: "Borehole", location: "Kiambu, KE", level: "Manual", status: "Example" },
+    { name: "Sample reservoir", type: "Reservoir", location: "Kiambu, KE", level: "Manual", status: "Example" },
   ];
 
   const qualityAlerts = [
-    { type: "pH Level", location: "Tana River", value: "6.8", status: "Normal", time: "1 hour ago" },
-    { type: "Turbidity", location: "Masinga Dam", value: "12 NTU", status: "Normal", time: "2 hours ago" },
-    { name: "Borehole BH-042", type: "Water Level", location: "Kiambu, KE", value: "15 m", status: "Low", time: "3 days ago" },
+    { type: "pH Level", location: "Sample site", value: "Manual", status: "Example", time: "—" },
+    { type: "Turbidity", location: "Sample site", value: "Manual", status: "Example", time: "—" },
+    { name: "Sample borehole", type: "Water Level", location: "Kiambu, KE", value: "Manual", status: "Example", time: "—" },
   ];
 
   const irrigation = [
-    { farm: "Nairobi Smallholders Co-op", crop: "Maize", schedule: "Daily 6:00 AM", duration: "2 hours", status: "Scheduled" },
-    { farm: "Lake Basin Farmers Group", crop: "Rice", schedule: "Daily 5:30 AM", duration: "3 hours", status: "Scheduled" },
-    { farm: "Rift Valley Growers", crop: "Wheat", schedule: "Every 2 days", duration: "4 hours", status: "Scheduled" },
+    { farm: "Sample cooperative", crop: "Maize", schedule: "Sample", duration: "—", status: "Example" },
+    { farm: "Sample cooperative", crop: "Rice", schedule: "Sample", duration: "—", status: "Example" },
+    { farm: "Sample cooperative", crop: "Wheat", schedule: "Sample", duration: "—", status: "Example" },
   ];
 
   return (
@@ -67,10 +67,10 @@ export default function ClimateWaterPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "River Monitoring", value: "24", trend: "+2", unit: "stations", icon: Droplets },
-            { name: "Dam Monitoring", value: "8", trend: "0", unit: "dams", icon: Droplet },
-            { name: "Boreholes", value: "156", trend: "+12", unit: "monitored", icon: Droplet },
-            { name: "Reservoirs", value: "12", trend: "+3", unit: "tracked", icon: Waves },
+            { name: "River Stations", value: "0", trend: "", unit: "no gauge feed", icon: Droplets },
+            { name: "Dam Records", value: "0", trend: "", unit: "operator-entered", icon: Droplet },
+            { name: "Boreholes", value: "0", trend: "", unit: "no sensor feed", icon: Droplet },
+            { name: "Reservoirs", value: "0", trend: "", unit: "operator-entered", icon: Waves },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">

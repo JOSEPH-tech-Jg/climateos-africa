@@ -13,38 +13,38 @@ export default function ClimateLogisticsPage() {
 
   const content = {
     eyebrow: "ClimateLogistics · Transport",
-    headline: "Your truck is in transit to Mombasa.",
-    explanation: "TRK-001 is 4 hours from delivery. Cold chain temperature is stable at -18°C.",
+    headline: "Record shipments, vehicles and cold-chain notes.",
+    explanation: "Routes, drivers and temperatures are operator-entered. No live vehicle telemetry or cold-chain sensor feed is connected.",
     cards: [
       {
         eyebrow: "ClimateLogistics",
-        title: "TRK-001 — In Transit",
-        body: "Nairobi → Mombasa. ETA: 4 hours. Temperature: -18°C.",
+        title: "Shipment records",
+        body: "Track a booking and its status in the tenant. Location updates are manual.",
         action: { label: "Track", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateLogistics",
-        title: "Cold storage available",
-        body: "Nairobi Cold Store A has 15% capacity free.",
+        title: "Cold storage records",
+        body: "Capacity is entered by the facility operator, not read from a sensor.",
         action: { label: "Book", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "truck", label: "TRK-001 — Nairobi → Mombasa", x: 60, y: 45, color: "#FFD58A" },
-      { id: "warehouse", label: "Nairobi Cold Store A", x: 30, y: 65 },
+      { id: "truck", label: "Sample route", x: 60, y: 45, color: "#FFD58A" },
+      { id: "warehouse", label: "Sample cold store", x: 30, y: 65 },
     ],
   };
 
   const shipments = [
-    { route: "Nairobi → Mombasa", driver: "John Kamau", vehicle: "TRK-001", status: "In Transit", eta: "4 hrs", temp: "-18°C" },
-    { route: "Nakuru → Kisumu", driver: "Sarah Wanjiku", vehicle: "TRK-012", status: "Loading", eta: "2 hrs", temp: "-20°C" },
-    { route: "Eldoret → Nairobi", driver: "David Ochieng", vehicle: "TRK-007", status: "Delivered", eta: "Completed", temp: "N/A" },
+    { route: "Sample route", driver: "Sample", vehicle: "—", status: "Example", eta: "—", temp: "Manual" },
+    { route: "Sample route", driver: "Sample", vehicle: "—", status: "Example", eta: "—", temp: "Manual" },
+    { route: "Sample route", driver: "Sample", vehicle: "—", status: "Example", eta: "—", temp: "Manual" },
   ];
 
   const coldStorage = [
-    { name: "Nairobi Cold Store A", location: "Nairobi, KE", temp: "-18°C", capacity: "85%", status: "Available" },
-    { name: "Mombasa Cold Storage", location: "Mombasa, KE", temp: "-20°C", capacity: "92%", status: "Limited" },
-    { name: "Kisumu Cold Chain", location: "Kisumu, KE", temp: "-15°C", capacity: "78%", status: "Available" },
+    { name: "Sample cold store", location: "Nairobi, KE", temp: "Manual", capacity: "—", status: "Example" },
+    { name: "Sample cold store", location: "Mombasa, KE", temp: "Manual", capacity: "—", status: "Example" },
+    { name: "Sample cold store", location: "Kisumu, KE", temp: "Manual", capacity: "—", status: "Example" },
   ];
 
   return (
@@ -60,10 +60,10 @@ export default function ClimateLogisticsPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Active Trucks", value: "42", trend: "+12", unit: "on road", icon: Truck },
-            { name: "Cold Storage", value: "8", trend: "+2", unit: "facilities", icon: Warehouse },
-            { name: "Active Deliveries", value: "156", trend: "+23", unit: "in transit", icon: Package },
-            { name: "Warehouses", value: "24", trend: "+5", unit: "operational", icon: Building },
+            { name: "Truck Records", value: "0", trend: "", unit: "tenant records below", icon: Truck },
+            { name: "Cold Stores", value: "0", trend: "", unit: "operator-entered", icon: Warehouse },
+            { name: "Deliveries", value: "0", trend: "", unit: "tenant records below", icon: Package },
+            { name: "Telemetry", value: "Unavailable", trend: "", unit: "no sensor feed", icon: Building },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">

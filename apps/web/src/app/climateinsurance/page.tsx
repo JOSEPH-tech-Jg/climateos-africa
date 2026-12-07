@@ -13,37 +13,37 @@ export default function ClimateInsurancePage() {
 
   const content = {
     eyebrow: "ClimateInsurance · Cover",
-    headline: "You are protected against drought loss.",
-    explanation: "Your parametric policy covers rainfall deficit. Payout triggers automatically if rain falls below threshold.",
+    headline: "Record policies and claims. Underwriting stays with the insurer.",
+    explanation: "Drought screening is purpose-limited decision support. It is not underwriting and does not trigger a payout.",
     cards: [
       {
         eyebrow: "ClimateInsurance",
-        title: "Parametric Drought Insurance",
-        body: "KES 500,000 cover. Active until 15 Dec 2026.",
+        title: "Policy records",
+        body: "Track cover terms in the tenant. Issuing and pricing a policy is the insurer's licensed decision.",
         action: { label: "View policy", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateInsurance",
-        title: "Instant payout available",
-        body: "KES 45,000 approved — sent to M-Pesa within 2 hours.",
+        title: "Claims are recorded, not settled",
+        body: "Payments are simulated unless the provider is configured. No money moves in simulator mode.",
         action: { label: "Claim", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "plot", label: "Insured plot — 4.2 ha", x: 40, y: 55 },
+      { id: "plot", label: "Insured plot", x: 40, y: 55 },
       { id: "weather", label: "Weather station", x: 75, y: 50, color: "#FFD58A" },
     ],
   };
 
   const policies = [
-    { name: "Nairobi Smallholders Co-op", product: "Parametric Drought Insurance", sumInsured: "KES 500,000", status: "Active", expiry: "2026-12-15" },
-    { name: "Lake Basin Farmers Group", product: "Flood Insurance", sumInsured: "KES 750,000", status: "Active", expiry: "2026-11-30" },
-    { name: "Rift Valley Growers", product: "Crop Insurance", sumInsured: "KES 320,000", status: "Active", expiry: "2027-01-15" },
+    { name: "Nairobi Smallholders Co-op", product: "Parametric Drought Insurance", sumInsured: "Sample", status: "Example", expiry: "—" },
+    { name: "Lake Basin Farmers Group", product: "Flood Insurance", sumInsured: "Sample", status: "Example", expiry: "—" },
+    { name: "Rift Valley Growers", product: "Crop Insurance", sumInsured: "Sample", status: "Example", expiry: "—" },
   ];
 
   const claims = [
-    { name: "Nairobi Smallholders Co-op", peril: "Drought", amount: "KES 45,000", status: "Approved", verified: "Yes" },
-    { name: "Lake Basin Farmers Group", peril: "Flood", amount: "KES 72,000", status: "Processing", verified: "Pending" },
+    { name: "Nairobi Smallholders Co-op", peril: "Drought", amount: "Sample", status: "Example", verified: "Manual" },
+    { name: "Lake Basin Farmers Group", peril: "Flood", amount: "Sample", status: "Example", verified: "Pending" },
   ];
 
   return (
@@ -59,10 +59,10 @@ export default function ClimateInsurancePage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Active Policies", value: "428", trend: "+12", unit: "active", icon: Shield },
-            { name: "Claims Processed", value: "89", trend: "+23%", unit: "this month", icon: ShieldCheck },
-            { name: "Total Coverage", value: "KES 45.2M", trend: "+18%", unit: "insured value", icon: PiggyBank },
-            { name: "Instant Payouts", value: "KES 1.8M", trend: "+45%", unit: "paid out", icon: Wallet },
+            { name: "Policy Records", value: "0", trend: "", unit: "tenant records below", icon: Shield },
+            { name: "Claims Recorded", value: "0", trend: "", unit: "no settled total", icon: ShieldCheck },
+            { name: "Total Coverage", value: "—", trend: "", unit: "no measured total", icon: PiggyBank },
+            { name: "Payouts", value: "Simulated", trend: "", unit: "unless configured", icon: Wallet },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">
@@ -83,7 +83,7 @@ export default function ClimateInsurancePage() {
           <div className="lg:col-span-2">
             <Card className="p-0 h-[500px]">
               <CardHeader>
-                <CardTitle>Active Insurance Policies</CardTitle>
+                <CardTitle>Sample policy records</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[380px] overflow-y-auto">
@@ -118,7 +118,7 @@ export default function ClimateInsurancePage() {
           <div className="flex flex-col gap-6">
             <Card>
               <CardHeader>
-                <CardTitle>Recent Claims</CardTitle>
+                <CardTitle>Sample claims</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="h-[280px] overflow-y-auto">
@@ -162,10 +162,10 @@ export default function ClimateInsurancePage() {
               <CardContent>
                 <div className="space-y-3">
                   {[
-                    { name: "Parametric Drought Insurance", type: "Drought", price: "KES 1,200/ha", coverage: "Rainfall deficit", status: "Available" },
-                    { name: "Flood Insurance", type: "Flood", price: "KES 1,800/ha", coverage: "Flood damage", status: "Available" },
-                    { name: "Crop Insurance", type: "Crop Loss", price: "KES 1,500/ha", coverage: "Yield loss", status: "Available" },
-                    { name: "Livestock Insurance", type: "Mortality", price: "KES 900/animal", coverage: "Animal mortality", status: "Available" },
+                    { name: "Parametric Drought Insurance", type: "Drought", price: "Indicative", coverage: "Rainfall deficit", status: "Sample" },
+                    { name: "Flood Insurance", type: "Flood", price: "Indicative", coverage: "Flood damage", status: "Sample" },
+                    { name: "Crop Insurance", type: "Crop Loss", price: "Indicative", coverage: "Yield loss", status: "Sample" },
+                    { name: "Livestock Insurance", type: "Mortality", price: "Indicative", coverage: "Animal mortality", status: "Sample" },
                   ].map((ins, idx) => (
                     <div key={ins.name} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
                       <div className="flex-1">

@@ -41,7 +41,7 @@ export default function GovernmentSolutionsPage() {
               </div>
               <h3 className="text-lg font-bold text-primary-foreground mb-2">National Climate Dashboard</h3>
               <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
-                Real-time national climate indicators including rainfall anomaly, temperature trends, food security scores, and national risk scoring.
+                County and national indicators from tenant-entered records: rainfall anomaly, temperature context, food-security scores and risk screening. No official government or met-service feed is connected.
               </p>
               <ul className="text-sm text-muted-foreground space-y-2">
                 <li className="flex items-center gap-2">

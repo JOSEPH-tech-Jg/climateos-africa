@@ -1,29 +1,35 @@
 "use client";
 
+import { DataModeNotice } from "@/components/DataModeNotice";
+
 const posts = [
   {
-    title: "ClimatePulse Launches in Kenya: First AI-Powered Climate Intelligence Platform",
+    title: "How ClimatePulse labels live and synthetic weather",
     date: "2026-11-15",
-    category: "Product Launch",
-    excerpt: "ClimateOS Africa launches ClimatePulse in Kenya, bringing real-time weather monitoring, flood prediction, and drought forecasting to 5,000 farmers.",
+    category: "Explainer",
+    excerpt:
+      "Open-Meteo forecasts are live. When the provider fails, the API returns a synthetic fallback whose source is labelled, so the screen never silently substitutes a plausible number.",
   },
   {
-    title: "How AI Credit Scoring is Transforming Agricultural Finance in East Africa",
+    title: "What an indicative credit indicator is — and is not",
     date: "2026-10-22",
-    category: "ClimateFinance",
-    excerpt: "ClimateOS Africa's AI credit scoring model helps banks assess farmer risk using satellite data, weather patterns, and historical production.",
+    category: "Explainer",
+    excerpt:
+      "The credit endpoint returns an indicative signal with notLenderDecision set. It is not underwriting, has not been fairness-tested, and no bank uses it in production today.",
   },
   {
-    title: "Carbon Sequestration Monitoring Reaches 12.4 ktCO₂ in Rwanda",
+    title: "Measurement, verification and registry are three different steps",
     date: "2026-09-30",
-    category: "ClimateCarbon",
-    excerpt: "Community-led restoration projects in Rwanda have sequestered 12.4 ktCO₂ through validated tree planting and land restoration.",
+    category: "Explainer",
+    excerpt:
+      "A measurement record is not a carbon credit, and an internal verification is not registry issuance. Credits stay non-tradable until an authorized verifier records a registry name and ID.",
   },
   {
-    title: "Parametric Insurance Pays Out to 500 Farmers After Drought",
+    title: "Why we publish no accuracy percentage yet",
     date: "2026-08-10",
-    category: "ClimateInsurance",
-    excerpt: "Satellite-verified drought conditions triggered automatic parametric insurance payouts to 500 farmers in Turkana County.",
+    category: "Explainer",
+    excerpt:
+      "The 17 reference models are contract-tested but not independently validated against field outcomes. Until an evaluation report exists, the platform claims no accuracy figure.",
   },
 ];
 
@@ -48,14 +54,22 @@ export default function BlogPage() {
 
       <section className="py-20 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs border border-primary/20">
-              News & Insights
+              Notes & Explainers
             </span>
-            <h1 className="text-4xl font-bold text-primary-foreground">Blog</h1>
-            <p className="text-lg text-muted-foreground mt-4 max-w-2xl">
-              Latest news, case studies, and insights from the ClimateOS Africa team and community.
+            <h1 className="text-4xl font-bold text-primary-foreground mt-4">Blog</h1>
+            <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
+              How the platform works, where its limits are, and what evidence is still
+              missing. These are explanatory notes, not announcements of measured results.
             </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto mb-10">
+            <DataModeNotice mode="not_measured" title="Explanatory notes, not impact reports">
+              No article here reports a measured deployment outcome. For the current
+              status of each capability, see <a className="underline" href="/status">the status register</a>.
+            </DataModeNotice>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -67,9 +81,6 @@ export default function BlogPage() {
                 </div>
                 <h3 className="text-lg font-bold text-primary-foreground mb-2">{post.title}</h3>
                 <p className="text-sm text-muted-foreground line-clamp-3 mb-4">{post.excerpt}</p>
-                <a href="#" className="text-sm font-semibold text-primary-foreground hover:underline flex items-center gap-1">
-                  Read more <span className="w-3 h-3">→</span>
-                </a>
               </div>
             ))}
           </div>
@@ -78,4 +89,3 @@ export default function BlogPage() {
     </div>
   );
 }
-

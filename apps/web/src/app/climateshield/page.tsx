@@ -14,24 +14,24 @@ export default function ClimateShieldPage() {
 
   const content = {
     eyebrow: "ClimateShield · Farm",
-    headline: "Your plot is at watch level. Irrigation advised.",
-    explanation: "Soil moisture is low. Water your maize in the early morning to protect the crop.",
+    headline: "Register farms, map fields and keep advisory records.",
+    explanation: "Crop advice is rules-based decision support, not a validated agronomist recommendation. The farmer decides.",
     cards: [
       {
         eyebrow: "ClimateShield",
         title: "Register farm",
-        body: "Register a new farm with boundary mapping.",
+        body: "Register a farm and record its boundary. Geometry stays JSON until PostGIS is installed.",
         action: { label: "Register", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
       {
         eyebrow: "ClimateShield",
         title: "Map field",
-        body: "Create field boundaries with GPS coordinates.",
+        body: "Record field boundaries from coordinates you supply. No satellite boundary detection.",
         action: { label: "Map", onClick: () => { document.getElementById("module-live")?.scrollIntoView({ behavior: "smooth", block: "start" }); } },
       },
     ],
     pins: [
-      { id: "plot", label: "Your plot — 4.2 ha", x: 40, y: 55 },
+      { id: "plot", label: "Farm plot", x: 40, y: 55 },
       { id: "field", label: "Mapped field", x: 70, y: 48, color: "#FFD58A" },
     ],
   };
@@ -49,10 +49,10 @@ export default function ClimateShieldPage() {
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { name: "Registered Farms", value: "124", trend: "8", unit: "this month", icon: Home },
-            { name: "Mapped Fields", value: "342", trend: "12", unit: "new boundaries", icon: MapPin },
-            { name: "Farm Health Score", value: "7.4/10", trend: "0.4", unit: "vs last month", icon: Leaf },
-            { name: "Active Advisories", value: "8", trend: "-3", unit: "resolved", icon: AlertCircle },
+            { name: "Farm Records", value: "0", trend: "", unit: "tenant records below", icon: Home },
+            { name: "Mapped Fields", value: "0", trend: "", unit: "tenant records below", icon: MapPin },
+            { name: "Farm Health Score", value: "—", trend: "", unit: "not validated", icon: Leaf },
+            { name: "Advisory Records", value: "0", trend: "", unit: "tenant records below", icon: AlertCircle },
           ].map((card) => (
             <Card key={card.name} className="p-4">
               <CardHeader className="p-0 pb-2 flex items-center justify-between">

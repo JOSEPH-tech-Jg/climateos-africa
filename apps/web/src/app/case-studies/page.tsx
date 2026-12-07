@@ -1,39 +1,52 @@
 "use client";
 
-const caseStudies = [
+import { DataModeNotice } from "@/components/DataModeNotice";
+
+/**
+ * These are illustrative deployment scenarios, not customer case studies.
+ * They describe how the modules would be used and what a real deployment
+ * would require. No measured outcome, user count or financial figure is
+ * claimed: none has been independently verified.
+ */
+const scenarios = [
   {
-    name: "Kenya Smallholder Cooperative",
+    name: "Smallholder cooperative",
     country: "Kenya",
-    description: "5,000 farmers registered, 30% increase in yield prediction accuracy, KES 5M in climate loans disbursed.",
-    tags: ["Kenya", "ClimatePulse", "ClimateShield"],
+    description:
+      "A cooperative uses ClimatePulse for county weather alerts and ClimateShield to keep farm and advisory records. A live deployment needs farmer consent, a validated advisory process and a working SMS sender.",
+    tags: ["ClimatePulse", "ClimateShield"],
     image: "🇰🇪",
   },
   {
-    name: "Uganda Restoration Project",
+    name: "Landscape restoration",
     country: "Uganda",
-    description: "500 hectares restored, 12.4 ktCO₂ sequestered, 200 farmers earning carbon revenue.",
-    tags: ["Uganda", "ClimateCarbon", "ClimateShield"],
+    description:
+      "A restoration programme records projects, trees and measurements in ClimateCarbon. Credits stay internal until an authorized verifier records a registry name and ID; ClimateOS does not query a registry API.",
+    tags: ["ClimateCarbon", "ClimateShield"],
     image: "🇺🇬",
   },
   {
-    "name": "Tanzania Market Connect",
+    name: "Market connection",
     country: "Tanzania",
-    description: "2,000 producers connected to buyers, KES 15M in agricultural trade, 15% price increase for farmers.",
-    tags: ["Tanzania", "ClimateMarket", "ClimateFinance"],
+    description:
+      "Producers and buyers use ClimateMarket listings, buy orders and contracts. Prices shown are seller asking prices from open listings, not completed transaction prices or an exchange feed.",
+    tags: ["ClimateMarket", "ClimateFinance"],
     image: "🇹🇿",
   },
   {
-    "name": "Rwanda Flood Early Warning",
+    name: "Flood early warning",
     country: "Rwanda",
-    description: "12,000 households reached with flood early warnings, 40% reduction in flood-related crop losses.",
-    tags: ["Rwanda", "ClimatePulse", "ClimateGov"],
+    description:
+      "County operators record hazard outlooks and issue alert records through ClimatePulse and ClimateGov. Official warning distribution depends on a national met or hydrology feed, which is not connected.",
+    tags: ["ClimatePulse", "ClimateGov"],
     image: "🇷🇼",
   },
   {
-    "name": "Ethiopia Drought Response",
+    name: "Drought response planning",
     country: "Ethiopia",
-    description: "Emergency response coordinated for drought-affected regions, reaching 500,000 beneficiaries.",
-    tags: ["Ethiopia", "ClimatePulse", "ClimateGov"],
+    description:
+      "Government and NGO users read a county food-security outlook built from tenant-entered assessments. When no assessment exists the API returns `insufficient_data` rather than inventing a ranking.",
+    tags: ["ClimatePulse", "ClimateGov"],
     image: "🇪🇹",
   },
 ];
@@ -59,27 +72,41 @@ export default function CaseStudiesPage() {
 
       <section className="py-20 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-xs border border-primary/20">
-              Case Studies
+              Illustrative scenarios
             </span>
-            <h1 className="text-4xl font-bold text-primary-foreground">Impact Stories</h1>
-            <p className="text-lg text-muted-foreground mt-4 max-w-2xl">
-              How ClimateOS Africa is helping communities across Kenya, Uganda, Tanzania, Rwanda, and Ethiopia build climate resilience.
+            <h1 className="text-4xl font-bold text-primary-foreground mt-4">Deployment Scenarios</h1>
+            <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
+              How the modules are designed to be used across Kenya, Uganda, Tanzania,
+              Rwanda and Ethiopia. These are not customer case studies and carry no
+              measured outcomes.
             </p>
           </div>
 
+          <div className="max-w-3xl mx-auto mb-10">
+            <DataModeNotice
+              mode="not_measured"
+              title="Illustrative scenarios, not verified impact"
+            >
+              No deployment described here has been independently evaluated. There are
+              no registered-user, hectare, loan, trade or beneficiary figures on this
+              page because none has been measured and reviewed. The current status of
+              each capability is in <a className="underline" href="/status">the status register</a>.
+            </DataModeNotice>
+          </div>
+
           <div className="grid md:grid-cols-3 gap-6">
-            {caseStudies.map((caseStudy) => (
-              <div key={caseStudy.name} className="glass-card p-6 hover:border-primary/50 transition-colors">
+            {scenarios.map((scenario) => (
+              <div key={scenario.name} className="glass-card p-6 hover:border-primary/50 transition-colors">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-xl">{caseStudy.image}</span>
-                  <span className="text-sm font-medium text-primary-foreground">{caseStudy.country}</span>
+                  <span className="text-xl">{scenario.image}</span>
+                  <span className="text-sm font-medium text-primary-foreground">{scenario.country}</span>
                 </div>
-                <h3 className="text-lg font-bold text-primary-foreground mb-2">{caseStudy.name}</h3>
-                <p className="text-sm text-muted-foreground mb-4">{caseStudy.description}</p>
+                <h3 className="text-lg font-bold text-primary-foreground mb-2">{scenario.name}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{scenario.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {caseStudy.tags.map((tag) => (
+                  {scenario.tags.map((tag) => (
                     <span key={tag} className="px-2 py-0.5 rounded text-xs font-medium border border-border text-muted-foreground">{tag}</span>
                   ))}
                 </div>
@@ -91,4 +118,3 @@ export default function CaseStudiesPage() {
     </div>
   );
 }
-
