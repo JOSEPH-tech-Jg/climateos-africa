@@ -18,7 +18,7 @@ class RainfallPredictor:
 
     def score(self, history_mm: list[float]) -> Prediction:
         if not history_mm:
-        history_mm = [0]
+            history_mm = [0]
         baseline = sum(history_mm) / len(history_mm)
         score = max(0.0, min(100.0, baseline))
         drivers = [f"{len(history_mm)} dekad mean"]

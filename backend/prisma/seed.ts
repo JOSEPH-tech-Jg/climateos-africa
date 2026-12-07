@@ -2,9 +2,19 @@
  * Idempotent demo seed. Run with `npm run db:seed`.
  *
  * Demo accounts (change immediately outside local development):
- *   farmer@climateos.africa / DemoFarmer2026!
- *   admin@climateos.africa  / AdminDemo2026!
- *   county@climateos.africa / CountyDemo2026!
+ *   farmer@climateos.africa    / DemoFarmer2026!
+ *   admin@climateos.africa     / AdminDemo2026!
+ *   county@climateos.africa    / CountyDemo2026!
+ *   ngo@climateos.africa       / NgoDemo2026!
+ *   lender@climateos.africa    / LenderDemo2026!
+ *   insurer@climateos.africa   / InsurerDemo2026!
+ *   carbon@climateos.africa    / CarbonDemo2026!
+ *   agri@climateos.africa      / AgriDemo2026!
+ *   verifier@climateos.africa  / VerifierDemo2026!
+ *
+ * All demo accounts share one sandbox tenant so the role workflows can be
+ * explored together. Production partners must be separate tenants with
+ * explicit data-sharing agreements and consent.
  */
 import { PrismaClient } from "@prisma/client";
 import * as bcrypt from "bcryptjs";
@@ -18,6 +28,12 @@ async function main() {
   const passwordHash = await bcrypt.hash("DemoFarmer2026!", 12);
   const adminHash = await bcrypt.hash("AdminDemo2026!", 12);
   const countyHash = await bcrypt.hash("CountyDemo2026!", 12);
+  const ngoHash = await bcrypt.hash("NgoDemo2026!", 12);
+  const lenderHash = await bcrypt.hash("LenderDemo2026!", 12);
+  const insurerHash = await bcrypt.hash("InsurerDemo2026!", 12);
+  const carbonHash = await bcrypt.hash("CarbonDemo2026!", 12);
+  const agriHash = await bcrypt.hash("AgriDemo2026!", 12);
+  const verifierHash = await bcrypt.hash("VerifierDemo2026!", 12);
 
   await prisma.organization.upsert({
     where: { id: TENANT },
@@ -88,6 +104,79 @@ async function main() {
     },
   });
 
+  const partnerAccounts = [
+    {
+      id: "user_demo_ngo",
+      email: "ngo@climateos.africa",
+      phone: "+254700000003",
+      passwordHash: ngoHash,
+      fullName: "Tumaini Relief NGO",
+      role: "ngo",
+    },
+    {
+      id: "user_demo_lender",
+      email: "lender@climateos.africa",
+      phone: "+254700000004",
+      passwordHash: lenderHash,
+      fullName: "Kilimo Credit Bank",
+      role: "lender",
+    },
+    {
+      id: "user_demo_insurer",
+      email: "insurer@climateos.africa",
+      phone: "+254700000005",
+      passwordHash: insurerHash,
+      fullName: "Bima Ya Mkulima Insurance",
+      role: "insurer",
+    },
+    {
+      id: "user_demo_carbon",
+      email: "carbon@climateos.africa",
+      phone: "+254700000006",
+      passwordHash: carbonHash,
+      fullName: "Africa Carbon Buyers",
+      role: "carbon_buyer",
+    },
+    {
+      id: "user_demo_agri",
+      email: "agri@climateos.africa",
+      phone: "+254700000007",
+      passwordHash: agriHash,
+      fullName: "East Africa Processors",
+      role: "agribusiness",
+    },
+    {
+      id: "user_demo_verifier",
+      email: "verifier@climateos.africa",
+      phone: "+254700000008",
+      passwordHash: verifierHash,
+      fullName: "Independent Carbon Verifier",
+      role: "verifier",
+    },
+  ] as const;
+
+  for (const account of partnerAccounts) {
+    await prisma.user.upsert({
+      where: { email: account.email },
+      update: {},
+      create: {
+        id: account.id,
+        tenantId: TENANT,
+        organizationId: TENANT,
+        email: account.email,
+        phone: account.phone,
+        passwordHash: account.passwordHash,
+        fullName: account.fullName,
+        role: account.role,
+        country: COUNTRY,
+        status: "active",
+        language: "en",
+        emailVerifiedAt: new Date(),
+        phoneVerifiedAt: new Date(),
+      },
+    });
+  }
+
   const farmer = await prisma.farmer.upsert({
     where: { id: "farmer_demo_wanjiku" },
     update: {},
@@ -137,6 +226,110 @@ async function main() {
     },
   });
 
+  const countyScores = [
+    { county: "Nakuru", climate: 72, foodRisk: 35, resilience: 68 },
+    { county: "Turkana", climate: 38, foodRisk: 82, resilience: 31 },
+    { county: "Kisumu", climate: 61, foodRisk: 58, resilience: 55 },
+    { county: "Machakos", climate: 55, foodRisk: 64, resilience: 48 },
+    { county: "Meru", climate: 68, foodRisk: 44, resilience: 62 },
+    { county: "Uasin Gishu", climate: 74, foodRisk: 30, resilience: 71 },
+    { county: "Tana River", climate: 42, foodRisk: 76, resilience: 35 },
+    { county: "Nairobi", climate: 70, foodRisk: 28, resilience: 66 },
+  ];
+  for (const [index, row] of countyScores.entries()) {
+    await prisma.countyClimateScore.upsert({
+      where: { id: `county_climate_demo_${index}` },
+      update: {},
+      create: {
+        id: `county_climate_demo_${index}`,
+        tenantId: TENANT,
+        county: row.county,
+        score: row.climate,
+        metadata: {
+          source: "seed planning record",
+          higherIsBetter: true,
+          reviewed: false,
+          note: "Demonstration record. Replace with an approved county assessment.",
+        },
+      },
+    });
+    await prisma.countyFoodSecurityScore.upsert({
+      where: { id: `county_food_demo_${index}` },
+      update: {},
+      create: {
+        id: `county_food_demo_${index}`,
+        tenantId: TENANT,
+        county: row.county,
+        score: row.foodRisk,
+        metadata: {
+          source: "seed planning record",
+          higherIsMoreRisk: true,
+          drivers:
+            row.foodRisk >= 70
+              ? ["Below-normal rainfall", "Limited water access"]
+              : ["Seasonal monitoring"],
+          reviewed: false,
+          note: "Demonstration record. Requires authority review before use.",
+        },
+      },
+    });
+    await prisma.countyResilienceScore.upsert({
+      where: { id: `county_resilience_demo_${index}` },
+      update: {},
+      create: {
+        id: `county_resilience_demo_${index}`,
+        tenantId: TENANT,
+        county: row.county,
+        score: row.resilience,
+      },
+    });
+  }
+
+  await prisma.wallet.upsert({
+    where: { id: "wallet_demo_wanjiku" },
+    update: {},
+    create: {
+      id: "wallet_demo_wanjiku",
+      tenantId: TENANT,
+      farmerId: farmer.id,
+      currency: "KES",
+      balance: 17500,
+    },
+  });
+
+  const transactions = [
+    {
+      id: "txn_demo_loan",
+      amount: 25000,
+      kind: "credit",
+      reference: "LOAN-DEMO-0001",
+      status: "posted",
+    },
+    {
+      id: "txn_demo_inputs",
+      amount: 7500,
+      kind: "debit",
+      reference: "INPUTS-DEMO-0001",
+      status: "posted",
+    },
+  ];
+  for (const transaction of transactions) {
+    await prisma.transaction.upsert({
+      where: { id: transaction.id },
+      update: {},
+      create: {
+        ...transaction,
+        tenantId: TENANT,
+        walletId: "wallet_demo_wanjiku",
+        currency: "KES",
+        metadata: {
+          settlement: "not_connected",
+          note: "Demonstration ledger entry. No M-Pesa money moved.",
+        },
+      },
+    });
+  }
+
   const observations = [
     { variable: "rainfall", value: 42, unit: "mm", county: "Nakuru" },
     { variable: "temperature", value: 28, unit: "C", county: "Nakuru" },
@@ -153,6 +346,49 @@ async function main() {
         source: "seed",
         ...observation,
         country: COUNTRY,
+      },
+    });
+  }
+
+  const predictions = [
+    {
+      id: "prediction_demo_drought",
+      model: "drought-screening",
+      score: 63,
+      label: "high",
+      drivers: ["Below-normal rainfall", "Low soil moisture", "Turkana county context"],
+      horizonDays: 30,
+      confidence: 0.58,
+      metadata: { validated: false, method: "rules-on-forecast", source: "seed" },
+    },
+    {
+      id: "prediction_demo_flood",
+      model: "flood-screening",
+      score: 22,
+      label: "low",
+      drivers: ["Moderate rainfall forecast", "No recent flood alert"],
+      horizonDays: 7,
+      confidence: 0.52,
+      metadata: { validated: false, method: "rules-on-forecast", source: "seed" },
+    },
+    {
+      id: "prediction_demo_crop",
+      model: "crop-stress-screening",
+      score: 48,
+      label: "moderate",
+      drivers: ["Soil moisture below 45%", "Maize field context"],
+      horizonDays: 14,
+      confidence: 0.5,
+      metadata: { validated: false, method: "rules-on-forecast", source: "seed" },
+    },
+  ];
+  for (const prediction of predictions) {
+    await prisma.predictions.upsert({
+      where: { id: prediction.id },
+      update: {},
+      create: {
+        tenantId: TENANT,
+        ...prediction,
       },
     });
   }
@@ -272,6 +508,69 @@ async function main() {
     },
   });
 
+  const trees = [
+    {
+      id: "tree_demo_001",
+      species: "Acacia polyacantha",
+      lat: -0.303,
+      lng: 36.081,
+      health: "good",
+      carbonTco2e: 0.42,
+    },
+    {
+      id: "tree_demo_002",
+      species: "Croton megalocarpus",
+      lat: -0.304,
+      lng: 36.083,
+      health: "good",
+      carbonTco2e: 0.51,
+    },
+    {
+      id: "tree_demo_003",
+      species: "Markhamia lutea",
+      lat: -0.306,
+      lng: 36.079,
+      health: "watch",
+      carbonTco2e: 0.27,
+    },
+  ];
+  for (const tree of trees) {
+    await prisma.treeRecord.upsert({
+      where: { id: tree.id },
+      update: {},
+      create: {
+        ...tree,
+        tenantId: TENANT,
+        projectId: "carbon_demo_restoration",
+        plantedOn: new Date("2025-04-12"),
+        metadata: { source: "tenant tree registry", surveyed: false },
+      },
+    });
+  }
+
+  await prisma.carbonCredit.upsert({
+    where: { id: "carbon_credit_demo" },
+    update: {},
+    create: {
+      id: "carbon_credit_demo",
+      tenantId: TENANT,
+      projectId: "carbon_demo_restoration",
+      vintage: 2026,
+      tonnes: 1.2,
+      status: "registered",
+      priceUsd: 12,
+      metadata: {
+        tradable: true,
+        registryStatus: "registered",
+        registryName: "Demo Voluntary Registry",
+        registryId: "DEMO-REG-2026-0001",
+        registryCheck: "manual_record_not_api_verified",
+        note:
+          "Demonstration registry record only. ClimateOS has not queried a registry API.",
+      },
+    },
+  });
+
   await prisma.marketOrder.upsert({
     where: { id: "order_demo_maize" },
     update: {},
@@ -284,6 +583,26 @@ async function main() {
       pricePerKg: 90,
       currency: "KES",
       status: "pending",
+    },
+  });
+
+  await prisma.marketOrder.upsert({
+    where: { id: "order_demo_contract" },
+    update: {},
+    create: {
+      id: "order_demo_contract",
+      tenantId: TENANT,
+      listingId: "listing_demo_maize",
+      buyerName: "East Africa Processors",
+      quantityKg: 2000,
+      pricePerKg: 88,
+      currency: "KES",
+      status: "accepted",
+      metadata: {
+        terms: "Delivery within 21 days; quality grade 1; payment on delivery",
+        contractedAt: "2026-06-01",
+        settlement: "not_connected",
+      },
     },
   });
 
@@ -328,11 +647,17 @@ async function main() {
   });
 
   console.log("Seed complete.");
-  console.log("  Farmer:   farmer@climateos.africa / DemoFarmer2026!");
-  console.log("  Admin:    admin@climateos.africa / AdminDemo2026!");
-  console.log("  County:   county@climateos.africa / CountyDemo2026!");
-  console.log(`  Tenant:   ${TENANT}`);
-  console.log(`  Users:    ${farmerUser.email}, ${adminUser.email}, ${countyUser.email}`);
+  console.log("  Farmer:    farmer@climateos.africa / DemoFarmer2026!");
+  console.log("  Admin:     admin@climateos.africa / AdminDemo2026!");
+  console.log("  County:    county@climateos.africa / CountyDemo2026!");
+  console.log("  NGO:       ngo@climateos.africa / NgoDemo2026!");
+  console.log("  Lender:    lender@climateos.africa / LenderDemo2026!");
+  console.log("  Insurer:   insurer@climateos.africa / InsurerDemo2026!");
+  console.log("  Carbon:    carbon@climateos.africa / CarbonDemo2026!");
+  console.log("  Agri:      agri@climateos.africa / AgriDemo2026!");
+  console.log("  Verifier:  verifier@climateos.africa / VerifierDemo2026!");
+  console.log(`  Tenant:    ${TENANT} (shared demo sandbox)`);
+  console.log(`  Farmer user: ${farmerUser.email}, admin: ${adminUser.email}, county: ${countyUser.email}`);
 }
 
 main()

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -35,5 +36,6 @@ def load(name: str):
     if spec is None or spec.loader is None:
         raise ImportError(file)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[class_name] = module
     spec.loader.exec_module(module)
     return getattr(module, class_name)()

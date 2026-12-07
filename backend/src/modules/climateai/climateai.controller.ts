@@ -1,8 +1,11 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
 import { SanitizeRecordPipe } from "../../common/pipes/sanitize-record.pipe";
+import { Roles } from "../../common/decorators/roles.decorator";
+import { CLIMATE_READ_ROLES } from "../../common/roles";
 import { ClimateAIService } from "./climateai.service";
 
 @Controller("climateai")
+@Roles(...CLIMATE_READ_ROLES)
 export class ClimateAIController {
   constructor(private readonly service: ClimateAIService) {}
 

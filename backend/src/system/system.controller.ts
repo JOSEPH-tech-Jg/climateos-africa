@@ -61,6 +61,13 @@ export class SystemController {
     return { accepted: true };
   }
 
+  @Public()
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @Get("capabilities")
+  capabilities() {
+    return this.system.capabilities();
+  }
+
   @Post("consent")
   consent(@Body() dto: ConsentDto, @Req() req: Request, @CurrentUser() user: AuthUser) {
     return this.system.recordConsent(dto, {

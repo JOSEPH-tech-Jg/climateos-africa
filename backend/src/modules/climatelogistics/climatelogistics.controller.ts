@@ -1,9 +1,12 @@
 import { Controller, Get, Post, Body, Query } from '@nestjs/common';
 import { SanitizeRecordPipe } from '../../common/pipes/sanitize-record.pipe';
 import { Tenant } from '../../common/decorators/tenant.decorator';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { LOGISTICS_ROLES } from '../../common/roles';
 import { ClimateLogisticsService } from './climatelogistics.service';
 
 @Controller('climatelogistics')
+@Roles(...LOGISTICS_ROLES)
 export class ClimateLogisticsController {
   constructor(private readonly service: ClimateLogisticsService) {}
 

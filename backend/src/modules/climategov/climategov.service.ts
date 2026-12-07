@@ -100,4 +100,120 @@ export class ClimateGovService {
   async createAdaptationPlan(data: any) {
     return this.prisma.adaptationPlan.create({ data });
   }
+
+  /**
+   * Answers "which counties may face food shortages in the next six months?"
+   * using the county food-security records the tenant has entered. If coverage
+   * is missing the endpoint says so instead of inventing a ranking.
+   */
+  async getFoodSecurityOutlook(tenantId: string, horizonDays = 180) {
+    const horizon = Math.min(365, Math.max(30, Math.round(horizonDays)));
+    const [foodScores, climateScores, alerts] = await Promise.all([
+      this.prisma.countyFoodSecurityScore.findMany({
+        where: { tenantId },
+        orderBy: { updatedAt: "desc" },
+        take: 100,
+      }),
+      this.prisma.countyClimateScore.findMany({
+        where: { tenantId },
+        orderBy: { updatedAt: "desc" },
+        take: 100,
+      }),
+      this.prisma.alerts.findMany({
+        where: { tenantId },
+        orderBy: { issuedAt: "desc" },
+        take: 100,
+      }),
+    ]);
+
+    const alertCounts = new Map<string, number>();
+    for (const alert of alerts) {
+      if (!alert.county) continue;
+      alertCounts.set(alert.county, (alertCounts.get(alert.county) ?? 0) + 1);
+    }
+
+    const climateByCounty = new Map(
+      climateScores
+        .filter((row) => row.county)
+        .map((row) => [row.county as string, row.score ?? 0]),
+    );
+
+    const counties = foodScores
+      .filter((row) => row.county)
+      .map((row) => {
+        const score = Math.max(0, Math.min(100, row.score ?? 0));
+        const band =
+          score >= 70 ? "high" : score >= 40 ? "moderate" : "low";
+        return {
+          county: row.county,
+          riskScore: Math.round(score),
+          riskBand: band,
+          climateScore: climateByCounty.get(row.county as string) ?? null,
+          recentAlertCount: alertCounts.get(row.county as string) ?? 0,
+          lastUpdated: row.updatedAt,
+          drivers:
+            (row.metadata as Record<string, unknown> | null)?.drivers ?? null,
+        };
+      })
+      .sort((a, b) => b.riskScore - a.riskScore);
+
+    const missingCounties = [...climateByCounty.keys()].filter(
+      (county) => !counties.some((row) => row.county === county),
+    );
+
+    if (counties.length === 0) {
+      return {
+        horizonDays: horizon,
+        generatedAt: new Date().toISOString(),
+        status: "insufficient_data" as const,
+        answer:
+          "No county food-security assessments are recorded for this workspace, so ClimateOS cannot rank counties. Enter a county assessment or connect an approved data source.",
+        counties: [],
+        coverage: {
+          countiesWithAssessment: 0,
+          countiesWithClimateData: climateByCounty.size,
+          missingCounties,
+        },
+        method: "none",
+        uncertainty:
+          "Absence of records is not evidence that food security is stable.",
+        humanReviewRequired: true,
+        caveats: [
+          "This endpoint does not forecast food shortages without county assessment records.",
+          "County scores must be reviewed by a qualified analyst or authority before use in planning.",
+        ],
+      };
+    }
+
+    const highRisk = counties.filter((row) => row.riskBand === "high");
+    return {
+      horizonDays: horizon,
+      generatedAt: new Date().toISOString(),
+      status: "assessed" as const,
+      answer: highRisk.length
+        ? `${highRisk.length} of ${counties.length} assessed counties are in the high-risk band for the next ${horizon} days: ${highRisk
+            .slice(0, 5)
+            .map((row) => row.county)
+            .join(", ")}.`
+        : `No assessed county is currently in the high-risk band. ${counties.length} counties have an assessment.`,
+      counties,
+      coverage: {
+        countiesWithAssessment: counties.length,
+        countiesWithClimateData: climateByCounty.size,
+        missingCounties,
+        note:
+          "Coverage is limited to records in this tenant. It is not a national census or an official classification.",
+      },
+      method:
+        "County food-security risk records entered or imported by the tenant, with recent alert counts as context.",
+      uncertainty:
+        "Scores are only as good as the underlying county assessment. This is not an independently validated food-security forecasting model.",
+      humanReviewRequired: true,
+      caveats: [
+        "Counties without an assessment are not assumed safe.",
+        "Do not publish this ranking as an official shortage classification without authority review.",
+        "The six-month horizon is a planning window, not a daily forecast.",
+      ],
+    };
+  }
 }
