@@ -228,7 +228,16 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
     if (Array.isArray(data)) return data as Record<string, unknown>[];
     if (data && typeof data === "object") {
       const record = data as Record<string, unknown>;
-      for (const key of ["data", "models", "items", "results"]) {
+      for (const key of [
+        "data",
+        "models",
+        "items",
+        "results",
+        "rows",
+        "prices",
+        "buyers",
+        "contracts",
+      ]) {
         if (Array.isArray(record[key])) {
           return record[key] as Record<string, unknown>[];
         }

@@ -10,6 +10,7 @@ import { FullViewDrawer } from "@/components/FullViewDrawer";
 import { SceneHeader } from "@/components/SceneHeader";
 import { AskPrompt } from "@/components/AskPrompt";
 import { ModuleLiveData } from "@/components/ModuleLiveData";
+import { ModuleSubnav } from "@/components/ModuleSubnav";
 import { useSeasonMoment } from "@/lib/use-season-moment";
 import { useI18n } from "@/lib/i18n";
 
@@ -108,6 +109,14 @@ export function ScenePageLayout({
             {moduleLabel} · {t(`moment.${moment}`)}
           </span>
         </div>
+
+        <ModuleSubnav moduleKey={moduleKey} />
+
+        <p className="mb-5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-white/55">
+          Story cards and headline figures on this page are illustrative unless
+          marked live. The module tables use tenant records; the capability status
+          page lists what is live, simulated, manual or unavailable.
+        </p>
 
         <MomentPanel
           moment={moment}

@@ -76,9 +76,14 @@ export function FullViewDrawer({ open, onClose, onModuleSelect }: FullViewDrawer
         <p className="m-0 text-xs text-white/60">
           County and enterprise operators use the quiet admin console.
         </p>
-        <a href="/admin" className="pill-btn">
-          Admin console
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <a href="/status" className="pill-btn">
+            Capability status
+          </a>
+          <a href="/admin" className="pill-btn">
+            Admin console
+          </a>
+        </div>
       </div>
     </div>
   );
