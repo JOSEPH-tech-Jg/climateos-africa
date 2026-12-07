@@ -1,0 +1,78 @@
+groups:
+  - name: climateos-availability
+    rules:
+      - alert: ClimateOSApiDown
+        expr: probe_success{job="climateos-blackbox", instance=~".*api/health"} == 0
+        for: 3m
+        labels:
+          severity: critical
+          service: api
+        annotations:
+          summary: "ClimateOS API health probe is failing"
+          description: >
+            The public /api/health endpoint has failed for 3 minutes. This is an
+            availability signal, not evidence about the safety of decisions
+            produced by the platform.
+
+      - alert: ClimateOSDatabaseNotReady
+        expr: probe_success{job="climateos-blackbox", instance=~".*api/ready"} == 0
+        for: 3m
+        labels:
+          severity: critical
+          service: api
+        annotations:
+          summary: "ClimateOS API cannot reach PostgreSQL"
+          description: >
+            /api/ready has failed for 3 minutes. Check database availability,
+            connection limits and credentials. Writes and reads may be failing.
+
+      - alert: ClimateOSWebDown
+        expr: probe_success{job="climateos-blackbox", instance=~"https://[^/]+/$"} == 0
+        for: 3m
+        labels:
+          severity: high
+          service: web
+        annotations:
+          summary: "ClimateOS web surface is down"
+          description: >
+            The web root has not returned a 200 for 3 minutes. API probes are
+            separate; a web-only failure can still leave the API healthy.
+
+      - alert: ClimateOSCapabilitiesUnavailable
+        expr: probe_success{job="climateos-blackbox", instance=~".*system/capabilities"} == 0
+        for: 10m
+        labels:
+          severity: warning
+          service: api
+        annotations:
+          summary: "Capability register is not readable"
+          description: >
+            The capability register is how operators and reviewers see what is
+            live, simulated, manual or unavailable. Investigate even though it
+            is not user-critical.
+
+      - alert: ClimateOSProbeSlow
+        expr: probe_duration_seconds{job="climateos-blackbox"} > 2
+        for: 10m
+        labels:
+          severity: warning
+          service: platform
+        annotations:
+          summary: "ClimateOS probe latency above 2 seconds"
+          description: >
+            Sustained slow probes can indicate database pressure or resource
+            exhaustion. Correlate with host metrics before acting.
+
+  - name: climateos-missing-signals
+    rules:
+      - alert: ClimateOSMetricsAbsent
+        expr: absent(probe_success{job="climateos-blackbox"})
+        for: 15m
+        labels:
+          severity: warning
+          service: monitoring
+        annotations:
+          summary: "No ClimateOS probe results are being scraped"
+          description: >
+            Prometheus has no probe results. This may mean the monitoring stack
+            is misconfigured rather than the platform being healthy.

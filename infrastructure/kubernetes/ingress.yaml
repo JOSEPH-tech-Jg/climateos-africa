@@ -1,0 +1,66 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: climateos
+  namespace: climateos
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "8m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - app.climateos.africa
+        - admin.climateos.africa
+        - government.climateos.africa
+        - analytics.climateos.africa
+      secretName: climateos-tls
+  rules:
+    - host: app.climateos.africa
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: climateos-api
+                port:
+                  number: 4000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: climateos-web
+                port:
+                  number: 3020
+    - host: admin.climateos.africa
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: climateos-admin
+                port:
+                  number: 3020
+    - host: government.climateos.africa
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: climateos-government
+                port:
+                  number: 3020
+    - host: analytics.climateos.africa
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: climateos-analytics
+                port:
+                  number: 3020

@@ -1,0 +1,46 @@
+# Enforce the restricted Pod Security Standard for the workload namespace.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: climateos
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+# Optional cluster-level admission policy if Pod Security Admission is not used.
+# Kyverno is shown because it can express the same rule without a custom build.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: climateos-require-non-root
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-run-as-non-root
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["climateos"]
+      validate:
+        message: "Pods in climateos must set runAsNonRoot=true."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+    - name: disallow-privileged
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["climateos"]
+      validate:
+        message: "Privileged containers are not allowed in climateos."
+        pattern:
+          spec:
+            containers:
+              - securityContext:
+                  privileged: false

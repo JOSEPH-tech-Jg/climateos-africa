@@ -1,0 +1,267 @@
+# The four Next.js surfaces share one image contract: a Node runtime on port
+# 3020 with the API proxy target supplied by environment.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: climateos-web
+  namespace: climateos
+  labels:
+    app.kubernetes.io/name: climateos-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: climateos-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: climateos-web
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: ghcr.io/climateos/africa-web:latest
+          ports:
+            - name: http
+              containerPort: 3020
+          env:
+            - name: PORT
+              value: "3020"
+            - name: NEXT_PUBLIC_API_PROXY_TARGET
+              value: "http://climateos-api:4000"
+            - name: NEXT_PUBLIC_API_URL
+              value: ""
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: climateos-web
+  namespace: climateos
+spec:
+  selector:
+    app.kubernetes.io/name: climateos-web
+  ports:
+    - name: http
+      port: 3020
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: climateos-admin
+  namespace: climateos
+  labels:
+    app.kubernetes.io/name: climateos-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: climateos-admin
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: climateos-admin
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: admin
+          image: ghcr.io/climateos/africa-admin:latest
+          ports:
+            - name: http
+              containerPort: 3020
+          env:
+            - name: PORT
+              value: "3020"
+            - name: NEXT_PUBLIC_API_PROXY_TARGET
+              value: "http://climateos-api:4000"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: climateos-admin
+  namespace: climateos
+spec:
+  selector:
+    app.kubernetes.io/name: climateos-admin
+  ports:
+    - name: http
+      port: 3020
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: climateos-government
+  namespace: climateos
+  labels:
+    app.kubernetes.io/name: climateos-government
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: climateos-government
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: climateos-government
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: government
+          image: ghcr.io/climateos/africa-government:latest
+          ports:
+            - name: http
+              containerPort: 3020
+          env:
+            - name: PORT
+              value: "3020"
+            - name: NEXT_PUBLIC_API_PROXY_TARGET
+              value: "http://climateos-api:4000"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: climateos-government
+  namespace: climateos
+spec:
+  selector:
+    app.kubernetes.io/name: climateos-government
+  ports:
+    - name: http
+      port: 3020
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: climateos-analytics
+  namespace: climateos
+  labels:
+    app.kubernetes.io/name: climateos-analytics
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: climateos-analytics
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: climateos-analytics
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+      containers:
+        - name: analytics
+          image: ghcr.io/climateos/africa-analytics:latest
+          ports:
+            - name: http
+              containerPort: 3020
+          env:
+            - name: PORT
+              value: "3020"
+            - name: NEXT_PUBLIC_API_PROXY_TARGET
+              value: "http://climateos-api:4000"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: climateos-analytics
+  namespace: climateos
+spec:
+  selector:
+    app.kubernetes.io/name: climateos-analytics
+  ports:
+    - name: http
+      port: 3020
+      targetPort: http

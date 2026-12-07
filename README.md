@@ -2,6 +2,14 @@
 
 An AI-powered operating system for climate resilience, food security, agricultural finance and commerce across Africa. The product combines a living-landscape front end with a multi-tenant NestJS API, PostgreSQL/Prisma data model and optional provider integrations for weather, SMS, payments and AI.
 
+> **Read this before quoting a capability.** ClimateOS is a working
+> decision-support platform, not a validated prediction system, licensed
+> financial provider or carbon registry. The authoritative status of every
+> capability is in [`docs/claims-and-evidence.md`](docs/claims-and-evidence.md)
+> and at `/api/system/capabilities` (rendered at `/status`). Live, simulated,
+> manual and unavailable data are labelled in the product. No predictive
+> accuracy or uptime percentage is claimed until measured and reviewed.
+
 ## What is in this repository
 
 | Path | Purpose |
@@ -9,7 +17,10 @@ An AI-powered operating system for climate resilience, food security, agricultur
 | `apps/web` | Next.js 16 web app (mobile-first, EN/Kiswahili, PWA, 12 module routes) |
 | `backend` | NestJS 11 API, Prisma schema, migrations, seed and integrations |
 | `packages/*` | Shared UI, maps, charts, components and utilities |
-| `docs` | Architecture, data model, interaction specs, roadmap and OpenAPI |
+| `docs` | Architecture, data model, interaction specs, roadmap, OpenAPI and the [claims and evidence register](docs/claims-and-evidence.md) |
+| `infrastructure` | Kubernetes manifests, security policies, monitoring probes and Docker notes |
+| `ai-engine` | Dependency-free Python inference services with tests |
+| `services` | Domain service scaffolds behind the single product API |
 | `tests` | Documentation compliance tests |
 | `.github/workflows` | CI: typecheck, unit tests, builds and Playwright smoke tests |
 
@@ -17,7 +28,18 @@ An AI-powered operating system for climate resilience, food security, agricultur
 
 ClimatePulse (weather and alerts) · ClimateShield (farms and advisories) · ClimateLivestock · ClimateFinance · ClimateInsurance · ClimateCarbon · ClimateMarket · ClimateLogistics · ClimateWater · ClimateGov · ClimateCommunity · ClimateAI.
 
-Every module reads and writes real tenant data through the API. Module pages also include a live records table and a create form where the role permits it.
+Every module reads and writes real tenant data through the API. Module pages also include a live records table and a create form where the role permits it. Each module page links to its sub-pages and carries a visible data-mode notice; `/status` explains what is live, simulated, manual or unavailable.
+
+### Data honesty
+
+- Live weather comes from Open-Meteo and carries `source`, `generatedAt` and a
+  synthetic-fallback label when the provider fails.
+- SMS, email, payments and AI fall back to console/simulator/rule-based modes
+  unless their provider keys are configured. The API reports the active mode.
+- County food-security scores, market prices, tree and carbon records are
+  tenant or operator entered. They are never presented as official feeds.
+- Carbon credits are only shown to buyers after a verifier records a registry
+  name and ID. ClimateOS does not query a registry API.
 
 ## Stack
 
@@ -71,9 +93,19 @@ npm run dev
 | --- | --- | --- |
 | Farmer | `farmer@climateos.africa` | `DemoFarmer2026!` |
 | Admin | `admin@climateos.africa` | `AdminDemo2026!` |
-| County operator | `county@climateos.africa` | `CountyDemo2026!` |
+| County / government | `county@climateos.africa` | `CountyDemo2026!` |
+| NGO | `ngo@climateos.africa` | `NgoDemo2026!` |
+| Lender | `lender@climateos.africa` | `LenderDemo2026!` |
+| Insurer | `insurer@climateos.africa` | `InsurerDemo2026!` |
+| Carbon buyer | `carbon@climateos.africa` | `CarbonDemo2026!` |
+| Agribusiness | `agri@climateos.africa` | `AgriDemo2026!` |
+| Carbon verifier | `verifier@climateos.africa` | `VerifierDemo2026!` |
 
-Demo tenant: `org_demo_ke`. **Change or remove these accounts before exposing a public environment.**
+Demo tenant: `org_demo_ke`. All demo accounts share one sandbox tenant so the
+role workflows can be explored together. That is a demonstration convenience,
+**not** a production data-sharing model: real partners must be separate tenants
+with explicit agreements and consent. **Change or remove these accounts before
+exposing a public environment.**
 
 Registration uses a phone OTP. In development, set `EXPOSE_OTP=true` to return the code in the API response; in production, configure Africa's Talking or another SMS provider and set `EXPOSE_OTP=false`.
 
@@ -118,6 +150,14 @@ All routes are under `/api`. Authentication uses HttpOnly cookies, so browser cl
 
 - `POST /auth/register`, `POST /auth/verify-otp`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`
 - `GET /auth/me`, `POST /auth/mfa/setup`, `POST /auth/mfa/enable`, `POST /auth/mfa/disable`
+- `GET /system/capabilities` — machine-readable live/simulated/manual/unavailable register
+- `GET /climatepulse/outlook` — hazard screening with evidence and uncertainty
+- `GET /climateshield/crop-advice`, `GET /climateshield/profile`
+- `GET /climategov/food-security/outlook` — county ranking from tenant records, or `insufficient_data`
+- `GET /climateinsurance/drought-risk` — purpose-limited screening, not underwriting
+- `GET /climatefinance/credit-score` — indicative indicator, not a lender decision
+- `GET /climatecarbon/verification-summary`, `POST /climatecarbon/credits/:id/register`
+- `GET /climatemarket/pricing` — asking prices, explicitly not transaction prices
 - `GET /integrations/weather?county=Nakuru`, `POST /integrations/ai/advise`, `GET /integrations/status`
 - Twelve module namespaces, for example `GET/POST /climatepulse/alerts`, `/climateshield/farms`, `/climatemarket/listings`
 - `POST /system/contact`, `POST /system/demo-requests`, `POST /system/analytics/events`, `POST /system/consent`

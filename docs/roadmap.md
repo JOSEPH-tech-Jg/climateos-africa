@@ -1,5 +1,12 @@
 # ClimateOS Africa - Technical, MVP, and 10-Million-User Roadmaps
 
+> **Targets, not claims.** The numbers on this page (farmer counts, accuracy,
+> latency, uptime, certification, ARR) are planned goals. None is a current
+> measured result. A goal is only achieved when the evidence in
+> [`docs/claims-and-evidence.md`](claims-and-evidence.md) is produced and
+> reviewed. The current capability status is in that register and at
+> `GET /api/system/capabilities`.
+
 ## Phase 1: Foundation (Months 1-3)
 
 - [ ] PostgreSQL/PostGIS database with Row Level Security
@@ -12,8 +19,8 @@
 
 ### Deliverables
 - API v1 with 5 modules
-- 500 test farmers
-- 95% data accuracy on weather predictions
+- 500 test farmers (target)
+- 95% data accuracy on weather predictions (target; requires an evaluation report)
 
 ## Phase 2: Core Modules (Months 4-6)
 
@@ -28,9 +35,9 @@
 
 ### Deliverables
 - API v2 with 12 modules
-- 5,000 farmers
-- 95%+ model accuracy
-- < 200ms API response time
+- 5,000 farmers (target)
+- 95%+ model accuracy (target; not measured)
+- < 200ms API response time (target; no production percentile evidence yet)
 
 ## Phase 3: Advanced Features (Months 7-9)
 
@@ -44,9 +51,9 @@
 
 ### Deliverables
 - API v3 with AI copilot
-- 10,000 farmers
-- Satellite verification
-- Mobile app on Google Play
+- 10,000 farmers (target)
+- Satellite verification (not connected)
+- Mobile app on Google Play (Expo app exists; not published)
 
 ## Phase 4: Scale & Optimization (Months 10-12)
 
@@ -59,9 +66,9 @@
 
 ### Deliverables
 - API v4 with multi-region support
-- 100,000 farmers
-- 99.9% uptime
-- ISO 27001 certification
+- 100,000 farmers (target)
+- 99.9% uptime (target; no SLO history exists)
+- ISO 27001 certification (target; not started)
 
 ## 10-Million-User Scaling Roadmap
 
@@ -75,10 +82,12 @@
 
 ### Phase 6: Full Scale (Months 19-24)
 - [ ] All African countries
-- [ ] 10 million farmers
-- [ ] $200 million ARR
+- [ ] 10 million farmers (target)
+- [ ] $200 million ARR (target)
 
 ### Key Metrics for 10M Users
+
+All values are targets, not measurements.
 
 | Metric | Target |
 |--------|--------|
@@ -135,6 +144,9 @@
 - Implement security training
 
 ## Compliance Roadmap
+
+Certification entries below are goals, not held certifications. Nothing in this
+repository has been audited or certified.
 
 ### Q1
 - GDPR compliance
