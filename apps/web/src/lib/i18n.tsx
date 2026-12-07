@@ -142,8 +142,8 @@ const DICT: Record<string, Entry> = {
     sw: "Tahadhari ya ukame — Turkana",
   },
   "home.now.card1.body": {
-    en: "Rainfall is 40% below normal. Act now to protect your crop.",
-    sw: "Mvua ni 40% chini ya kawaida. Chukua hatua sasa kulinda mazao yako.",
+    en: "Example: rainfall 40% below normal. Check the live weather panel before acting.",
+    sw: "Mfano: mvua 40% chini ya kawaida. Angalia paneli ya hali ya hewa halisi kabla ya kuchukua hatua.",
   },
   "home.now.card2.title": {
     en: "Irrigation advised",
@@ -170,28 +170,28 @@ const DICT: Record<string, Entry> = {
     sw: "Mahindi na maharagwe — panda wiki ya kwanza baada ya mvua kuanza.",
   },
   "home.rain.card2.title": {
-    en: "Input loan pre-approved",
-    sw: "Mkopo wa pembejeo umeidhinishwa",
+    en: "Input loan — example",
+    sw: "Mkopo wa pembejeo — mfano",
   },
   "home.rain.card2.body": {
-    en: "KES 25,000 is ready for seeds and fertilizer.",
-    sw: "KES 25,000 iko tayari kwa mbegu na mbolea.",
+    en: "Example: KES 25,000 for seeds and fertilizer. Applying does not guarantee approval.",
+    sw: "Mfano: KES 25,000 kwa mbegu na mbolea. Kuomba hakuhakikishi kuidhinishwa.",
   },
   "home.harvest.headline": {
-    en: "Buyers are waiting. Maize is KES 85 a kilo.",
-    sw: "Wanunuzi wanasubiri. Mahindi ni KES 85 kwa kilo.",
+    en: "Example: maize asking price is KES 85 a kilo.",
+    sw: "Mfano: bei ya kuomba ya mahindi ni KES 85 kwa kilo.",
   },
   "home.harvest.explanation": {
-    en: "Three buyers have open orders. Your harvest could sell in ten days.",
-    sw: "Wanunuzi watatu wana maagizo wazi. Mazao yako yanaweza kuuzwa kwa siku kumi.",
+    en: "Example asking prices from open listings. They are not completed transaction prices.",
+    sw: "Mfano wa bei za kuomba kutoka matangazo wazi. Si bei za miamala iliyokamilika.",
   },
   "home.harvest.card1.title": {
     en: "Forward contract — maize",
     sw: "Mkataba wa mbele — mahindi",
   },
   "home.harvest.card1.body": {
-    en: "East Africa Processors wants 5,000 kg at KES 90 per kilo.",
-    sw: "East Africa Processors inataka kilo 5,000 kwa KES 90 kwa kilo.",
+    en: "Example order: 5,000 kg at KES 90 per kilo. A match is not a guaranteed sale.",
+    sw: "Mfano wa oda: kilo 5,000 kwa KES 90 kwa kilo. Ulinganifu si mauzo yenye uhakika.",
   },
   "home.harvest.card2.title": {
     en: "Cold-chain truck available",
@@ -218,12 +218,12 @@ const DICT: Record<string, Entry> = {
     sw: "Bima yako ya ukame inaisha baada ya siku 30. Sasisha sasa uendelee kulindwa.",
   },
   "home.next.card2.title": {
-    en: "Credits earned",
-    sw: "Mikopo imepatikana",
+    en: "Carbon records",
+    sw: "Rekodi za kaboni",
   },
   "home.next.card2.body": {
-    en: "1.2 tonnes of CO₂ verified. KES 18,000 is ready to claim.",
-    sw: "Tani 1.2 za CO₂ zimethibitishwa. KES 18,000 iko tayari kudai.",
+    en: "Example: credits stay non-tradable until a verifier records a registry name and ID.",
+    sw: "Mfano: mikopo haijulikani hadi mthibitishaji aandike jina na namba ya sajili.",
   },
   "action.setSchedule": { en: "Set schedule", sw: "Weka ratiba" },
   "action.getCalendar": { en: "Get calendar", sw: "Pata kalenda" },
