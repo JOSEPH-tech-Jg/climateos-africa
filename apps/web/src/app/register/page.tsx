@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Home, MapPin, Sprout, User, Phone, Mail, Lock, ShieldCheck } from "lucide-react";
+import { Home, MapPin, Sprout, User, Phone, Mail, Lock, ShieldCheck, Eye, EyeOff } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { inter } from "@/app/fonts";
@@ -32,6 +32,7 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [county, setCounty] = useState("Kiambu");
   const [crop, setCrop] = useState("Maize");
   const [size, setSize] = useState("2");
@@ -121,6 +122,14 @@ export default function RegisterPage() {
         <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE2A8]">
           {t("brand.name")}
         </p>
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70">
+          <a href="/login" className="underline hover:text-white">
+            {t("register.already")} {t("register.signIn")}
+          </a>
+          <a href="/" className="underline hover:text-white">
+            {t("console.backHome")}
+          </a>
+        </div>
         <h1 className="headline-section mb-2">{t("register.title")}</h1>
         <p className="mb-6 max-w-xl text-sm leading-relaxed text-white/85">
           {t("register.subtitle")}
@@ -194,17 +203,33 @@ export default function RegisterPage() {
                   <Lock className="h-4 w-4 text-[#FFD58A]" aria-hidden="true" />{" "}
                   {t("register.password")}
                 </Label>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  placeholder="At least 8 characters"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    minLength={8}
+                    placeholder="At least 8 characters"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className="pr-14"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((value) => !value)}
+                    className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+                    aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="flex flex-col gap-2">
@@ -215,7 +240,7 @@ export default function RegisterPage() {
                 <Input
                   id="confirmPassword"
                   name="confirmPassword"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   minLength={8}
                   value={confirmPassword}
@@ -286,7 +311,7 @@ export default function RegisterPage() {
               <label className="flex items-start gap-2">
                 <input
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 flex-none rounded border border-white/40 bg-transparent"
+                  className="mt-0.5 h-4 w-4 flex-none rounded border border-white/40 accent-[#FFE2A8]"
                   checked={consent}
                   onChange={(event) => setConsent(event.target.checked)}
                 />
@@ -295,12 +320,23 @@ export default function RegisterPage() {
               <label className="flex items-start gap-2">
                 <input
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 flex-none rounded border border-white/40 bg-transparent"
+                  className="mt-0.5 h-4 w-4 flex-none rounded border border-white/40 accent-[#FFE2A8]"
                   checked={acceptedTerms}
                   onChange={(event) => setAcceptedTerms(event.target.checked)}
                 />
                 <span>{t("register.terms")}</span>
               </label>
+              <p className="text-[11px] text-white/50">
+                Read the{" "}
+                <a href="/terms" className="underline hover:text-white">
+                  terms of service
+                </a>{" "}
+                and{" "}
+                <a href="/privacy" className="underline hover:text-white">
+                  privacy policy
+                </a>
+                .
+              </p>
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">

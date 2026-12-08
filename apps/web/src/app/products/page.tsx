@@ -231,8 +231,11 @@ export default function ProductsPage() {
             <Link href="/about" className="hidden text-sm text-white/60 transition hover:text-white sm:block">
               About
             </Link>
-            <Link href="/products" aria-current="page" className="text-sm font-semibold text-[#ffe2a8]">
+            <Link href="/products" aria-current="page" className="hidden text-sm font-semibold text-[#ffe2a8] sm:block">
               Platform
+            </Link>
+            <Link href="/login" className="text-sm text-white/60 transition hover:text-white">
+              Sign in
             </Link>
             <Link
               href="/request-demo"

@@ -11,6 +11,7 @@ import { SceneHeader } from "@/components/SceneHeader";
 import { AskPrompt } from "@/components/AskPrompt";
 import { ModuleLiveData } from "@/components/ModuleLiveData";
 import { ModuleSubnav } from "@/components/ModuleSubnav";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useSeasonMoment } from "@/lib/use-season-moment";
 import { useI18n } from "@/lib/i18n";
 
@@ -90,8 +91,8 @@ export function ScenePageLayout({
       </div>
 
       <SceneHeader
-        label={`${t("brand.name")} · ${moduleLabel}`}
-        sublabel={t("brand.tagline")}
+        label={t("brand.name")}
+        sublabel={`${t("brand.tagline")} · ${moduleLabel}`}
         lang={lang}
         onLangChange={setLang}
         onMenu={() => setDrawerOpen(true)}
@@ -103,7 +104,14 @@ export function ScenePageLayout({
         id="main-content"
         className="relative z-10 mx-auto w-full max-w-scene px-4 pb-44 pt-28 sm:px-6 md:pt-32"
       >
-        <div className="mb-6 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE2A8]">
+        <Breadcrumbs
+          items={[
+            { label: "Modules", href: "/" },
+            { label: moduleLabel },
+          ]}
+        />
+
+        <div className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFE2A8]">
           <ModuleIcon className="h-4 w-4" aria-hidden="true" />
           <span>
             {moduleLabel} · {t(`moment.${moment}`)}

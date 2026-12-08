@@ -129,7 +129,7 @@ test.describe("public experience", () => {
     );
     await page.goto("/climatepulse");
     await expect(page.getByRole("heading", { name: "Live records" })).toBeVisible();
-    await expect(page.getByText("Mock drought watch")).toBeVisible();
+    await expect(page.getByRole("cell", { name: "Mock drought watch" })).toBeVisible();
   });
 
   test("registration form exposes required account fields", async ({ page }) => {

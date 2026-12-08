@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { X } from "lucide-react";
+import { useAuth } from "@/lib/auth";
 
 const MODULES = [
   { name: "ClimatePulse", desc: "Sky, rain and risk", slug: "climatepulse" },
@@ -25,6 +26,7 @@ export interface FullViewDrawerProps {
 }
 
 export function FullViewDrawer({ open, onClose, onModuleSelect }: FullViewDrawerProps) {
+  const { user, isOperator, logout } = useAuth();
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -74,15 +76,34 @@ export function FullViewDrawer({ open, onClose, onModuleSelect }: FullViewDrawer
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 px-5 py-4">
         <p className="m-0 text-xs text-white/60">
-          County and enterprise operators use the quiet admin console.
+          {user ? `Signed in as ${user.fullName || user.email}.` : "Demo accounts are on the sign-in page."}
         </p>
         <div className="flex flex-wrap gap-2">
           <a href="/status" className="pill-btn">
             Capability status
           </a>
-          <a href="/admin" className="pill-btn">
-            Admin console
-          </a>
+          {isOperator && (
+            <a href="/admin" className="pill-btn">
+              Admin console
+            </a>
+          )}
+          {user ? (
+            <button
+              type="button"
+              className="pill-btn"
+              onClick={() => {
+                void logout().then(() => {
+                  window.location.href = "/";
+                });
+              }}
+            >
+              Sign out
+            </button>
+          ) : (
+            <a href="/login" className="pill-btn primary">
+              Sign in
+            </a>
+          )}
         </div>
       </div>
     </div>

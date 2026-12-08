@@ -6,6 +6,8 @@ import { API_BASE } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import { PageHeader } from "@/components/PageHeader";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 type Summary = {
   tenantId: string;
@@ -65,40 +67,49 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <main id="main-content" className="mx-auto max-w-5xl px-4 py-20">
-        <p className="text-sm text-white/70">{t("state.loading")}</p>
-      </main>
+      <>
+        <PageHeader section={t("console.title")} />
+        <main id="main-content" className="mx-auto w-full max-w-5xl px-4 pb-16 pt-24 sm:px-6">
+          <p className="text-sm text-white/70">{t("state.loading")}</p>
+        </main>
+      </>
     );
   }
 
   if (!user) {
     return (
-      <main id="main-content" className="mx-auto max-w-md px-4 py-20">
-        <div className="glass-card !p-6">
-          <h1 className="font-display text-2xl font-bold text-white">{t("console.title")}</h1>
-          <p className="mt-2 text-sm text-white/70">{t("console.signInRequired")}</p>
-          <a href="/login" className="pill-btn primary mt-5 inline-flex">
-            {t("auth.signIn")}
-          </a>
-          <a href="/" className="mt-3 block text-xs text-white/60 underline">
-            {t("console.backHome")}
-          </a>
-        </div>
-      </main>
+      <>
+        <PageHeader section={t("console.title")} />
+        <main id="main-content" className="mx-auto w-full max-w-md px-4 pb-16 pt-24 sm:px-6">
+          <div className="glass-card !p-6">
+            <h1 className="font-display text-2xl font-bold text-white">{t("console.title")}</h1>
+            <p className="mt-2 text-sm text-white/70">{t("console.signInRequired")}</p>
+            <a href="/login" className="pill-btn primary mt-5 inline-flex">
+              {t("auth.signIn")}
+            </a>
+            <a href="/" className="mt-3 block text-xs text-white/60 underline">
+              {t("console.backHome")}
+            </a>
+          </div>
+        </main>
+      </>
     );
   }
 
   if (!isOperator) {
     return (
-      <main id="main-content" className="mx-auto max-w-md px-4 py-20">
-        <div className="glass-card !p-6">
-          <h1 className="font-display text-2xl font-bold text-white">{t("console.title")}</h1>
-          <p className="mt-2 text-sm text-white/70">{t("console.notAllowed")}</p>
-          <a href="/" className="pill-btn primary mt-5 inline-flex">
-            {t("console.backHome")}
-          </a>
-        </div>
-      </main>
+      <>
+        <PageHeader section={t("console.title")} />
+        <main id="main-content" className="mx-auto w-full max-w-md px-4 pb-16 pt-24 sm:px-6">
+          <div className="glass-card !p-6">
+            <h1 className="font-display text-2xl font-bold text-white">{t("console.title")}</h1>
+            <p className="mt-2 text-sm text-white/70">{t("console.notAllowed")}</p>
+            <a href="/" className="pill-btn primary mt-5 inline-flex">
+              {t("console.backHome")}
+            </a>
+          </div>
+        </main>
+      </>
     );
   }
 
@@ -113,8 +124,11 @@ export default function AdminPage() {
   ];
 
   return (
-    <main id="main-content" className="mx-auto max-w-5xl px-4 py-10">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <>
+      <PageHeader section={t("console.title")} />
+      <main id="main-content" className="mx-auto w-full max-w-5xl px-4 pb-16 pt-24 sm:px-6">
+        <Breadcrumbs items={[{ label: t("console.title") }]} />
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <a href="/" className="mb-2 inline-flex min-h-[44px] items-center gap-2 text-xs text-white/70 hover:text-white">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> {t("console.backHome")}
@@ -198,33 +212,50 @@ export default function AdminPage() {
         {!auditLogs || auditLogs.length === 0 ? (
           <p className="text-sm text-white/60">{t("state.empty")}</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/60">
-                  <th className="px-2 py-2 font-semibold">Action</th>
-                  <th className="px-2 py-2 font-semibold">Entity</th>
-                  <th className="px-2 py-2 font-semibold">When</th>
-                </tr>
-              </thead>
-              <tbody>
-                {auditLogs.slice(0, 50).map((entry) => (
-                  <tr key={entry.id} className="border-b border-white/10 text-white/85">
-                    <td className="px-2 py-2">{entry.action}</td>
-                    <td className="px-2 py-2">
-                      {entry.entity}
-                      {entry.entityId ? ` #${entry.entityId.slice(0, 8)}` : ""}
-                    </td>
-                    <td className="px-2 py-2">
-                      {new Date(entry.createdAt).toLocaleString()}
-                    </td>
+          <>
+            <div className="space-y-2 sm:hidden">
+              {auditLogs.slice(0, 50).map((entry) => (
+                <div key={entry.id} className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs">
+                  <p className="font-semibold text-white">{entry.action}</p>
+                  <p className="mt-0.5 text-white/65">
+                    {entry.entity}
+                    {entry.entityId ? ` #${entry.entityId.slice(0, 8)}` : ""}
+                  </p>
+                  <p className="mt-0.5 text-[10px] text-white/45">
+                    {new Date(entry.createdAt).toLocaleString()}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto sm:block">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/60">
+                    <th className="px-2 py-2 font-semibold">Action</th>
+                    <th className="px-2 py-2 font-semibold">Entity</th>
+                    <th className="px-2 py-2 font-semibold">When</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {auditLogs.slice(0, 50).map((entry) => (
+                    <tr key={entry.id} className="border-b border-white/10 text-white/85">
+                      <td className="px-2 py-2">{entry.action}</td>
+                      <td className="px-2 py-2">
+                        {entry.entity}
+                        {entry.entityId ? ` #${entry.entityId.slice(0, 8)}` : ""}
+                      </td>
+                      <td className="px-2 py-2">
+                        {new Date(entry.createdAt).toLocaleString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
-    </main>
+      </main>
+    </>
   );
 }

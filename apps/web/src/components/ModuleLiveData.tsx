@@ -6,6 +6,8 @@ import { useI18n } from "@/lib/i18n";
 import { useApi } from "@/lib/use-api";
 import { api, errorMessage } from "@/lib/api";
 import { enqueueRequest } from "@/lib/offline-queue";
+import { RecordCards } from "@/components/RecordCards";
+import { canWriteModule } from "@/lib/roles";
 
 type Column = {
   key: string;
@@ -223,6 +225,7 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
   const [formError, setFormError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [queued, setQueued] = useState(false);
+  const canWrite = Boolean(user && config && canWriteModule(user.role, moduleKey));
 
   const rows = useMemo<Record<string, unknown>[]>(() => {
     if (Array.isArray(data)) return data as Record<string, unknown>[];
@@ -297,7 +300,7 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
           <button type="button" className="pill-btn" onClick={() => void reload()}>
             {t("action.refresh")}
           </button>
-          {!config.readOnly && (
+          {!config.readOnly && (!user || canWrite) && (
             <button
               type="button"
               className="pill-btn primary"
@@ -311,6 +314,12 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
         </div>
       </div>
 
+      {!config.readOnly && user && !canWrite && (
+        <p className="mb-2 rounded-lg border border-white/15 bg-white/[0.04] p-2 text-xs text-white/65">
+          {t("state.readOnlyRole")}
+        </p>
+      )}
+
       {saved && (
         <p className="mb-2 rounded-lg border border-emerald-400/40 bg-emerald-400/10 p-2 text-sm text-emerald-100" role="status">
           Saved.
@@ -322,7 +331,7 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
         </p>
       )}
 
-      {showForm && user && (
+      {showForm && user && canWrite && (
         <form onSubmit={submit} className="mb-4 grid gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 sm:grid-cols-2">
           {config.fields.map((field) => (
             <label key={field.name} className="flex flex-col gap-1 text-xs font-semibold text-white/80">
@@ -381,30 +390,33 @@ export function ModuleLiveData({ moduleKey }: { moduleKey: string }) {
       )}
 
       {rows.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/60">
-                {config.columns.map((column) => (
-                  <th key={column.key} className="px-2 py-2 font-semibold">
-                    {column.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(0, 50).map((row, index) => (
-                <tr key={String(row.id ?? index)} className="border-b border-white/10 text-white/85">
+        <>
+          <RecordCards rows={rows} columns={config.columns} limit={50} />
+          <div className="hidden overflow-x-auto sm:block">
+            <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/60">
                   {config.columns.map((column) => (
-                    <td key={column.key} className="max-w-[260px] truncate px-2 py-2">
-                      {formatValue(row[column.key], column.format)}
-                    </td>
+                    <th key={column.key} className="px-2 py-2 font-semibold">
+                      {column.label}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rows.slice(0, 50).map((row, index) => (
+                  <tr key={String(row.id ?? index)} className="border-b border-white/10 text-white/85">
+                    {config.columns.map((column) => (
+                      <td key={column.key} className="max-w-[260px] truncate px-2 py-2">
+                        {formatValue(row[column.key], column.format)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );

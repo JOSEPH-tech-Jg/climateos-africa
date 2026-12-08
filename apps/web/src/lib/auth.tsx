@@ -54,7 +54,7 @@ interface AuthContextValue {
   user: AuthUser | null;
   farmer: FarmerProfile | null;
   loading: boolean;
-  login: (identifier: string, password: string, mfaCode?: string) => Promise<void>;
+  login: (identifier: string, password: string, mfaCode?: string) => Promise<AuthUser>;
   register: (input: RegisterInput) => Promise<{ devCode?: string; phone: string }>;
   verifyOtp: (identifier: string, code: string, purpose?: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -124,6 +124,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       persist(tokens.user, null);
       await refresh();
+      return tokens.user;
     },
     [persist, refresh],
   );

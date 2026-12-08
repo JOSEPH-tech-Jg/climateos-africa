@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-12-08T01:05:12.625Z",
+  "baseUrl": "http://localhost:3020",
+  "results": [
+    {
+      "account": "farmer",
+      "label": "Farmer",
+      "role": "/",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "farmer@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/ · Rain is holding. Your plot is at watch level."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatepulse → See the weather context behind the next decis | /climateshield → Register farms, map fields and keep advisory  | /climatefinance → Record loans and applications. Settlement sta | /climatemarket → Connect produce to buyers. Prices are asking "
+        },
+        {
+          "name": "farmer creates a farm record",
+          "status": "pass",
+          "detail": "Created a 1.5 ha farm record in Nakuru"
+        },
+        {
+          "name": "farmer sees read-only alert controls",
+          "status": "pass",
+          "detail": "Alerts show a read-only notice and no write button"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "admin",
+      "label": "Admin",
+      "role": "/admin",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "admin@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/admin · Admin console"
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/status → What is live, simulated, manual, or unavailab | /climatepulse → See the weather context behind the next decis | /climatefinance → Record loans and applications. Settlement sta"
+        },
+        {
+          "name": "admin exports tenant CSV",
+          "status": "pass",
+          "detail": "Downloaded climateos-farmers.csv"
+        },
+        {
+          "name": "module menu navigates",
+          "status": "pass",
+          "detail": "/climatemarket via Modules menu"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "county",
+      "label": "County",
+      "role": "/climategov",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "county@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climategov · County planning records, not an official emergency declaration."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatepulse/maps → Farm locations | /climatepulse/forecast → Forecast and prediction records | /status → What is live, simulated, manual, or unavailab"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "ngo",
+      "label": "NGO",
+      "role": "/climatecommunity",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "ngo@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climatecommunity · Record cooperatives, courses and jobs in one tenant."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climateshield → Register farms, map fields and keep advisory  | /climatepulse → See the weather context behind the next decis | /status → What is live, simulated, manual, or unavailab"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "lender",
+      "label": "Lender",
+      "role": "/climatefinance",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "lender@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climatefinance · Record loans and applications. Settlement stays with licensed partners."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatefinance/loans → Loan records | /climatefinance/credit-score → Indicative credit indicator | /climatefinance/transactions → Transactions"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "insurer",
+      "label": "Insurer",
+      "role": "/climateinsurance",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "insurer@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climateinsurance · Record policies and claims. Underwriting stays with the insurer."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatefinance/insurance → Insurance records | /climatepulse/forecast → Forecast and prediction records | /status → What is live, simulated, manual, or unavailab"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "carbon-buyer",
+      "label": "Carbon buyer",
+      "role": "/climatecarbon",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "carbon@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climatecarbon · Record restoration; measure before you claim."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatecarbon/carbon-market → Carbon market | /climatecarbon/carbon-projects → Carbon projects | /climatecarbon/verification → Measurement verification"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "agribusiness",
+      "label": "Agribusiness",
+      "role": "/climatemarket",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "agri@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climatemarket · Connect produce to buyers. Prices are asking prices, not transactions."
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatemarket/marketplace → Marketplace | /climatemarket/pricing → Pricing | /climatemarket/contracts → Contracts"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "account": "verifier",
+      "label": "Carbon verifier",
+      "role": "/climatecarbon/verification",
+      "checks": [
+        {
+          "name": "demo role fills credentials",
+          "status": "pass",
+          "detail": "verifier@climateos.africa · role prefill"
+        },
+        {
+          "name": "sign in reaches role home",
+          "status": "pass",
+          "detail": "/climatecarbon/verification · Measurement verification"
+        },
+        {
+          "name": "role shortcuts reachable",
+          "status": "pass",
+          "detail": "/climatecarbon/forest-registry → Forest registry | /climatecarbon/carbon-projects → Carbon projects | /status → What is live, simulated, manual, or unavailab"
+        },
+        {
+          "name": "mobile layout has no horizontal scroll",
+          "status": "pass",
+          "detail": "390px viewport · no horizontal scroll"
+        }
+      ],
+      "consoleErrors": []
+    }
+  ]
+}

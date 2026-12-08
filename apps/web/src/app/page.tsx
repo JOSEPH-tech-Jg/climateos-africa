@@ -8,6 +8,7 @@ import { OfflineStatus, AdvicePlayer } from "@/components/OfflineStatus";
 import { FullViewDrawer, PetalNav } from "@/components/FullViewDrawer";
 import { SceneHeader } from "@/components/SceneHeader";
 import { AskPrompt } from "@/components/AskPrompt";
+import { RoleDesk } from "@/components/RoleDesk";
 import { useSeasonMoment } from "@/lib/use-season-moment";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
@@ -236,6 +237,8 @@ export default function HomePage() {
         id="main-content"
         className="relative z-10 mx-auto w-full max-w-scene px-4 pb-44 pt-24 sm:px-6 md:pt-32"
       >
+        <RoleDesk />
+
         <section className="moment-panel" aria-label="Your moment">
           <div className="min-w-0">
             <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE2A8]">

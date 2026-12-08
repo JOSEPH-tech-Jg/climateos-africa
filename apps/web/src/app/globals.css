@@ -176,7 +176,12 @@
     font-family: var(--font-ui);
     color: var(--color-text-on-scene);
     background-color: #140C26;
+    background-image:
+      radial-gradient(900px 500px at 100% -10%, rgba(224, 118, 58, 0.16), transparent 60%),
+      radial-gradient(800px 520px at -10% 110%, rgba(90, 58, 120, 0.28), transparent 62%);
+    background-attachment: fixed;
     overflow-x: hidden;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -195,6 +200,13 @@
 
   button {
     cursor: pointer;
+  }
+
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   /* ---- Focus ring — never removed (docs/interaction-specs.md) ---- */
@@ -330,6 +342,10 @@
   }
   .pill-btn:active {
     transform: scale(0.98);
+  }
+  .pill-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
   .pill-btn:focus-visible {
     outline: 3px solid #FFFFFF;
@@ -790,5 +806,14 @@
   .season-stop .sub {
     font-size: 9px;
     white-space: normal;
+  }
+}
+
+/* Prevent iOS from zooming when a form field is focused. */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

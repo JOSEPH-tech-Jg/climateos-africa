@@ -5,6 +5,8 @@ import { api, errorMessage } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { useAuth } from "@/lib/auth";
 import { enqueueRequest } from "@/lib/offline-queue";
+import { RecordCards } from "@/components/RecordCards";
+import { canWriteEndpoint } from "@/lib/roles";
 
 export type LiveColumn = {
   key: string;
@@ -40,6 +42,7 @@ export function LiveTable({
 }) {
   const { user } = useAuth();
   const { data, loading, error, reload } = useApi<unknown>(endpoint);
+  const canWrite = Boolean(user && canWriteEndpoint(user.role, endpoint));
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -118,7 +121,7 @@ export function LiveTable({
           <button type="button" className="pill-btn" onClick={() => void reload()}>
             Refresh
           </button>
-          {!readOnly && fields.length > 0 && (
+          {!readOnly && fields.length > 0 && (!user || canWrite) && (
             <button
               type="button"
               className="pill-btn primary"
@@ -132,13 +135,19 @@ export function LiveTable({
         </div>
       </div>
 
+      {!readOnly && fields.length > 0 && user && !canWrite && (
+        <p className="mb-2 rounded-lg border border-white/15 bg-white/[0.04] p-2 text-xs text-white/65">
+          Your role has read-only access to this module.
+        </p>
+      )}
+
       {message && (
         <p className="mb-2 rounded-lg border border-emerald-400/40 bg-emerald-400/10 p-2 text-sm text-emerald-100" role="status">
           {message}
         </p>
       )}
 
-      {showForm && user && (
+      {showForm && user && canWrite && (
         <form onSubmit={submit} className="mb-4 grid gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 sm:grid-cols-2">
           {fields.map((field) => (
             <label key={field.name} className="flex flex-col gap-1 text-xs font-semibold text-white/80">
@@ -195,30 +204,33 @@ export function LiveTable({
       {!loading && !error && rows.length === 0 && <p className="text-sm text-white/55">No records yet.</p>}
 
       {rows.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/55">
-                {columns.map((column) => (
-                  <th key={column.key} className="px-2 py-2 font-semibold">
-                    {column.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(0, limit).map((row, index) => (
-                <tr key={String(row.id ?? index)} className="border-b border-white/10 text-white/85">
+        <>
+          <RecordCards rows={rows} columns={columns} limit={limit} />
+          <div className="hidden overflow-x-auto sm:block">
+            <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/55">
                   {columns.map((column) => (
-                    <td key={column.key} className="max-w-[280px] truncate px-2 py-2">
-                      {format(row[column.key], column.format)}
-                    </td>
+                    <th key={column.key} className="px-2 py-2 font-semibold">
+                      {column.label}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {rows.slice(0, limit).map((row, index) => (
+                  <tr key={String(row.id ?? index)} className="border-b border-white/10 text-white/85">
+                    {columns.map((column) => (
+                      <td key={column.key} className="max-w-[280px] truncate px-2 py-2">
+                        {format(row[column.key], column.format)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );

@@ -39,9 +39,8 @@ test.describe("live API integration", () => {
     await page.getByLabel("Email or phone").fill("admin@climateos.africa");
     await page.getByLabel("Password", { exact: true }).fill("AdminDemo2026!");
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
-    await page.waitForURL("/", { timeout: 20_000 });
+    await page.waitForURL("/admin", { timeout: 20_000 });
 
-    await page.goto("/admin");
     await expect(page.getByRole("heading", { name: "Tenant summary" })).toBeVisible();
     await expect(page.getByRole("button", { name: /farmers CSV/i })).toBeVisible();
     await expect(page.getByText("Recent audit events")).toBeVisible();

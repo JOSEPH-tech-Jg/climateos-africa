@@ -48,6 +48,10 @@ const DICT: Record<string, Entry> = {
     en: "Sign in to add a record.",
     sw: "Ingia ili kuongeza rekodi.",
   },
+  "state.readOnlyRole": {
+    en: "Your role has read-only access to this module.",
+    sw: "Jukumu lako lina ruhusa ya kusoma tu kwenye moduli hii.",
+  },
   "live.title": { en: "Live records", sw: "Rekodi halisi" },
   "live.subtitle": {
     en: "Read and write directly to your tenant database.",
@@ -394,6 +398,31 @@ const DICT: Record<string, Entry> = {
     en: "Back to the Living Land",
     sw: "Rudi Ardhi Hai",
   },
+  "auth.demoTitle": { en: "Explore with a demo role", sw: "Gundua kwa jukumu la onyesho" },
+  "auth.demoHint": {
+    en: "Sandbox accounts. Choosing a role fills the form so you can see what that stakeholder sees.",
+    sw: "Akaunti za majaribio. Kuchagua jukumu hujaza fomu ili uone kile mhusika anachokiona.",
+  },
+  "auth.demoNote": {
+    en: "Demo tenant · shared sandbox data. Never enter real personal data here.",
+    sw: "Shirika la onyesho · data ya majaribio. Usiweke data halisi ya kibinafsi.",
+  },
+  "auth.showPassword": { en: "Show password", sw: "Onyesha nenosiri" },
+  "auth.hidePassword": { en: "Hide password", sw: "Ficha nenosiri" },
+  "auth.forgot": { en: "Forgot password?", sw: "Umesahau nenosiri?" },
+  "desk.title": { en: "Your desk", sw: "Dawati lako" },
+  "desk.subtitle": {
+    en: "The shortest path to the work that matches your role.",
+    sw: "Njia fupi kwa kazi inayolingana na jukumu lako.",
+  },
+  "desk.status": { en: "Capability status", sw: "Hali ya uwezo" },
+  "nav.status": { en: "Status", sw: "Hali" },
+  "table.swipe": {
+    en: "Swipe the table sideways to see every column.",
+    sw: "Telezesha jedwali kando kuona safu zote.",
+  },
+  "status.onThisPage": { en: "On this page", sw: "Kwenye ukurasa huu" },
+  "status.summary": { en: "At a glance", sw: "Kwa muhtasari" },
 };
 
 interface I18nContextValue {
