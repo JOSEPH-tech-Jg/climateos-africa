@@ -26,6 +26,7 @@ tags:
   - name: ClimateGov
   - name: ClimateCommunity
   - name: ClimateAI
+  - name: Vision
 
 paths:
   /health:
@@ -1532,6 +1533,243 @@ paths:
       responses:
         "201":
           description: Job created
+
+  /climateshield/crop-advice:
+    get:
+      tags: [ClimateShield]
+      summary: Crop advice with a water-balance ranking
+      description: >-
+        Returns rule-based guidance plus a transparent crop water-balance
+        ranking. The recommendation is unvalidated and the farmer decides.
+      parameters:
+        - in: query
+          name: county
+          required: false
+          schema: { type: string, default: Nairobi }
+        - in: query
+          name: crop
+          required: false
+          schema: { type: string, default: Maize }
+        - in: query
+          name: lang
+          required: false
+          schema: { type: string, enum: [en, sw] }
+      responses:
+        "200":
+          description: Crop advice and recommendation
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /climategov/food-security/forecast:
+    get:
+      tags: [ClimateGov]
+      summary: Weather-adjusted county food-security forecast
+      parameters:
+        - in: query
+          name: horizonDays
+          required: false
+          schema: { type: integer, default: 180 }
+      responses:
+        "200":
+          description: >-
+            Ranked counties, or status insufficient_data when no county
+            assessment is stored. Never an official shortage classification.
+
+  /vision/alignment:
+    get:
+      tags: [Vision]
+      security: []
+      summary: Claim-by-claim vision alignment register
+      description: >-
+        Public, machine-readable truth table mapping each vision statement to
+        what this build computes, what is partial and what requires an external
+        partner. Always reports overall status, never a false 100% match.
+      responses:
+        "200":
+          description: Vision alignment register
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  overall: { type: string, example: not_fully_aligned }
+                  truthRule: { type: string }
+                  items:
+                    type: array
+                    items: { type: object }
+
+  /vision/satellite-status:
+    get:
+      tags: [Vision]
+      security: []
+      summary: Satellite / Earth-observation status
+      responses:
+        "200":
+          description: Always reports unavailable unless a partner adapter is wired
+
+  /vision/seasonal-outlook:
+    get:
+      tags: [Vision]
+      summary: 90-day empirical drought outlook
+      description: >-
+        Empirical frequency of below-normal rainfall for the coming window from
+        the Open-Meteo historical archive, plus the live 16-day forecast.
+        Unvalidated; low skill beyond the forecast horizon.
+      parameters:
+        - in: query
+          name: county
+          required: false
+          schema: { type: string, default: Nairobi }
+        - in: query
+          name: horizonDays
+          required: false
+          schema: { type: integer, default: 90, minimum: 1, maximum: 180 }
+      responses:
+        "200":
+          description: Outlook or status insufficient_data
+
+  /vision/crop-recommendation:
+    get:
+      tags: [Vision]
+      summary: Ranked crop-switch recommendation
+      parameters:
+        - in: query
+          name: county
+          required: false
+          schema: { type: string, default: Nairobi }
+        - in: query
+          name: crop
+          required: false
+          schema: { type: string, default: Maize }
+        - in: query
+          name: season
+          required: false
+          schema: { type: string }
+        - in: query
+          name: lang
+          required: false
+          schema: { type: string, enum: [en, sw] }
+      responses:
+        "200":
+          description: >-
+            Ranked crops and an explicit keep/switch recommendation. Not
+            agronomist-reviewed; validated is false.
+
+  /vision/price-forecast:
+    get:
+      tags: [Vision]
+      summary: Asking-price direction estimate
+      description: >-
+        Linear trend on monthly median asking prices. Needs at least three
+        months; returns insufficient_data otherwise. Not a transaction price.
+      parameters:
+        - in: query
+          name: commodity
+          required: false
+          schema: { type: string, default: Maize }
+        - in: query
+          name: horizonDays
+          required: false
+          schema: { type: integer, default: 30 }
+      responses:
+        "200":
+          description: Forecast or status insufficient_data
+
+  /vision/credit-assessment:
+    get:
+      tags: [Vision]
+      summary: Composite credit assessment
+      description: >-
+        Weighted summary of repayment, historical yield, water, climate and
+        market factors. Missing factors are reported, not invented. Explicitly
+        not a lender decision.
+      parameters:
+        - in: query
+          name: farmerId
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Indicative assessment with notLenderDecision true
+
+  /vision/claims/{id}/assessment:
+    get:
+      tags: [Vision]
+      summary: Weather-trigger claim assessment
+      description: >-
+        Checks a rainfall-deficit, excess-rainfall or heat trigger against the
+        observed window and climatology, and returns a recommendation for human
+        review. Settlement is simulated and satellite verification unavailable.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Trigger assessment
+        "404":
+          description: Claim not found
+
+  /vision/impact:
+    get:
+      tags: [Vision]
+      summary: Record-derived impact totals
+      description: >-
+        Farms, food produced, water managed, trees, carbon and credits computed
+        only from stored records. Each metric carries a measured flag.
+      responses:
+        "200":
+          description: Impact metrics with measured flags
+
+  /vision/food-security-forecast:
+    get:
+      tags: [Vision]
+      summary: Weather-adjusted county food-security forecast
+      parameters:
+        - in: query
+          name: horizonDays
+          required: false
+          schema: { type: integer, default: 180 }
+      responses:
+        "200":
+          description: Ranked counties or insufficient_data
+
+  /vision/yields:
+    get:
+      tags: [Vision]
+      summary: List harvest yield records
+      parameters:
+        - in: query
+          name: farmerId
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Yield records
+    post:
+      tags: [Vision]
+      summary: Record a harvest yield
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [yieldKg]
+              properties:
+                farmerId: { type: string }
+                fieldId: { type: string }
+                crop: { type: string, default: Maize }
+                season: { type: string }
+                areaHa: { type: number }
+                yieldKg: { type: number }
+                harvestedAt: { type: string, format: date-time }
+      responses:
+        "201":
+          description: Yield record created
 
   /ai/models:
     get:

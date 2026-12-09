@@ -21,6 +21,7 @@ import { ClimateWaterModule } from "./modules/climatewater/climatewater.module";
 import { ClimateGovModule } from "./modules/climategov/climategov.module";
 import { ClimateCommunityModule } from "./modules/climatecommunity/climatecommunity.module";
 import { ClimateAIModule } from "./modules/climateai/climateai.module";
+import { VisionModule } from "./modules/vision/vision.module";
 
 import { validateEnv } from "./config/env.validation";
 import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
@@ -59,6 +60,7 @@ import { AllExceptionsFilter } from "./common/filters/all-exceptions.filter";
     ClimateGovModule,
     ClimateCommunityModule,
     ClimateAIModule,
+    VisionModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

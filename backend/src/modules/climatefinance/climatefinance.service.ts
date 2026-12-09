@@ -4,11 +4,15 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { PrismaService } from "../../prisma/prisma.service";
+import { VisionService } from "../vision/vision.service";
 import type { AuthUser } from "../../common/interfaces/auth-user.interface";
 
 @Injectable()
 export class ClimateFinanceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly vision: VisionService,
+  ) {}
 
   async getLoans(tenantId: string) {
     return this.prisma.loanApplication.findMany({
@@ -156,6 +160,11 @@ export class ClimateFinanceService {
       ["active", "issued", "in_force"].includes(policy.status),
     );
     const score = Math.max(300, Math.min(850, farmer.creditScore));
+    const advancedAssessment = await this.vision.creditAssessment(
+      tenantId,
+      user,
+      farmer.id,
+    );
 
     return {
       status: "indicative" as const,
@@ -204,6 +213,7 @@ export class ClimateFinanceService {
           direction: activePolicies.length ? "risk_mitigation_context" : "none_recorded",
         },
       ],
+      advancedAssessment,
       explanation:
         "This indicator summarises records held in ClimateOS. It does not use a validated repayment history, cash-flow model or bureau data.",
       notLenderDecision: true,

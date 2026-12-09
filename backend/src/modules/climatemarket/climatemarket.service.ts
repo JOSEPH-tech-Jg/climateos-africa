@@ -1,9 +1,13 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../../prisma/prisma.service";
+import { VisionService } from "../vision/vision.service";
 
 @Injectable()
 export class ClimateMarketService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly vision: VisionService,
+  ) {}
 
   async getListings(tenantId: string) {
     return this.prisma.marketListing.findMany({
@@ -76,12 +80,19 @@ export class ClimateMarketService {
         listedQuantityKg: entry.quantityKg,
       };
     });
+    const forecasts = await Promise.all(
+      prices.slice(0, 5).map((entry) =>
+        this.vision.priceForecast(tenantId, entry.commodity),
+      ),
+    );
+
     return {
       generatedAt: new Date().toISOString(),
       basis: "asking_prices_from_open_listings",
       transactionPrices: false,
       commodity: commodity ?? "all",
       prices,
+      forecasts,
       caveats: [
         "These are seller asking prices, not completed transaction prices.",
         "Small samples and self-reported quantities can be biased.",

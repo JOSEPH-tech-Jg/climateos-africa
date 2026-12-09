@@ -6,9 +6,10 @@ An AI-powered operating system for climate resilience, food security, agricultur
 > decision-support platform, not a validated prediction system, licensed
 > financial provider or carbon registry. The authoritative status of every
 > capability is in [`docs/claims-and-evidence.md`](docs/claims-and-evidence.md)
-> and at `/api/system/capabilities` (rendered at `/status`). Live, simulated,
-> manual and unavailable data are labelled in the product. No predictive
-> accuracy or uptime percentage is claimed until measured and reviewed.
+> and [`docs/vision-alignment.md`](docs/vision-alignment.md), and at
+> `/api/system/capabilities` (rendered at `/status`). Live, simulated, manual
+> and unavailable data are labelled in the product. No predictive accuracy or
+> uptime percentage is claimed until measured and reviewed.
 
 ## What is in this repository
 
@@ -40,6 +41,30 @@ Every module reads and writes real tenant data through the API. Module pages als
   tenant or operator entered. They are never presented as official feeds.
 - Carbon credits are only shown to buyers after a verifier records a registry
   name and ID. ClimateOS does not query a registry API.
+
+### Vision alignment
+
+Every function in `climateos africa logic.txt` that can be computed from data
+available to this repository is implemented and labelled **unvalidated**. The
+claim-by-claim truth table lives in
+[`docs/vision-alignment.md`](docs/vision-alignment.md) and is returned by
+`GET /api/vision/alignment`.
+
+| New capability | Endpoint | Basis |
+| --- | --- | --- |
+| 90-day drought outlook | `GET /api/vision/seasonal-outlook` | 5-year Open-Meteo archive frequency + 16-day forecast |
+| Crop-switch recommendation | `GET /api/vision/crop-recommendation` | Water-balance and heat-stress ranking of 10 crops |
+| Next-month price direction | `GET /api/vision/price-forecast` | Linear trend on monthly median asking prices |
+| Composite credit assessment | `GET /api/vision/credit-assessment` | Repayment, historical yield, water, climate and market factors |
+| Weather-trigger claim assessment | `GET /api/vision/claims/:id/assessment` | Observed window against climatology; human review only |
+| Investor impact totals | `GET /api/vision/impact` | Farms, food, water, trees, carbon and credits from records |
+| County food-security forecast | `GET /api/vision/food-security-forecast` | Stored assessment + seasonal drought probability |
+| Harvest records | `GET/POST /api/vision/yields` | Real records; historical yield is never invented |
+
+The program does **not** claim a 100% match. Validated models, satellite
+verification, registry APIs, licensed underwriting/settlement, official
+government feeds and continental scale remain external requirements. The
+alignment document lists exactly why each row is not yet "Verified".
 
 ## Stack
 

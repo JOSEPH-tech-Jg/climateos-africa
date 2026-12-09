@@ -14,6 +14,7 @@ const MODULES = [
   { name: "ClimateGov", href: "/climategov" },
   { name: "ClimateCommunity", href: "/climatecommunity" },
   { name: "ClimateAI", href: "/climateai" },
+  { name: "Vision alignment", href: "/vision" },
 ];
 
 /**

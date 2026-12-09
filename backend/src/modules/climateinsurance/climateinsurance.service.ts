@@ -1,9 +1,13 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../../prisma/prisma.service";
+import { VisionService } from "../vision/vision.service";
 
 @Injectable()
 export class ClimateInsuranceService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly vision: VisionService,
+  ) {}
 
   async getCropPolicies(tenantId: string) {
     return this.prisma.cropInsurancePolicy.findMany({ where: { tenantId }, take: 50 });
@@ -35,6 +39,10 @@ export class ClimateInsuranceService {
 
   async createClaim(data: any) {
     return this.prisma.insuranceClaim.create({ data });
+  }
+
+  async assessClaim(tenantId: string, claimId: string) {
+    return this.vision.claimAssessment(tenantId, claimId);
   }
 
   /**

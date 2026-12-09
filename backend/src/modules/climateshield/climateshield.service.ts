@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../../prisma/prisma.service";
 import { AiService } from "../../integrations/ai/ai.service";
+import { VisionService } from "../vision/vision.service";
 import type { AuthUser } from "../../common/interfaces/auth-user.interface";
 
 @Injectable()
@@ -8,6 +9,7 @@ export class ClimateShieldService {
   constructor(
     private prisma: PrismaService,
     private readonly ai: AiService,
+    private readonly vision: VisionService,
   ) {}
 
   async getFarms(tenantId: string) {
@@ -96,7 +98,15 @@ export class ClimateShieldService {
     const county = input.county ?? "Nairobi";
     const crop = input.crop ?? "Maize";
     const language = input.language === "sw" ? "sw" : "en";
-    const advice = await this.ai.advise({ county, crop, lang: language });
+    const [advice, recommendation] = await Promise.all([
+      this.ai.advise({ county, crop, lang: language }),
+      this.vision.cropRecommendation(tenantId, {
+        county,
+        crop,
+        season: input.season,
+        language,
+      }),
+    ]);
 
     const options = [
       {
@@ -127,6 +137,7 @@ export class ClimateShieldService {
       source: advice.source,
       confidence: advice.confidence,
       guidance: advice.answer,
+      recommendation,
       options,
       assumptions: [
         "No farm-level soil test, seed catalogue or input price is connected to this answer.",

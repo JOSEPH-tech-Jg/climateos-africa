@@ -8,6 +8,12 @@ function buildPrisma(listings: any[]) {
   } as any;
 }
 
+function buildVision() {
+  return {
+    priceForecast: jest.fn().mockResolvedValue({ status: "insufficient_data" }),
+  } as any;
+}
+
 describe("ClimateMarketService.getPricing", () => {
   it("summarises asking prices without presenting them as transactions", async () => {
     const service = new ClimateMarketService(
@@ -16,6 +22,7 @@ describe("ClimateMarketService.getPricing", () => {
         { commodity: "maize", currency: "KES", pricePerKg: 100, quantityKg: 200 },
         { commodity: "maize", currency: "KES", pricePerKg: 90, quantityKg: 50 },
       ]),
+      buildVision(),
     );
 
     const result = await service.getPricing("org_demo_ke", "maize");
@@ -38,6 +45,7 @@ describe("ClimateMarketService.getPricing", () => {
       buildPrisma([
         { commodity: "beans", currency: "KES", pricePerKg: 0, quantityKg: 10 },
       ]),
+      buildVision(),
     );
 
     const [price] = (await service.getPricing("org_demo_ke")).prices;
@@ -50,7 +58,7 @@ describe("ClimateMarketService.getPricing", () => {
 
   it("scopes listings to the tenant and open status", async () => {
     const prisma = buildPrisma([]);
-    const service = new ClimateMarketService(prisma);
+    const service = new ClimateMarketService(prisma, buildVision());
 
     await service.getPricing("org_demo_ke");
 

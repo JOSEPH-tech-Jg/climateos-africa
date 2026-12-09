@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import { SanitizeRecordPipe } from "../../common/pipes/sanitize-record.pipe";
 import { Tenant } from "../../common/decorators/tenant.decorator";
 import { Roles } from "../../common/decorators/roles.decorator";
@@ -59,6 +59,11 @@ export class ClimateInsuranceController {
   @Get("claims")
   async getClaims(@Tenant() tenantId: string) {
     return this.service.getClaims(tenantId);
+  }
+
+  @Get("claims/:id/assessment")
+  async assessClaim(@Tenant() tenantId: string, @Param("id") id: string) {
+    return this.service.assessClaim(tenantId, id);
   }
 
   @Post("claims")

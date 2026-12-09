@@ -197,6 +197,12 @@ export class SystemService {
             ? "Guidance can use an external model; it is not independently validated."
             : "Guidance is rule-based and should be reviewed with an extension officer.",
         },
+        seasonalOutlook: {
+          mode: "live_archive_unvalidated",
+          provider: "open-meteo-archive",
+          note:
+            "A 90-day empirical drought probability is computed from the historical archive plus the live 16-day forecast. It is not an official seasonal forecast or a validated model.",
+        },
         satellite: {
           mode: "unavailable",
           note: "No satellite or Earth-observation feed is connected.",
@@ -237,6 +243,8 @@ export class SystemService {
             "Live weather forecast with source and timestamp",
             "Rule-based drought, flood, heat and crop-stress screening",
             "Stored prediction records with drivers and confidence",
+            "90-day empirical drought probability from a real historical archive",
+            "Weather-adjusted county food-security forecast when assessments exist",
           ],
           simulated: ["Synthetic weather fallback when the provider fails"],
           manual: ["County food-security and climate scores entered by the tenant"],
@@ -271,6 +279,8 @@ export class SystemService {
             "Loan, policy and claim record workflows",
             "Wallet and transaction ledger records",
             "Indicative credit indicator with an explicit not-a-lender-decision boundary",
+            "Composite credit assessment with historical yield, water, climate and market factors when records exist",
+            "Weather-trigger claim assessment for human review",
           ],
           simulated: ["M-Pesa STK push and wallet settlement"],
           manual: ["Partner approval, disbursement and claims decisions"],
@@ -278,6 +288,7 @@ export class SystemService {
             "Licensed lender or insurer underwriting",
             "Fairness and adverse-impact testing",
             "Reconciled payment settlement",
+            "Satellite or assessor loss verification",
           ],
           evidence: "docs/claims-and-evidence.md#finance",
         },
@@ -288,6 +299,7 @@ export class SystemService {
             "Project, tree and measurement records",
             "Internal MRV verification by an authorized verifier",
             "Credit lifecycle: verified MRV → registry registered → retired",
+            "Investor impact totals computed from farms, harvests, water, trees and carbon records",
           ],
           simulated: [],
           manual: [
@@ -307,6 +319,7 @@ export class SystemService {
           available: [
             "Marketplace listings and buy orders",
             "Asking-price ranges and buyer summaries",
+            "Asking-price trend and next-month direction when three months of history exist",
             "Contract and logistics record workflows",
           ],
           simulated: ["No payment or delivery settlement"],
@@ -335,7 +348,31 @@ export class SystemService {
           claim: "Predict climate and agricultural risks",
           status: "partial",
           verified: false,
-          note: "Live weather and screening rules exist; validated hazard models do not.",
+          note: "Live weather, screening rules and a 90-day empirical outlook exist; validated hazard models do not.",
+        },
+        {
+          claim: "Identify drought 90 days earlier",
+          status: "available_unvalidated",
+          verified: false,
+          note: "Computed from the historical archive plus the 16-day forecast; skill beyond 16 days is low and no accuracy study exists.",
+        },
+        {
+          claim: "Recommend sorghum instead of maize",
+          status: "available_unvalidated",
+          verified: false,
+          note: "Transparent water-balance ranking exists; not reviewed by an agronomist or validated on trial plots.",
+        },
+        {
+          claim: "Forecast next-month price direction",
+          status: "available_unvalidated",
+          verified: false,
+          note: "Trend on asking prices, not transaction prices; returns insufficient_data when history is sparse.",
+        },
+        {
+          claim: "Weather-verify an insurance claim trigger",
+          status: "partial",
+          verified: false,
+          note: "Observed-window weather trigger exists for human review; satellite verification and settlement are not connected.",
         },
         {
           claim: "Protect people through actionable warnings",
@@ -347,7 +384,7 @@ export class SystemService {
           claim: "Finance resilience",
           status: "partial",
           verified: false,
-          note: "Workflow records exist; licensed decisions, fairness testing and settlement do not.",
+          note: "Workflow records and a composite credit indicator exist; licensed decisions, fairness testing and settlement do not.",
         },
         {
           claim: "Restore ecosystems and generate verified credits",
@@ -359,7 +396,13 @@ export class SystemService {
           claim: "Improve farmer prosperity",
           status: "not_measured",
           verified: false,
-          note: "No farmer income outcome measurement has been completed.",
+          note: "No farmer income outcome study has been completed; impact totals are record counts, not causal evidence.",
+        },
+        {
+          claim: "Measure investor impact from records",
+          status: "measured_from_records",
+          verified: false,
+          note: "Farms, food, water, trees and carbon totals are computed only when the underlying records exist; no independent audit.",
         },
         {
           claim: "Serve 5 million farmers across 20 countries",
@@ -380,6 +423,12 @@ export class SystemService {
           note: "No production SLO evidence is attached.",
         },
       ],
+      visionAlignment: {
+        endpoint: "/api/vision/alignment",
+        status: "not_fully_aligned",
+        note:
+          "Every closable function in the vision document is implemented as a transparent, unvalidated computation. Licensing, official feeds, satellite data, independent audit and scale remain external dependencies.",
+      },
       honesty: {
         rule:
           "A capability is complete only when its acceptance evidence is produced and reviewed.",

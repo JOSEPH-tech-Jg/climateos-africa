@@ -14,6 +14,20 @@ const COUNTY_COORDS: Record<string, { lat: number; lng: number }> = {
   nanyuki: { lat: 0.0167, lng: 37.0731 },
 };
 
+export interface HistoricalDay {
+  date: string;
+  rainfallMm: number;
+  tempMaxC: number;
+}
+
+export interface HistoricalWeather {
+  source: "open-meteo-archive" | "unavailable";
+  county: string;
+  generatedAt: string;
+  days: HistoricalDay[];
+  note?: string;
+}
+
 export interface WeatherForecast {
   source: "open-meteo" | "synthetic";
   county: string;
@@ -39,6 +53,10 @@ export interface WeatherForecast {
 export class WeatherService {
   private readonly logger = new Logger(WeatherService.name);
   private readonly cache = new Map<string, { at: number; value: WeatherForecast }>();
+  private readonly historyCache = new Map<
+    string,
+    { at: number; value: HistoricalWeather }
+  >();
 
   constructor(private readonly prisma: PrismaService) {}
 
@@ -83,6 +101,79 @@ export class WeatherService {
     return forecast;
   }
 
+  /**
+   * Historical daily rainfall and maximum temperature from the Open-Meteo
+   * archive. This is a real, timestamped archive feed (no API key). It is used
+   * only for climatology and observed-window checks; callers must mark any
+   * derived outlook as unvalidated.
+   */
+  async getHistoricalDaily(
+    county = "Nairobi",
+    years = 5,
+  ): Promise<HistoricalWeather> {
+    const key = `${county.trim().toLowerCase()}:${Math.max(1, Math.min(10, years))}`;
+    const cached = this.historyCache.get(key);
+    if (cached && Date.now() - cached.at < 6 * 60 * 60 * 1000) {
+      return cached.value;
+    }
+    try {
+      const value = await this.fetchArchive(county, years);
+      this.historyCache.set(key, { at: Date.now(), value });
+      return value;
+    } catch (error) {
+      this.logger.warn(
+        `Historical weather unavailable for ${county}: ${String(error)}`,
+      );
+      return {
+        source: "unavailable",
+        county,
+        generatedAt: new Date().toISOString(),
+        days: [],
+        note:
+          "The historical archive could not be reached. No climatology or observed-window claim is produced.",
+      };
+    }
+  }
+
+  private async fetchArchive(
+    county: string,
+    years: number,
+  ): Promise<HistoricalWeather> {
+    const { lat, lng } = this.coords(county);
+    const end = new Date();
+    end.setUTCDate(end.getUTCDate() - 1);
+    const start = new Date(end);
+    start.setUTCFullYear(start.getUTCFullYear() - Math.max(1, Math.min(10, years)));
+
+    const url = new URL("https://archive-api.open-meteo.com/v1/archive");
+    url.searchParams.set("latitude", String(lat));
+    url.searchParams.set("longitude", String(lng));
+    url.searchParams.set("start_date", start.toISOString().slice(0, 10));
+    url.searchParams.set("end_date", end.toISOString().slice(0, 10));
+    url.searchParams.set("daily", "precipitation_sum,temperature_2m_max");
+    url.searchParams.set("timezone", "Africa/Nairobi");
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
+    const response = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeout);
+    if (!response.ok) throw new Error(`open-meteo archive ${response.status}`);
+    const data = (await response.json()) as any;
+    const days = (data.daily?.time ?? []).map((date: string, index: number) => ({
+      date,
+      rainfallMm: Number(data.daily.precipitation_sum?.[index] ?? 0),
+      tempMaxC: Number(data.daily.temperature_2m_max?.[index] ?? 0),
+    }));
+    if (!days.length) throw new Error("open-meteo archive returned no days");
+
+    return {
+      source: "open-meteo-archive",
+      county,
+      generatedAt: new Date().toISOString(),
+      days,
+    };
+  }
+
   private async fetchOpenMeteo(county: string): Promise<WeatherForecast> {
     const { lat, lng } = this.coords(county);
     const url = new URL("https://api.open-meteo.com/v1/forecast");
@@ -101,7 +192,7 @@ export class WeatherService {
       "soil_moisture_0_to_7cm",
     );
     url.searchParams.set("timezone", "Africa/Nairobi");
-    url.searchParams.set("forecast_days", "10");
+    url.searchParams.set("forecast_days", "16");
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);

@@ -320,6 +320,13 @@ export default function StatusPage() {
                 Acceptance standard: {data.honesty.acceptanceStandard} · Evidence register:{" "}
                 {data.honesty.evidenceRegister}
               </p>
+              <p className="mt-2 text-xs text-white/60">
+                See the claim-by-claim mapping in the{" "}
+                <Link href="/vision" className="underline hover:text-white">
+                  vision alignment register
+                </Link>
+                .
+              </p>
             </section>
           </div>
         )}

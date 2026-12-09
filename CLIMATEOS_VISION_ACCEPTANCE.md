@@ -147,7 +147,44 @@ Use this register as the single review list for claims. “Not assessed” is no
 | Achieve 99.99% predictive accuracy | Not an approved universal claim | Replace with task-specific, independently validated metrics; do not publish as a blanket promise |
 | Achieve 99.99% service availability | Not verified by this document | Approved SLO, production monitoring, measurement period, incident history and published exclusions |
 
-## 10. Present-day honesty and roadmap use
+## 10. Implementation status as of 9 December 2026
+
+The repository now implements every function in the vision that can be
+computed from data available to it, and labels each one as unvalidated. The
+claim-by-claim truth table is maintained in
+[`docs/vision-alignment.md`](docs/vision-alignment.md) and returned by
+`GET /api/vision/alignment`.
+
+**Implemented as real, unvalidated computation**
+
+| Vision function | Endpoint | Why it is not "Verified" yet |
+|---|---|---|
+| 90-day drought outlook | `GET /api/vision/seasonal-outlook` | Empirical 5-year archive frequency, not a validated seasonal model |
+| Crop-switch recommendation | `GET /api/vision/crop-recommendation` | Water-balance/heat ranking, not agronomist-reviewed or trial-validated |
+| Next-month price direction | `GET /api/vision/price-forecast` | Asking-price trend, not transaction prices |
+| Composite credit assessment | `GET /api/vision/credit-assessment` | No bureau, cash-flow or validated repayment model; not a lender decision |
+| Weather-trigger claim assessment | `GET /api/vision/claims/:id/assessment` | No satellite/assessor loss verification; settlement simulated |
+| Investor impact totals | `GET /api/vision/impact` | Record-derived sums, not a causal outcome study or independent audit |
+| County food-security forecast | `GET /api/vision/food-security-forecast` | Requires tenant assessments; no official feed or validated model |
+| Harvest history | `GET/POST /api/vision/yields` | Real records; historical yield is reported only when they exist |
+
+**Still blocked by external requirements**
+
+- Independent model validation and accuracy/calibration reporting.
+- Satellite/Earth-observation credentials and a validated imagery pipeline.
+- Carbon registry API and independent third-party audit.
+- Licensed lending, insurance underwriting, fairness testing and settlement.
+- Official government, meteorological and hydrology data agreements.
+- Farmer income and impact evaluation with a credible baseline.
+- Production SLO history and country-by-country operational acceptance for
+  five million farmers and twenty countries.
+- Legal, privacy, security and accessibility review for production use.
+
+The correct description remains: a working, honestly-labelled decision-support
+platform — not a validated predictive system, licensed financial provider,
+carbon registry, or continental deployment.
+
+## 11. Present-day honesty and roadmap use
 
 This file sets an acceptance standard; **creating it does not make the claims true or implement missing features**. The project’s [`README.md`](README.md), [`docs/roadmap.md`](docs/roadmap.md), and [`docs/production-readiness.md`](docs/production-readiness.md) describe the current architecture, planned work, and verification status. Review those documents against live code and production evidence before making external claims.
 

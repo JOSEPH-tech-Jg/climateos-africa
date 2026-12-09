@@ -160,6 +160,26 @@ model Field {
   @@index([farmId])
 }
 
+// Historical harvest records. These are the only accepted source for a
+// "historical yield" factor; the platform never invents a yield figure.
+model YieldRecord {
+  id          String   @id @default(cuid())
+  tenantId    String
+  farmerId    String?
+  fieldId     String?
+  crop        String   @default("Maize")
+  season      String?
+  areaHa      Float    @default(0)
+  yieldKg     Float    @default(0)
+  harvestedAt DateTime @default(now())
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([tenantId, crop])
+  @@index([tenantId, harvestedAt])
+}
+
 model Observations {
   id         String   @id @default(cuid())
   tenantId   String

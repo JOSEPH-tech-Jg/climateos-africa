@@ -21,6 +21,17 @@ export class ClimateGovController {
     );
   }
 
+  @Get("food-security/forecast")
+  async foodSecurityForecast(
+    @Tenant() tenantId: string,
+    @Query("horizonDays") horizonDays = "180",
+  ) {
+    return this.service.getFoodSecurityForecast(
+      tenantId,
+      Number(horizonDays) || 180,
+    );
+  }
+
   @Get("national/food-security")
   async getNationalFoodSecurity(@Tenant() tenantId: string) {
     return this.service.getNationalFoodSecurity(tenantId);
