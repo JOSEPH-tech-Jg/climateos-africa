@@ -16,6 +16,7 @@ import { Public } from "../common/decorators/public.decorator";
 import { CurrentUser } from "../common/decorators/current-user.decorator";
 import type { AuthUser } from "../common/interfaces/auth-user.interface";
 import { AuthService } from "./auth.service";
+import { DEMO_ACCOUNTS } from "./demo-accounts";
 import { RegisterDto } from "./dto/register.dto";
 import { LoginDto } from "./dto/login.dto";
 import { VerifyOtpDto } from "./dto/verify-otp.dto";
@@ -111,6 +112,21 @@ export class AuthController {
   @Post("reset-password")
   async resetPassword(@Body() dto: ResetPasswordDto) {
     return this.auth.resetPassword(dto.identifier, dto.code, dto.newPassword);
+  }
+
+  /**
+   * Returns demo shortcuts only when demo mode is explicitly enabled. In a
+   * pilot deployment this returns an empty list and no credentials exist in
+   * the client bundle.
+   */
+  @Public()
+  @Get("demo-accounts")
+  demoAccounts() {
+    const enabled =
+      this.config.get("DEMO_MODE") === "true" &&
+      (this.config.get("NODE_ENV") !== "production" ||
+        this.config.get("ALLOW_DEMO_SEED") === "true");
+    return enabled ? DEMO_ACCOUNTS : [];
   }
 
   @Get("me")

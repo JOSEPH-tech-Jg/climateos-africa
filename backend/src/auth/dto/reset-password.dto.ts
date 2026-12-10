@@ -1,6 +1,7 @@
 import {
   IsString,
   Length,
+  Matches,
   MaxLength,
   MinLength,
 } from "class-validator";
@@ -23,7 +24,10 @@ export class ResetPasswordDto {
   code: string;
 
   @IsString()
-  @MinLength(8)
+  @MinLength(10, { message: "Use at least 10 characters" })
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
+    message: "Include at least one letter and one number",
+  })
   @MaxLength(128)
   newPassword: string;
 }

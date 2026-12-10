@@ -1,6 +1,6 @@
 # ClimateOS Africa — Production Readiness
 
-Verified on **7 December 2026** against the current `main` working tree. A checked box means the item is implemented **and** was verified by a build, test, live API call or direct inspection. Items that depend on credentials, legal review or infrastructure outside the repository are listed separately and must be completed by the operator before launch.
+Verified on **10 December 2026** against the current `main` working tree. A checked box means the item is implemented **and** was verified by a build, test, live API call or direct inspection. Items that depend on credentials, legal review or infrastructure outside the repository are listed separately and must be completed by the operator before launch.
 
 > **Capability honesty.** Product claims are tracked in
 > [`docs/claims-and-evidence.md`](claims-and-evidence.md) and served by
@@ -92,6 +92,11 @@ Verified on **7 December 2026** against the current `main` working tree. A check
 - [x] Analytics is opt-in; no events are sent before consent.
 - [x] Privacy policy, terms of service and security pages exist at `/privacy`, `/terms` and `/security`.
 - [x] Vulnerability reporting address and operational security notes are published.
+- [x] Demo shortcuts are server-gated: the production web build contains no demo passwords, and `GET /api/auth/demo-accounts` returns an empty list unless `DEMO_MODE=true` (and, in production, `ALLOW_DEMO_SEED=true`).
+- [x] The demo seed refuses to run with `NODE_ENV=production` unless `ALLOW_DEMO_SEED=true`.
+- [x] Registration and password reset require at least 10 characters with a letter and a number.
+- [x] The API refuses to boot in production with non-secure cookies, exposed OTPs, HTTP origins, or weak, placeholder or shared JWT secrets (unit-tested and verified against the built server).
+- [x] Swagger UI is disabled in production unless `ENABLE_API_DOCS=true` (verified as a 404 on the built server).
 - [ ] **Operator action:** have counsel review the privacy policy, terms, DPAs, lending/insurance disclosures and cross-border transfer language for each launch country.
 - [ ] **Operator action:** complete a penetration test and remediate findings before handling real financial data at scale.
 - [ ] **Operator action:** configure a real SMS sender ID, payment credentials and AI key; set `EXPOSE_OTP=false`.
@@ -107,6 +112,9 @@ Verified on **7 December 2026** against the current `main` working tree. A check
 - [x] `.env.example` files document every variable.
 - [x] CI workflow runs install, Prisma generate, typecheck, backend build/test, docs tests, web build and a Playwright job with PostgreSQL, migrations and seed.
 - [x] `prisma migrate deploy` is the documented production migration command.
+- [x] Compose runs `prisma migrate deploy` in a one-shot `migrate` service and starts the API only after it completes.
+- [x] Compose requires strong JWT secrets, a database password, an https `WEB_ORIGIN` and secure cookies; it does not seed demo accounts.
+- [x] Session lifecycle is tested: refresh rotation, old-token reuse rejection, logout revocation and the farmer 403 on operator audit logs.
 - [x] `/api/health` and `/api/ready` expose liveness and database readiness without secrets.
 - [ ] **Operator action:** verify `docker compose up --build` on a machine with a running Docker engine. The local Docker daemon was unavailable during this verification pass; the CI workflow is the fallback gate.
 - [ ] **Operator action:** provision managed PostgreSQL with encrypted backups, restore tests and a least-privilege user.
@@ -128,9 +136,9 @@ Verified on **7 December 2026** against the current `main` working tree. A check
 | Command | Result |
 | --- | --- |
 | `npx tsc -p apps/web/tsconfig.json --noEmit` | Pass |
-| `npm run build --workspace=apps/web` | Pass, 34 routes generated |
+| `npm run build --workspace=apps/web` | Pass, 34 routes generated; no demo passwords in the build |
 | `npm run build --workspace=backend` | Pass |
-| `npm test --workspace=backend` | Pass, 34 tests |
+| `npm test --workspace=backend` | Pass, 47 tests |
 | `node tests/docs-compliance.test.cjs` | Pass |
 | Web module sub-pages | 25 generated and typechecked |
 | Kubernetes/monitoring configs | Syntax-reviewed; not applied to a cluster |

@@ -7,8 +7,11 @@ import compression from "compression";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import { AppModule } from "./app.module";
+import { assertProductionEnv } from "./config/env.validation";
 
 async function bootstrap(): Promise<void> {
+  assertProductionEnv();
+
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
   const config = app.get(ConfigService);
   const logger = new Logger("Bootstrap");
@@ -46,25 +49,35 @@ async function bootstrap(): Promise<void> {
   );
   app.enableShutdownHooks();
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle("ClimateOS Africa API")
-    .setDescription(
-      "Tenant-isolated API for climate resilience, food security, finance, carbon, market and government modules.",
-    )
-    .setVersion("1.0.0")
-    .addBearerAuth()
-    .addCookieAuth("climateos_access")
-    .build();
-  SwaggerModule.setup(
-    "api/docs",
-    app,
-    SwaggerModule.createDocument(app, swaggerConfig),
-  );
+  const docsEnabled =
+    config.get("NODE_ENV") !== "production" ||
+    config.get("ENABLE_API_DOCS") === "true";
+
+  if (docsEnabled) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle("ClimateOS Africa API")
+      .setDescription(
+        "Tenant-isolated API for climate resilience, food security, finance, carbon, market and government modules.",
+      )
+      .setVersion("1.0.0")
+      .addBearerAuth()
+      .addCookieAuth("climateos_access")
+      .build();
+    SwaggerModule.setup(
+      "api/docs",
+      app,
+      SwaggerModule.createDocument(app, swaggerConfig),
+    );
+  }
 
   const port = Number(config.get("PORT") ?? 4000);
   await app.listen(port, "0.0.0.0");
   logger.log(`ClimateOS API listening on http://localhost:${port}/api`);
-  logger.log(`OpenAPI docs on http://localhost:${port}/api/docs`);
+  logger.log(
+    docsEnabled
+      ? `OpenAPI docs on http://localhost:${port}/api/docs`
+      : "OpenAPI docs are disabled in this environment.",
+  );
 }
 
 void bootstrap();

@@ -32,7 +32,10 @@ export class RegisterDto {
   phone: string;
 
   @IsString()
-  @MinLength(8, { message: "Use at least 8 characters" })
+  @MinLength(10, { message: "Use at least 10 characters" })
+  @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
+    message: "Include at least one letter and one number",
+  })
   @MaxLength(128)
   password: string;
 

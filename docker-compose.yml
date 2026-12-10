@@ -11,7 +11,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-climateos}
       POSTGRES_USER: ${POSTGRES_USER:-climateos}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-climateos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
     ports:
       - "5433:5432"
     volumes:
@@ -21,6 +21,21 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  # Applies pending migrations once, before the API starts. Without this a
+  # fresh volume comes up with an empty database and every request fails.
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-climateos}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-climateos}?schema=public
+    command: ["npx", "prisma", "migrate", "deploy", "--schema", "prisma/schema.prisma"]
 
   redis:
     image: redis:7-alpine
@@ -44,18 +59,21 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
     environment:
       NODE_ENV: production
       PORT: 4000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-climateos}:${POSTGRES_PASSWORD:-climateos}@postgres:5432/${POSTGRES_DB:-climateos}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-climateos}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-climateos}?schema=public
       REDIS_URL: redis://redis:6379
-      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3020}
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-compose-access-secret-change-me-please}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-local-compose-refresh-secret-change-me-please}
-      COOKIE_SECURE: ${COOKIE_SECURE:-false}
-      EXPOSE_OTP: ${EXPOSE_OTP:-true}
+      WEB_ORIGIN: ${WEB_ORIGIN:?WEB_ORIGIN is required, for example https://app.example.org}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required (32+ random characters)}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required (32+ random characters)}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      EXPOSE_OTP: ${EXPOSE_OTP:-false}
+      ENABLE_API_DOCS: ${ENABLE_API_DOCS:-false}
       AFRICASTALKING_USERNAME: ${AFRICASTALKING_USERNAME:-}
       AFRICASTALKING_API_KEY: ${AFRICASTALKING_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}

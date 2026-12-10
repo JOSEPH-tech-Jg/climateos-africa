@@ -17,24 +17,36 @@ manifests in `infrastructure/kubernetes`.
 | --- | --- | --- | --- |
 | `postgres` | `postgis/postgis:16-3.4` | 5433 | Persistent volume |
 | `redis` | `redis:7-alpine` | 6380 | Append-only persistence |
-| `api` | built from `backend/Dockerfile` | 4000 | Runs migrations and seed |
+| `migrate` | built from `backend/Dockerfile` | — | Runs `prisma migrate deploy` once |
+| `api` | built from `backend/Dockerfile` | 4000 | Starts only after `migrate` completes |
 | `web` | built from `apps/web/Dockerfile` | 3020 | Proxies `/api` to the API |
+
+Compose is a **production-shaped** topology: `NODE_ENV=production`, TLS
+origins, secure cookies and no demo seed. For local development use
+`npm run dev` as described in the root `README.md`.
 
 The web container reaches the API through `NEXT_PUBLIC_API_PROXY_TARGET`.
 When the web and API are on different hosts, terminate TLS at a reverse proxy
 and keep `/api` on the same origin as the web app so auth cookies stay
 same-origin.
 
-## Local run
+## Single-host run
+
+Compose reads a root `.env` file. Every value marked required below must be
+set or the stack refuses to start:
 
 ```bash
-cp backend/.env.example backend/.env
-cp apps/web/.env.example apps/web/.env
-# Set strong JWT secrets. Leave provider keys empty to use safe fallbacks.
+cp .env.example .env
+# Edit .env: POSTGRES_PASSWORD, WEB_ORIGIN (https), and 32+ character,
+# different JWT_ACCESS_SECRET / JWT_REFRESH_SECRET values.
 docker compose up --build
 ```
 
-Then open <http://localhost:3020>. The API is at <http://localhost:4000/api>.
+The API refuses to boot in production unless `COOKIE_SECURE=true`,
+`EXPOSE_OTP` is not `true`, `WEB_ORIGIN` uses https, and both JWT secrets are
+strong and different. Demo seeding and demo sign-in shortcuts are disabled:
+`SEED_DEMO_DATA=true` is **not** set in Compose, and `DEMO_MODE` is left unset.
+Provision pilot users through `POST /api/auth/register`.
 
 ## Verification status
 

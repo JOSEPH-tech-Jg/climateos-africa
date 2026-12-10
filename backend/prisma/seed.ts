@@ -24,6 +24,26 @@ const prisma = new PrismaClient();
 const TENANT = "org_demo_ke";
 const COUNTRY = "KE";
 
+/**
+ * This seed creates accounts with passwords documented in the repository.
+ * It must never run on a real deployment. A pilot provisions real accounts
+ * through `POST /api/auth/register` instead.
+ */
+if (
+  process.env.NODE_ENV === "production" &&
+  process.env.ALLOW_DEMO_SEED !== "true"
+) {
+  console.error(
+    [
+      "Refusing to seed demo accounts in production.",
+      "The demo seed creates accounts with publicly documented passwords.",
+      "Set ALLOW_DEMO_SEED=true only for a disposable demo environment.",
+      "For a pilot, register real accounts instead.",
+    ].join("\n"),
+  );
+  process.exit(1);
+}
+
 async function main() {
   const passwordHash = await bcrypt.hash("DemoFarmer2026!", 12);
   const adminHash = await bcrypt.hash("AdminDemo2026!", 12);
