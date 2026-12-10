@@ -18,6 +18,40 @@ function buildUrl(path: string): string {
   return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Endpoints that must never trigger a silent refresh-token rotation. */
+const REFRESH_EXEMPT = [
+  "/auth/login",
+  "/auth/refresh",
+  "/auth/logout",
+  "/auth/register",
+  "/auth/verify-otp",
+  "/auth/forgot-password",
+  "/auth/reset-password",
+];
+
+let refreshAttempt: Promise<boolean> | null = null;
+
+/**
+ * Rotate the short-lived access cookie using the long-lived refresh cookie.
+ * Concurrent 401s share one request so a single-use refresh token is not
+ * consumed twice.
+ */
+function refreshSession(): Promise<boolean> {
+  if (!refreshAttempt) {
+    refreshAttempt = fetch(buildUrl("/auth/refresh"), {
+      method: "POST",
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    })
+      .then((response) => response.ok)
+      .catch(() => false)
+      .finally(() => {
+        refreshAttempt = null;
+      });
+  }
+  return refreshAttempt;
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
@@ -28,11 +62,22 @@ export async function apiRequest<T>(
   }
   headers.set("Accept", "application/json");
 
-  const response = await fetch(buildUrl(path), {
+  const requestInit: RequestInit = {
     credentials: "include",
     ...options,
     headers,
-  });
+  };
+
+  let response = await fetch(buildUrl(path), requestInit);
+
+  const exemptFromRefresh = REFRESH_EXEMPT.some((prefix) =>
+    path.startsWith(prefix),
+  );
+  if (response.status === 401 && !exemptFromRefresh) {
+    if (await refreshSession()) {
+      response = await fetch(buildUrl(path), requestInit);
+    }
+  }
 
   const text = await response.text();
   let payload: any = null;

@@ -95,7 +95,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       );
       persist(data.user, data.farmer);
     } catch {
-      persist(null, null);
+      // The access cookie expires after 15 minutes. The refresh cookie lasts
+      // far longer, so try to rotate the session before signing the user out.
+      try {
+        await api.post("/auth/refresh");
+        const data = await api.get<{
+          user: AuthUser;
+          farmer: FarmerProfile | null;
+        }>("/auth/me");
+        persist(data.user, data.farmer);
+      } catch {
+        persist(null, null);
+      }
     } finally {
       setLoading(false);
     }

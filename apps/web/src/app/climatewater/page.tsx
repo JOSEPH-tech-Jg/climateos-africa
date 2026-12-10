@@ -159,7 +159,7 @@ export default function ClimateWaterPage() {
               <CardContent>
                 <div className="space-y-3">
                   {irrigation.map((irr, idx) => (
-                    <div key={irr.farm} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
+                    <div key={`${irr.farm}-${irr.crop}-${idx}`} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10">
                       <div className="flex-1">
                         <span className="text-sm font-medium text-white">{irr.farm}</span>
                         <p className="text-xs text-white/60">{irr.crop} · {irr.schedule}</p>

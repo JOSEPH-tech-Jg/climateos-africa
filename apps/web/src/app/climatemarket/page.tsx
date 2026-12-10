@@ -157,7 +157,7 @@ export default function ClimateMarketPage() {
                         { name: "Sample buyer", product: "Wheat", quantity: "Sample", offer: "Sample offer", status: "Example" },
                         { name: "Sample buyer", product: "Rice", quantity: "Sample", offer: "Sample offer", status: "Example" },
                       ].map((order, idx) => (
-                        <tr key={order.name} className="border-b border-white/10 hover:bg-white/5 transition-colors">
+                        <tr key={`${order.name}-${order.product}-${idx}`} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{order.name}</td>
                           <td className="py-3 text-sm text-white/60">{order.product}</td>
                           <td className="py-3 text-sm text-white/60">{order.quantity}</td>

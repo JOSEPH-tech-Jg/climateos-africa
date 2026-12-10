@@ -104,8 +104,8 @@ export default function ClimateLivestockPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {animals.map((animal) => (
-                        <tr key={animal.tag} className="border-b border-white/10 hover:bg-white/5 transition-colors">
+                      {animals.map((animal, idx) => (
+                        <tr key={`${animal.tag}-${animal.type}-${idx}`} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{animal.name}</td>
                           <td className="py-3 text-sm text-white/60">{animal.breed}</td>
                           <td className="py-3 text-sm text-white/60">{animal.type}</td>

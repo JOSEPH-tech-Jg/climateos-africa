@@ -99,8 +99,8 @@ export default function ClimateLogisticsPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {shipments.map((s) => (
-                        <tr key={s.route} className="border-b border-white/10 hover:bg-white/5 transition-colors">
+                      {shipments.map((s, idx) => (
+                        <tr key={`${s.route}-${idx}`} className="border-b border-white/10 hover:bg-white/5 transition-colors">
                           <td className="py-3 text-sm font-medium text-white">{s.route}</td>
                           <td className="py-3 text-sm text-white/60">{s.driver}</td>
                           <td className="py-3 text-sm text-white/60">{s.vehicle}</td>
