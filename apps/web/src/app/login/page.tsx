@@ -89,7 +89,9 @@ export default function LoginPage() {
       } catch {
         /* storage can be blocked */
       }
-      window.location.href = roleHome(signedIn.role);
+      window.location.href = signedIn.mustChangePassword
+        ? "/account/password"
+        : roleHome(signedIn.role);
     } catch (caught) {
       setError(errorMessage(caught));
     } finally {

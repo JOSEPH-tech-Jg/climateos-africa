@@ -21,6 +21,7 @@ import { RegisterDto } from "./dto/register.dto";
 import { LoginDto } from "./dto/login.dto";
 import { VerifyOtpDto } from "./dto/verify-otp.dto";
 import { ForgotPasswordDto, ResetPasswordDto } from "./dto/reset-password.dto";
+import { ChangePasswordDto } from "./dto/change-password.dto";
 import { MfaCodeDto } from "./dto/mfa.dto";
 
 const ACCESS_COOKIE = "climateos_access";
@@ -119,6 +120,22 @@ export class AuthController {
    * pilot deployment this returns an empty list and no credentials exist in
    * the client bundle.
    */
+  @HttpCode(200)
+  @Post("change-password")
+  async changePassword(
+    @CurrentUser() user: AuthUser,
+    @Body() dto: ChangePasswordDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const tokens = await this.auth.changePassword(
+      user.id,
+      dto.currentPassword,
+      dto.newPassword,
+    );
+    this.setCookies(res, tokens);
+    return tokens;
+  }
+
   @Public()
   @Get("demo-accounts")
   demoAccounts() {

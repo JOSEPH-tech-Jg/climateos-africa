@@ -267,6 +267,47 @@ export class AuthService {
     return { message: "Password updated. Sign in with your new password." };
   }
 
+  /**
+   * Authenticated password change. Used to replace an operator-issued
+   * temporary password on first sign-in. Every other refresh token is revoked
+   * so a shared temporary password cannot keep another session alive.
+   */
+  async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string,
+  ) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) throw new NotFoundException("Account not found.");
+
+    const valid = await bcrypt.compare(currentPassword, user.passwordHash);
+    if (!valid) {
+      throw new UnauthorizedException("Current password is incorrect.");
+    }
+    if (await bcrypt.compare(newPassword, user.passwordHash)) {
+      throw new BadRequestException(
+        "Choose a password you have not used on this account.",
+      );
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 12);
+    await this.prisma.$transaction([
+      this.prisma.user.update({
+        where: { id: user.id },
+        data: { passwordHash, mustChangePassword: false },
+      }),
+      this.prisma.refreshToken.updateMany({
+        where: { userId: user.id, revokedAt: null },
+        data: { revokedAt: new Date() },
+      }),
+    ]);
+
+    return this.issueTokens({
+      ...user,
+      mustChangePassword: false,
+    });
+  }
+
   async setupMfa(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
     if (!user) throw new NotFoundException("Account not found.");
@@ -351,6 +392,7 @@ export class AuthService {
     tenantId: string;
     organizationId: string | null;
     language: string;
+    mustChangePassword?: boolean;
   }) {
     const accessTtl = Number(this.config.get("JWT_ACCESS_TTL") ?? 900);
     const refreshTtl = Number(this.config.get("JWT_REFRESH_TTL") ?? 2_592_000);
@@ -389,6 +431,7 @@ export class AuthService {
         role: user.role,
         tenantId: user.tenantId,
         language: user.language,
+        mustChangePassword: Boolean(user.mustChangePassword),
       },
     };
   }
@@ -405,6 +448,7 @@ export class AuthService {
     mfaEnabled: boolean;
     tenantId: string;
     organizationId: string | null;
+    mustChangePassword: boolean;
   }) {
     return {
       id: user.id,
@@ -418,6 +462,7 @@ export class AuthService {
       mfaEnabled: user.mfaEnabled,
       tenantId: user.tenantId,
       organizationId: user.organizationId,
+      mustChangePassword: user.mustChangePassword,
     };
   }
 }

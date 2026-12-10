@@ -27,6 +27,8 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 - [x] Contact and request-demo forms write to the API with success and error states.
 - [x] Login supports email or phone, optional TOTP MFA and HttpOnly cookie sessions.
 - [x] Registration collects name, phone, email, password, county, crop, farm size, language and consent, then verifies a six-digit OTP.
+- [x] When SMS delivery is not yet contracted, an operator can create a pilot account from the admin console (role, name, phone, email) and hand over a one-time temporary password.
+- [x] Operator-created accounts must replace the temporary password at first sign-in; until then the API blocks every route except session read, token rotation and password change.
 - [x] Fake localStorage-only login and registration were removed; auth now goes through the real API.
 - [x] Fake module actions and hard-coded "accept loan" claims were replaced with navigation or generic guidance.
 
@@ -41,7 +43,7 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 - [x] Service worker uses network-first navigation with offline fallback and cache-first static assets; API responses are never cached.
 - [x] Metadata, viewport, theme colour, Apple web app metadata and canonical URL configured in `app/layout.tsx`.
 - [x] No mojibake or replacement characters remain in `apps/web/src`, `backend/src` or `docs` (scanned programmatically).
-- [x] Playwright smoke suite covers home, weather, i18n, skip link, Ctrl+K, manifest, robots, sitemap, offline page, admin gate, live module data and registration fields.
+- [x] Playwright smoke suite covers home, weather, i18n, skip link, Ctrl+K, manifest, robots, sitemap, offline page, admin gate, live module data, registration fields, operator provisioning and forced password change.
 
 ## 3. Back end and data
 
@@ -58,7 +60,7 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 - [x] Credit and drought outputs declare `notLenderDecision` / `decision_support_only_not_underwriting` and list their limitations.
 - [x] All 12 controllers use `@Tenant()` and `SanitizeRecordPipe`; modules no longer create shadow Prisma clients.
 - [x] Validation pipe, global exception filter, audit interceptor and throttling are registered.
-- [x] Backend unit tests pass (34 tests), including carbon guard rails, market pricing basis and the capability register.
+- [x] Backend unit tests pass (53 tests), including carbon guard rails, market pricing basis and the capability register.
 - [x] Live API smoke test passed: health, ready, real Open-Meteo weather, login, `/auth/me`, alerts/farms/listings reads, alert create, AI rules advice, RBAC 403, tenant override blocked, logout.
 - [x] Module create + list smoke test passed for all 12 modules (ClimatePulse alerts, ClimateShield farms, ClimateFinance loans, ClimateCarbon projects, ClimateMarket listings, ClimateLivestock animals, ClimateInsurance crop policies, ClimateLogistics truck bookings, ClimateWater risk analyses, ClimateGov county score, ClimateCommunity cooperatives, ClimateAI models + `predict/crop-recommendation`), every write stamped with the caller's tenant.
 
@@ -99,7 +101,7 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 - [x] Swagger UI is disabled in production unless `ENABLE_API_DOCS=true` (verified as a 404 on the built server).
 - [ ] **Operator action:** have counsel review the privacy policy, terms, DPAs, lending/insurance disclosures and cross-border transfer language for each launch country.
 - [ ] **Operator action:** complete a penetration test and remediate findings before handling real financial data at scale.
-- [ ] **Operator action:** configure a real SMS sender ID, payment credentials and AI key; set `EXPOSE_OTP=false`.
+- [ ] **Operator action:** configure a real SMS sender ID, payment credentials and AI key; set `EXPOSE_OTP=false`. Until SMS is live, onboard pilot users through the admin console's Pilot accounts section, not self-registration.
 
 ## 7. Deployment and operations
 
@@ -136,13 +138,13 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 | Command | Result |
 | --- | --- |
 | `npx tsc -p apps/web/tsconfig.json --noEmit` | Pass |
-| `npm run build --workspace=apps/web` | Pass, 34 routes generated; no demo passwords in the build |
+| `npm run build --workspace=apps/web` | Pass; includes `/account/password`; no demo passwords in the build |
 | `npm run build --workspace=backend` | Pass |
-| `npm test --workspace=backend` | Pass, 47 tests |
+| `npm test --workspace=backend` | Pass, 53 tests |
 | `node tests/docs-compliance.test.cjs` | Pass |
 | Web module sub-pages | 25 generated and typechecked |
 | Kubernetes/monitoring configs | Syntax-reviewed; not applied to a cluster |
-| `npm run test:e2e --workspace=apps/web` | Pass, 9 Playwright tests (7 public UI + 2 live API) |
+| `npm run test:e2e --workspace=apps/web` | Pass, 11 Playwright tests (7 public UI + 4 live API, including operator provisioning and forced password change) |
 | Live API smoke script | Pass (weather, auth, tenancy, RBAC, AI, logout) |
 
 ## 10. Go-live blockers (external)

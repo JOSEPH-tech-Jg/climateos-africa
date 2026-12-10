@@ -263,4 +263,65 @@ describe("AuthService", () => {
       expect(prisma.refreshToken.updateMany).not.toHaveBeenCalled();
     });
   });
+
+  describe("changePassword", () => {
+    const userWithPassword = async (password: string) => ({
+      id: "user_1",
+      email: "wanjiku@example.com",
+      role: "farmer",
+      tenantId: "org_1",
+      organizationId: "org_1",
+      language: "en",
+      passwordHash: await bcrypt.hash(password, 12),
+      mustChangePassword: true,
+    });
+
+    it("rejects an incorrect current password", async () => {
+      const { service, prisma } = buildService();
+      prisma.user.findUnique.mockResolvedValue(
+        await userWithPassword("Temporary123"),
+      );
+
+      await expect(
+        service.changePassword("user_1", "wrong-password", "NewPassword123"),
+      ).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it("rejects reusing the current password", async () => {
+      const { service, prisma } = buildService();
+      prisma.user.findUnique.mockResolvedValue(
+        await userWithPassword("Temporary123"),
+      );
+
+      await expect(
+        service.changePassword("user_1", "Temporary123", "Temporary123"),
+      ).rejects.toBeInstanceOf(BadRequestException);
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it("updates the hash, clears the flag and revokes old sessions", async () => {
+      const { service, prisma } = buildService();
+      prisma.user.findUnique.mockResolvedValue(
+        await userWithPassword("Temporary123"),
+      );
+      prisma.refreshToken.create.mockResolvedValue({});
+
+      const result = await service.changePassword(
+        "user_1",
+        "Temporary123",
+        "NewPassword123",
+      );
+
+      expect(result.accessToken).toBe("access-token");
+      expect(result.refreshToken).toHaveLength(96);
+      const update = prisma.user.update.mock.calls[0][0];
+      expect(update.data.mustChangePassword).toBe(false);
+      expect(await bcrypt.compare("NewPassword123", update.data.passwordHash)).toBe(true);
+      expect(prisma.refreshToken.updateMany).toHaveBeenCalledWith({
+        where: { userId: "user_1", revokedAt: null },
+        data: { revokedAt: expect.any(Date) },
+      });
+    });
+  });
 });

@@ -22,6 +22,7 @@ import {
   ConsentDto,
   ContactDto,
   DemoRequestDto,
+  ProvisionUserDto,
 } from "./dto/system.dto";
 
 @ApiTags("System")
@@ -88,6 +89,31 @@ export class SystemController {
   @Roles("admin")
   auditLogs(@Tenant() tenantId: string) {
     return this.system.auditLogs(tenantId);
+  }
+
+  /** Pilot account list, scoped to the operator's tenant. */
+  @Get("users")
+  @Roles("admin")
+  users(@Tenant() tenantId: string) {
+    return this.system.listUsers(tenantId);
+  }
+
+  /**
+   * Operator onboarding for pilots without SMS delivery. The temporary
+   * password is returned once and must be changed at first sign-in.
+   */
+  @Post("users")
+  @Roles("admin")
+  provisionUser(
+    @Tenant() tenantId: string,
+    @CurrentUser() user: AuthUser,
+    @Body() dto: ProvisionUserDto,
+  ) {
+    return this.system.provisionUser(
+      tenantId,
+      user.organizationId ?? null,
+      dto,
+    );
   }
 
   @Get("export")

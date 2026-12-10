@@ -1,11 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, Download, ShieldCheck } from "lucide-react";
-import { API_BASE } from "@/lib/api";
+import {
+  ArrowLeft,
+  Copy,
+  Download,
+  ShieldCheck,
+  UserPlus,
+} from "lucide-react";
+import { API_BASE, api, errorMessage } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/PageHeader";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
@@ -29,6 +38,46 @@ type AuditLog = {
   createdAt: string;
 };
 
+type PilotUser = {
+  id: string;
+  email: string;
+  phone?: string | null;
+  fullName: string;
+  role: string;
+  status: string;
+  mustChangePassword: boolean;
+  lastLoginAt?: string | null;
+  createdAt: string;
+};
+
+type ProvisionResult = {
+  user: PilotUser;
+  temporaryPassword: string;
+  message: string;
+};
+
+const PROVISION_ROLES = [
+  "farmer",
+  "government",
+  "ngo",
+  "lender",
+  "insurer",
+  "carbon_buyer",
+  "agribusiness",
+  "verifier",
+  "analyst",
+  "admin",
+] as const;
+
+const EMPTY_FORM = {
+  fullName: "",
+  email: "",
+  phone: "",
+  role: "farmer",
+  county: "",
+  crop: "",
+};
+
 export default function AdminPage() {
   const { t } = useI18n();
   const { user, loading, isOperator, logout } = useAuth();
@@ -40,6 +89,59 @@ export default function AdminPage() {
     isOperator ? "/system/audit-logs" : null,
     { enabled: isOperator },
   );
+  const {
+    data: pilotUsers,
+    reload: reloadUsers,
+  } = useApi<PilotUser[]>(isOperator ? "/system/users" : null, {
+    enabled: isOperator,
+  });
+  const [form, setForm] = useState({ ...EMPTY_FORM });
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState("");
+  const [created, setCreated] = useState<ProvisionResult | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const updateForm = (key: keyof typeof EMPTY_FORM, value: string) => {
+    setForm((current) => ({ ...current, [key]: value }));
+  };
+
+  const provision = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setCreating(true);
+    setCreateError("");
+    setCopied(false);
+    try {
+      const result = await api.post<ProvisionResult>("/system/users", {
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        role: form.role,
+        ...(form.role === "farmer"
+          ? {
+              county: form.county.trim() || undefined,
+              crop: form.crop.trim() || undefined,
+            }
+          : {}),
+      });
+      setCreated(result);
+      setForm({ ...EMPTY_FORM });
+      await reloadUsers();
+    } catch (caught) {
+      setCreateError(errorMessage(caught));
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const copyPassword = async () => {
+    if (!created) return;
+    try {
+      await navigator.clipboard.writeText(created.temporaryPassword);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const exportCsv = async (entity: string) => {
     setExporting(entity);
@@ -253,6 +355,168 @@ export default function AdminPage() {
               </table>
             </div>
           </>
+        )}
+      </section>
+
+      <section className="glass-card mt-5 !p-5" aria-label="Pilot accounts">
+        <h2 className="mb-2 flex items-center gap-2 font-display text-xl font-bold text-white">
+          <UserPlus className="h-5 w-5 text-[#FFD58A]" aria-hidden="true" />
+          Pilot accounts
+        </h2>
+        <p className="mb-4 text-xs leading-relaxed text-white/60">
+          Create an account for a pilot user when SMS verification is not yet
+          available. The temporary password is shown once and must be changed at
+          first sign-in; until then, the account can only read its session and
+          set a new password.
+        </p>
+
+        {created && (
+          <div className="mb-4 rounded-xl border border-emerald-400/40 bg-emerald-400/10 p-3" role="status">
+            <p className="text-sm font-semibold text-emerald-100">
+              Account created for {created.user.fullName} ({created.user.email})
+            </p>
+            <p className="mt-1 text-xs text-emerald-100/80">
+              Share this temporary password privately. It is not shown again.
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <code className="min-h-[44px] flex-1 rounded-lg border border-white/20 bg-black/30 px-3 py-2 font-mono text-sm text-white">
+                {created.temporaryPassword}
+              </code>
+              <Button type="button" variant="secondary" onClick={() => void copyPassword()}>
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                {copied ? "Copied" : "Copy"}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {createError && (
+          <p className="mb-3 rounded-lg border border-red-400/40 bg-red-400/10 p-2 text-sm text-red-100" role="alert">
+            {createError}
+          </p>
+        )}
+
+        <form className="grid gap-3 sm:grid-cols-2" onSubmit={provision}>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="pilot-name">Full name</Label>
+            <Input
+              id="pilot-name"
+              value={form.fullName}
+              onChange={(event) => updateForm("fullName", event.target.value)}
+              required
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="pilot-email">Email</Label>
+            <Input
+              id="pilot-email"
+              type="email"
+              value={form.email}
+              onChange={(event) => updateForm("email", event.target.value)}
+              required
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="pilot-phone">Phone</Label>
+            <Input
+              id="pilot-phone"
+              type="tel"
+              placeholder="0712 345 678"
+              value={form.phone}
+              onChange={(event) => updateForm("phone", event.target.value)}
+              required
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="pilot-role">Role</Label>
+            <select
+              id="pilot-role"
+              value={form.role}
+              onChange={(event) => updateForm("role", event.target.value)}
+              className="min-h-[44px] w-full rounded-2xl border border-white/25 bg-white/10 px-3.5 py-2 text-sm text-white focus-visible:border-white/60"
+            >
+              {PROVISION_ROLES.map((role) => (
+                <option key={role} value={role} className="bg-[#1B1030]">
+                  {role.replace("_", " ")}
+                </option>
+              ))}
+            </select>
+          </div>
+          {form.role === "farmer" && (
+            <>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="pilot-county">County</Label>
+                <Input
+                  id="pilot-county"
+                  placeholder="Nakuru"
+                  value={form.county}
+                  onChange={(event) => updateForm("county", event.target.value)}
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="pilot-crop">Primary crop</Label>
+                <Input
+                  id="pilot-crop"
+                  placeholder="Maize"
+                  value={form.crop}
+                  onChange={(event) => updateForm("crop", event.target.value)}
+                />
+              </div>
+            </>
+          )}
+          <div className="sm:col-span-2">
+            <Button type="submit" disabled={creating}>
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              {creating ? "Creating…" : "Create pilot account"}
+            </Button>
+          </div>
+        </form>
+
+        <h3 className="mb-2 mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+          Accounts in this workspace
+        </h3>
+        {!pilotUsers || pilotUsers.length === 0 ? (
+          <p className="text-sm text-white/60">{t("state.empty")}</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-white/60">
+                  <th className="px-2 py-2 font-semibold">Name</th>
+                  <th className="px-2 py-2 font-semibold">Role</th>
+                  <th className="px-2 py-2 font-semibold">Status</th>
+                  <th className="px-2 py-2 font-semibold">Last sign-in</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pilotUsers.slice(0, 50).map((entry) => (
+                  <tr key={entry.id} className="border-b border-white/10 text-white/85">
+                    <td className="px-2 py-2">
+                      <span className="block font-semibold text-white">{entry.fullName}</span>
+                      <span className="text-xs text-white/55">{entry.email}</span>
+                    </td>
+                    <td className="px-2 py-2">{entry.role}</td>
+                    <td className="px-2 py-2">
+                      {entry.mustChangePassword ? (
+                        <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-xs text-amber-100">
+                          Password change pending
+                        </span>
+                      ) : (
+                        <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-xs text-emerald-100">
+                          {entry.status}
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-2 py-2 text-xs text-white/60">
+                      {entry.lastLoginAt
+                        ? new Date(entry.lastLoginAt).toLocaleString()
+                        : "Never"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
       </main>

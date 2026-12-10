@@ -74,6 +74,81 @@ test.describe("live API integration", () => {
     expect(afterLogout.status()).toBe(401);
   });
 
+  test("operator provisions a pilot account and it must change its password", async ({
+    request,
+  }) => {
+    test.skip(!(await apiIsUp(request)), "API is not running on port 4000");
+
+    const admin = await request.post(`${API}/auth/login`, {
+      data: {
+        identifier: "admin@climateos.africa",
+        password: "AdminDemo2026!",
+      },
+    });
+    expect(admin.ok()).toBeTruthy();
+    const adminTokens = await admin.json();
+
+    const stamp = Date.now();
+    const email = `pilot-${stamp}@example.org`;
+    const phone = `07${String(Math.floor(10_000_000 + Math.random() * 89_999_999))}`;
+
+    const provisioned = await request.post(`${API}/system/users`, {
+      headers: { Authorization: `Bearer ${adminTokens.accessToken}` },
+      data: {
+        fullName: "Pilot Reviewer",
+        email,
+        phone,
+        role: "ngo",
+      },
+    });
+    expect(provisioned.ok()).toBeTruthy();
+    const account = await provisioned.json();
+    expect(account.user.email).toBe(email);
+    expect(account.user.mustChangePassword).toBe(true);
+    expect(account.temporaryPassword).toMatch(/^(?=.*[A-Za-z])(?=.*\d).{16}$/);
+
+    const firstLogin = await request.post(`${API}/auth/login`, {
+      data: { identifier: email, password: account.temporaryPassword },
+    });
+    expect(firstLogin.ok()).toBeTruthy();
+    const firstTokens = await firstLogin.json();
+    expect(firstTokens.user.mustChangePassword).toBe(true);
+
+    // Every route except the password-change allowlist is blocked.
+    const blocked = await request.get(`${API}/climatepulse/outlook`, {
+      headers: { Authorization: `Bearer ${firstTokens.accessToken}` },
+    });
+    expect(blocked.status()).toBe(403);
+
+    const changed = await request.post(`${API}/auth/change-password`, {
+      headers: { Authorization: `Bearer ${firstTokens.accessToken}` },
+      data: {
+        currentPassword: account.temporaryPassword,
+        newPassword: "PilotReviewer2026!",
+      },
+    });
+    expect(changed.ok()).toBeTruthy();
+    const changedTokens = await changed.json();
+    expect(changedTokens.user.mustChangePassword).toBe(false);
+
+    // The temporary password no longer works; the chosen one does.
+    const oldPassword = await request.post(`${API}/auth/login`, {
+      data: { identifier: email, password: account.temporaryPassword },
+    });
+    expect(oldPassword.status()).toBe(401);
+
+    const newPassword = await request.post(`${API}/auth/login`, {
+      data: { identifier: email, password: "PilotReviewer2026!" },
+    });
+    expect(newPassword.ok()).toBeTruthy();
+
+    // The session is no longer restricted after the change.
+    const unblocked = await request.get(`${API}/climatepulse/outlook`, {
+      headers: { Authorization: `Bearer ${changedTokens.accessToken}` },
+    });
+    expect([200, 201]).toContain(unblocked.status());
+  });
+
   test("admin can open the console, read summary and export", async ({
     page,
     request,

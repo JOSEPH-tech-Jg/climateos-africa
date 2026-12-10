@@ -27,6 +27,7 @@ const REFRESH_EXEMPT = [
   "/auth/verify-otp",
   "/auth/forgot-password",
   "/auth/reset-password",
+  "/auth/change-password",
 ];
 
 let refreshAttempt: Promise<boolean> | null = null;

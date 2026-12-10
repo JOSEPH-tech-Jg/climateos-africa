@@ -20,6 +20,7 @@ export interface AuthUser {
   status: string;
   language: string;
   mfaEnabled: boolean;
+  mustChangePassword?: boolean;
   tenantId: string;
   organizationId?: string | null;
 }

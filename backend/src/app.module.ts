@@ -25,6 +25,7 @@ import { VisionModule } from "./modules/vision/vision.module";
 
 import { validateEnv } from "./config/env.validation";
 import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
+import { PasswordChangeGuard } from "./common/guards/password-change.guard";
 import { RolesGuard } from "./common/guards/roles.guard";
 import { TenantContextInterceptor } from "./common/interceptors/tenant-context.interceptor";
 import { AuditInterceptor } from "./common/interceptors/audit.interceptor";
@@ -64,6 +65,7 @@ import { AllExceptionsFilter } from "./common/filters/all-exceptions.filter";
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: PasswordChangeGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_INTERCEPTOR, useClass: TenantContextInterceptor },

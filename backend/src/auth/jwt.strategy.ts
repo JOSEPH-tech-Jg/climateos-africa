@@ -49,6 +49,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, "jwt") {
       tenantId: user.tenantId,
       organizationId: user.organizationId,
       language: user.language,
+      mustChangePassword: user.mustChangePassword,
     };
   }
 }

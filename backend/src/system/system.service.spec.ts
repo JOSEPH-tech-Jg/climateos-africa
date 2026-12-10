@@ -1,3 +1,5 @@
+import { ConflictException } from "@nestjs/common";
+import * as bcrypt from "bcryptjs";
 import { SystemService } from "./system.service";
 
 describe("SystemService.capabilities", () => {
@@ -62,5 +64,82 @@ describe("SystemService.capabilities", () => {
     );
     expect(scaleClaim?.status).toBe("future_target");
     expect(scaleClaim?.verified).toBe(false);
+  });
+});
+
+describe("SystemService.provisionUser", () => {
+  const build = () => {
+    const prisma: any = {
+      user: { findFirst: jest.fn(), create: jest.fn() },
+      farmer: { create: jest.fn() },
+    };
+    return { service: new SystemService(prisma), prisma };
+  };
+
+  const dto = {
+    fullName: "Pilot Farmer",
+    email: "Pilot@Example.org",
+    phone: "0712345678",
+    role: "farmer",
+    county: "Nakuru",
+    crop: "Maize",
+  };
+
+  it("rejects an email or phone that already exists", async () => {
+    const { service, prisma } = build();
+    prisma.user.findFirst.mockResolvedValue({ id: "existing" });
+
+    await expect(service.provisionUser("org_1", "org_1", dto)).rejects.toBeInstanceOf(
+      ConflictException,
+    );
+    expect(prisma.user.create).not.toHaveBeenCalled();
+  });
+
+  it("creates an active account that must change its password", async () => {
+    const { service, prisma } = build();
+    prisma.user.findFirst.mockResolvedValue(null);
+    prisma.user.create.mockImplementation(({ data }: any) => ({
+      id: "user_1",
+      mustChangePassword: data.mustChangePassword,
+      ...data,
+    }));
+    prisma.farmer.create.mockResolvedValue({ id: "farmer_1" });
+
+    const result = await service.provisionUser("org_1", "org_1", dto);
+
+    const created = prisma.user.create.mock.calls[0][0].data;
+    expect(created.email).toBe("pilot@example.org");
+    expect(created.phone).toBe("+254712345678");
+    expect(created.status).toBe("active");
+    expect(created.mustChangePassword).toBe(true);
+    expect(created.role).toBe("farmer");
+    expect(result.user.mustChangePassword).toBe(true);
+    expect(result.temporaryPassword).toMatch(/^(?=.*[A-Za-z])(?=.*\d).{16}$/);
+    expect(
+      await bcrypt.compare(result.temporaryPassword, created.passwordHash),
+    ).toBe(true);
+    expect(prisma.farmer.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          tenantId: "org_1",
+          userId: "user_1",
+          county: "Nakuru",
+          primaryCrop: "Maize",
+        }),
+      }),
+    );
+  });
+
+  it("does not create a farmer profile for other roles", async () => {
+    const { service, prisma } = build();
+    prisma.user.findFirst.mockResolvedValue(null);
+    prisma.user.create.mockImplementation(({ data }: any) => ({
+      id: "user_2",
+      ...data,
+    }));
+
+    await service.provisionUser("org_1", "org_1", { ...dto, role: "ngo" });
+
+    expect(prisma.farmer.create).not.toHaveBeenCalled();
   });
 });

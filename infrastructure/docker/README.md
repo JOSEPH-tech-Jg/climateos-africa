@@ -46,7 +46,10 @@ The API refuses to boot in production unless `COOKIE_SECURE=true`,
 `EXPOSE_OTP` is not `true`, `WEB_ORIGIN` uses https, and both JWT secrets are
 strong and different. Demo seeding and demo sign-in shortcuts are disabled:
 `SEED_DEMO_DATA=true` is **not** set in Compose, and `DEMO_MODE` is left unset.
-Provision pilot users through `POST /api/auth/register`.
+Create pilot users from the admin console (Pilot accounts) when SMS is not yet
+contracted, or let them self-register once Africa's Talking is configured. An
+operator-created account receives a one-time temporary password and must change
+it at first sign-in before the rest of the API is usable.
 
 ## Verification status
 

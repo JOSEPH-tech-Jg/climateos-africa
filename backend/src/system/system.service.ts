@@ -1,6 +1,34 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, NotFoundException, ConflictException } from "@nestjs/common";
+import * as bcrypt from "bcryptjs";
+import { randomInt } from "node:crypto";
 import { PrismaService } from "../prisma/prisma.service";
-import { ContactDto, DemoRequestDto } from "./dto/system.dto";
+import { ROLE } from "../common/roles";
+import { normalizePhone } from "../common/utils/phone";
+import {
+  ContactDto,
+  DemoRequestDto,
+  ProvisionUserDto,
+} from "./dto/system.dto";
+
+const PASSWORD_ALPHABET =
+  "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+
+/**
+ * Temporary password for an operator-provisioned account. It always contains
+ * an uppercase letter, a lowercase letter and a digit so it satisfies the same
+ * policy as self-registration. The user must replace it on first sign-in.
+ */
+function generateTemporaryPassword(): string {
+  const chars = ["A", "a", "7"];
+  while (chars.length < 16) {
+    chars.push(PASSWORD_ALPHABET[randomInt(PASSWORD_ALPHABET.length)]);
+  }
+  for (let index = chars.length - 1; index > 0; index -= 1) {
+    const swap = randomInt(index + 1);
+    [chars[index], chars[swap]] = [chars[swap], chars[index]];
+  }
+  return chars.join("");
+}
 
 @Injectable()
 export class SystemService {
@@ -139,6 +167,102 @@ export class SystemService {
       orderBy: { createdAt: "desc" },
       take: 200,
     });
+  }
+
+  /** Tenant-scoped pilot account list. Never returns password hashes. */
+  listUsers(tenantId: string) {
+    return this.prisma.user.findMany({
+      where: { tenantId },
+      orderBy: { createdAt: "desc" },
+      take: 200,
+      select: {
+        id: true,
+        email: true,
+        phone: true,
+        fullName: true,
+        role: true,
+        status: true,
+        mustChangePassword: true,
+        lastLoginAt: true,
+        createdAt: true,
+      },
+    });
+  }
+
+  /**
+   * Creates a pilot account in the operator's tenant. This is the onboarding
+   * path when SMS delivery is not yet contracted: the account is active
+   * immediately, but every API route stays blocked until the user replaces
+   * the temporary password.
+   */
+  async provisionUser(
+    tenantId: string,
+    organizationId: string | null,
+    dto: ProvisionUserDto,
+  ) {
+    const email = dto.email.trim().toLowerCase();
+    const phone = normalizePhone(dto.phone);
+
+    const existing = await this.prisma.user.findFirst({
+      where: { OR: [{ email }, { phone }] },
+    });
+    if (existing) {
+      throw new ConflictException(
+        "An account already exists for this email or phone number.",
+      );
+    }
+
+    const temporaryPassword = generateTemporaryPassword();
+    const passwordHash = await bcrypt.hash(temporaryPassword, 12);
+    const country = dto.country ?? "KE";
+
+    const user = await this.prisma.user.create({
+      data: {
+        tenantId,
+        organizationId: organizationId ?? tenantId,
+        email,
+        phone,
+        passwordHash,
+        fullName: dto.fullName.trim(),
+        role: dto.role,
+        country,
+        status: "active",
+        language: "en",
+        mustChangePassword: true,
+        emailVerifiedAt: new Date(),
+        phoneVerifiedAt: new Date(),
+      },
+    });
+
+    if (dto.role === ROLE.FARMER) {
+      await this.prisma.farmer.create({
+        data: {
+          tenantId,
+          userId: user.id,
+          name: dto.fullName.trim(),
+          phone,
+          county: dto.county ?? "Nairobi",
+          country,
+          hectares: dto.farmSizeHa ?? 1,
+          primaryCrop: dto.crop ?? "Maize",
+        },
+      });
+    }
+
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        phone: user.phone,
+        fullName: user.fullName,
+        role: user.role,
+        status: user.status,
+        mustChangePassword: user.mustChangePassword,
+      },
+      temporaryPassword,
+      message:
+        "Account created. Share the temporary password privately; it must be changed at first sign-in.",
+    };
   }
 
   /**

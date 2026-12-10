@@ -6,4 +6,5 @@ export interface AuthUser {
   tenantId: string;
   organizationId?: string | null;
   language?: string;
+  mustChangePassword?: boolean;
 }
