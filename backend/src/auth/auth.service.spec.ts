@@ -174,4 +174,93 @@ describe("AuthService", () => {
       service.verifyOtp({ identifier: "+254712345678", code: "000000" }),
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
+
+  describe("session lifecycle", () => {
+    const activeUser = {
+      id: "user_1",
+      email: "wanjiku@example.com",
+      role: "farmer",
+      tenantId: "org_1",
+      organizationId: "org_1",
+      language: "en",
+      status: "active",
+    };
+
+    it("rejects a missing refresh token", async () => {
+      const { service } = buildService();
+      await expect(service.refresh("")).rejects.toBeInstanceOf(
+        UnauthorizedException,
+      );
+    });
+
+    it("rejects a revoked refresh token", async () => {
+      const { service, prisma } = buildService();
+      prisma.refreshToken.findUnique.mockResolvedValue({
+        id: "rt_1",
+        userId: "user_1",
+        revokedAt: new Date(),
+        expiresAt: new Date(Date.now() + 60_000),
+      });
+
+      await expect(service.refresh("raw-token")).rejects.toBeInstanceOf(
+        UnauthorizedException,
+      );
+      expect(prisma.refreshToken.create).not.toHaveBeenCalled();
+    });
+
+    it("rejects an expired refresh token", async () => {
+      const { service, prisma } = buildService();
+      prisma.refreshToken.findUnique.mockResolvedValue({
+        id: "rt_1",
+        userId: "user_1",
+        revokedAt: null,
+        expiresAt: new Date(Date.now() - 60_000),
+      });
+
+      await expect(service.refresh("raw-token")).rejects.toBeInstanceOf(
+        UnauthorizedException,
+      );
+    });
+
+    it("rotates a valid refresh token and revokes the old one", async () => {
+      const { service, prisma } = buildService();
+      prisma.refreshToken.findUnique.mockResolvedValue({
+        id: "rt_1",
+        userId: "user_1",
+        revokedAt: null,
+        expiresAt: new Date(Date.now() + 60_000),
+      });
+      prisma.user.findUnique.mockResolvedValue(activeUser);
+      prisma.refreshToken.update.mockResolvedValue({});
+      prisma.refreshToken.create.mockResolvedValue({});
+
+      const result = await service.refresh("raw-token");
+
+      expect(result.accessToken).toBe("access-token");
+      expect(result.refreshToken).toHaveLength(96);
+      expect(prisma.refreshToken.update).toHaveBeenCalledWith({
+        where: { id: "rt_1" },
+        data: { revokedAt: expect.any(Date) },
+      });
+      expect(prisma.refreshToken.create).toHaveBeenCalled();
+    });
+
+    it("revokes the presented token on logout", async () => {
+      const { service, prisma } = buildService();
+      prisma.refreshToken.updateMany.mockResolvedValue({ count: 1 });
+
+      await service.logout("raw-token");
+
+      expect(prisma.refreshToken.updateMany).toHaveBeenCalledWith({
+        where: { tokenHash: expect.any(String), revokedAt: null },
+        data: { revokedAt: expect.any(Date) },
+      });
+    });
+
+    it("does nothing on logout without a token", async () => {
+      const { service, prisma } = buildService();
+      await service.logout();
+      expect(prisma.refreshToken.updateMany).not.toHaveBeenCalled();
+    });
+  });
 });

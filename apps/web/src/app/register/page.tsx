@@ -209,8 +209,8 @@ export default function RegisterPage() {
                     name="password"
                     type={showPassword ? "text" : "password"}
                     autoComplete="new-password"
-                    minLength={8}
-                    placeholder="At least 8 characters"
+                    minLength={10}
+                    placeholder="At least 10 characters, with a letter and a number"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     className="pr-14"

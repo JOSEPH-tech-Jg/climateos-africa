@@ -8,9 +8,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth, errorMessage } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
-import { DEMO_ACCOUNTS, roleHome } from "@/lib/roles";
+import { roleHome, type DemoAccount } from "@/lib/roles";
 
 const REMEMBER_KEY = "climateos:remember";
+
+/**
+ * Demo shortcuts are enabled in development, or in a deployment that sets
+ * NEXT_PUBLIC_DEMO_MODE=true. They are off by default in production so a
+ * pilot build never ships the seeded demo credentials to real users.
+ */
+const DEMO_MODE =
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
+  (process.env.NEXT_PUBLIC_DEMO_MODE === undefined &&
+    process.env.NODE_ENV !== "production");
 
 export default function LoginPage() {
   const { t } = useI18n();
@@ -21,8 +31,25 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const [selectedDemo, setSelectedDemo] = useState<string | null>(null);
+  const [demoAccounts, setDemoAccounts] = useState<DemoAccount[]>([]);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!DEMO_MODE) return;
+    let cancelled = false;
+    fetch("/api/auth/demo-accounts", { credentials: "include" })
+      .then((response) => (response.ok ? response.json() : []))
+      .then((rows) => {
+        if (!cancelled && Array.isArray(rows)) {
+          setDemoAccounts(rows as DemoAccount[]);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -37,7 +64,7 @@ export default function LoginPage() {
   }, []);
 
   const chooseDemo = (id: string) => {
-    const account = DEMO_ACCOUNTS.find((entry) => entry.id === id);
+    const account = demoAccounts.find((entry) => entry.id === id);
     if (!account) return;
     setSelectedDemo(id);
     setIdentifier(account.email);
@@ -70,7 +97,7 @@ export default function LoginPage() {
     }
   };
 
-  const selected = DEMO_ACCOUNTS.find((entry) => entry.id === selectedDemo);
+  const selected = demoAccounts.find((entry) => entry.id === selectedDemo);
 
   return (
     <div className="relative min-h-screen">
@@ -106,6 +133,7 @@ export default function LoginPage() {
             </span>
           </div>
 
+          {DEMO_MODE && demoAccounts.length > 0 && (
           <section
             className="mb-5 rounded-2xl border border-[#FFD58A]/30 bg-[#FFD58A]/[0.07] p-3"
             aria-labelledby="demo-heading"
@@ -115,7 +143,7 @@ export default function LoginPage() {
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-white/65">{t("auth.demoHint")}</p>
             <div className="mt-2 grid grid-cols-3 gap-1.5" role="group" aria-label={t("auth.demoTitle")}>
-              {DEMO_ACCOUNTS.map((account) => {
+              {demoAccounts.map((account) => {
                 const active = selectedDemo === account.id;
                 return (
                   <button
@@ -141,6 +169,7 @@ export default function LoginPage() {
             )}
             <p className="mt-2 text-[10px] leading-relaxed text-white/45">{t("auth.demoNote")}</p>
           </section>
+          )}
 
           {error && (
             <p

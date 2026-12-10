@@ -24,6 +24,10 @@ export interface RoleLink {
   hint: string;
 }
 
+/**
+ * Shape of the demo shortcuts served by `GET /api/auth/demo-accounts`. The
+ * credentials live only on the API and are returned only in demo mode.
+ */
 export interface DemoAccount {
   id: string;
   label: string;
@@ -32,81 +36,6 @@ export interface DemoAccount {
   password: string;
   summary: string;
 }
-
-export const DEMO_ACCOUNTS: DemoAccount[] = [
-  {
-    id: "farmer",
-    label: "Farmer",
-    role: "farmer",
-    email: "farmer@climateos.africa",
-    password: "DemoFarmer2026!",
-    summary: "Weather, crop advice, finance and buyers",
-  },
-  {
-    id: "admin",
-    label: "Admin",
-    role: "admin",
-    email: "admin@climateos.africa",
-    password: "AdminDemo2026!",
-    summary: "Tenant summary, audit trail and CSV export",
-  },
-  {
-    id: "county",
-    label: "County",
-    role: "government",
-    email: "county@climateos.africa",
-    password: "CountyDemo2026!",
-    summary: "County climate score, maps and alerts",
-  },
-  {
-    id: "ngo",
-    label: "NGO",
-    role: "ngo",
-    email: "ngo@climateos.africa",
-    password: "NgoDemo2026!",
-    summary: "Cooperatives, community programmes and learning",
-  },
-  {
-    id: "lender",
-    label: "Lender",
-    role: "lender",
-    email: "lender@climateos.africa",
-    password: "LenderDemo2026!",
-    summary: "Loans, credit scores and portfolio records",
-  },
-  {
-    id: "insurer",
-    label: "Insurer",
-    role: "insurer",
-    email: "insurer@climateos.africa",
-    password: "InsurerDemo2026!",
-    summary: "Policies, claims and weather triggers",
-  },
-  {
-    id: "carbon",
-    label: "Carbon buyer",
-    role: "carbon_buyer",
-    email: "carbon@climateos.africa",
-    password: "CarbonDemo2026!",
-    summary: "Projects, credits and verification status",
-  },
-  {
-    id: "agri",
-    label: "Agribusiness",
-    role: "agribusiness",
-    email: "agri@climateos.africa",
-    password: "AgriDemo2026!",
-    summary: "Marketplace, pricing, contracts and logistics",
-  },
-  {
-    id: "verifier",
-    label: "Carbon verifier",
-    role: "verifier",
-    email: "verifier@climateos.africa",
-    password: "VerifierDemo2026!",
-    summary: "Verification queue, forest registry and evidence",
-  },
-];
 
 const ROLE_LABELS: Record<string, string> = {
   farmer: "Farmer",
