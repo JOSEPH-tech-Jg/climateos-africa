@@ -118,8 +118,9 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 - [x] Compose requires strong JWT secrets, a database password, an https `WEB_ORIGIN` and secure cookies; it does not seed demo accounts.
 - [x] Session lifecycle is tested: refresh rotation, old-token reuse rejection, logout revocation and the farmer 403 on operator audit logs.
 - [x] `/api/health` and `/api/ready` expose liveness and database readiness without secrets.
+- [x] Backup and restore scripts exist (`infrastructure/backup/`) for a custom-format dump, checksum verification, guarded restore and row-count parity. A full dump → restore → parity drill passed locally on 2026-12-10 (13 MB, 78/78 tables, 4 migrations up to date); see `infrastructure/backup/README.md` for the record and the untested gaps.
 - [ ] **Operator action:** verify `docker compose up --build` on a machine with a running Docker engine. The local Docker daemon was unavailable during this verification pass; the CI workflow is the fallback gate.
-- [ ] **Operator action:** provision managed PostgreSQL with encrypted backups, restore tests and a least-privilege user.
+- [ ] **Operator action:** provision managed PostgreSQL with encrypted backups, PITR and a least-privilege user; schedule the committed scripts or use provider backups, then repeat the restore drill against the managed instance.
 - [ ] **Operator action:** add uptime monitoring, error tracking (`SENTRY_DSN`), log aggregation and alerting.
 - [ ] **Operator action:** set a real domain, TLS certificate, `NEXT_PUBLIC_SITE_URL`, `WEB_ORIGIN`, `COOKIE_DOMAIN` and strong per-environment secrets.
 
@@ -145,6 +146,7 @@ Verified on **10 December 2026** against the current `main` working tree. A chec
 | Web module sub-pages | 25 generated and typechecked |
 | Kubernetes/monitoring configs | Syntax-reviewed; not applied to a cluster |
 | `npm run test:e2e --workspace=apps/web` | Pass, 11 Playwright tests (7 public UI + 4 live API, including operator provisioning and forced password change) |
+| `infrastructure/backup/*.sh` rehearse | Pass: dump 0.77 s, restore 2.40 s, 78/78 table counts match, checksum and guard verified, pruning verified |
 | Live API smoke script | Pass (weather, auth, tenancy, RBAC, AI, logout) |
 
 ## 10. Go-live blockers (external)

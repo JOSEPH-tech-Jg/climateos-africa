@@ -74,7 +74,7 @@ kubectl apply --dry-run=server -k infrastructure/kubernetes
 ## Production checklist
 
 - Replace every `REPLACE_ME` value in `infrastructure/kubernetes/secret.example.yaml`.
-- Use managed PostgreSQL with encrypted backups and a restore rehearsal.
+- Use managed PostgreSQL with encrypted backups and a restore rehearsal. The committed scripts and the 2026-12-10 local drill are documented in `infrastructure/backup/README.md`; managed PITR and off-host storage remain operator actions.
 - Put the API behind TLS and restrict CORS with `WEB_ORIGIN`.
 - Set `COOKIE_SECURE=true`, `EXPOSE_OTP=false` and strong, different JWT secrets.
 - Configure provider credentials or accept the documented simulated fallbacks.
