@@ -9,10 +9,36 @@ screenshots from a locally running build of ClimateOS Africa.
 
 | Path | Contents |
 | --- | --- |
+| [`scenario-demo.md`](scenario-demo.md) | End-to-end farmer scenario across all 12 modules: records, climate shock, insurance, catastrophe claim, compensation, recovery |
+| [`scenario-run.json`](scenario-run.json) | Machine-readable scenario evidence: 188 API calls, 82 writes, role sessions, timeline, record IDs, wallet before/after |
 | [`ui-ux-report.md`](ui-ux-report.md) | Overall UI/UX findings, fixes, and verification results |
 | [`roles/`](roles/) | One report per demo role (9 roles) |
 | [`role-test-results.json`](role-test-results.json) | Raw machine-readable role test output |
-| [`screenshots/`](screenshots/) | `.jpg` screenshots of guest pages and every signed-in role |
+| [`screenshots/`](screenshots/) | `.jpg` screenshots of guest pages, every signed-in role, and the 26 scenario screenshots |
+
+## Scenario demo (all 12 modules)
+
+[`scenario-demo.md`](scenario-demo.md) follows one farmer through a complete
+climate-shock-to-recovery journey:
+
+1. Wanjiku Kamau registers a 5 ha mixed farm with maize, beans, vegetables,
+   poultry and fodder fields, plus cattle, goat and poultry records.
+2. Nakuru County records a dry spell and heat wave; ClimatePulse issues drought,
+   heat-stress and water-shortage alerts.
+3. The farmer applies for a KES 390,000 multi-peril bundle and the insurer demo
+   role records active cover.
+4. A hail/flood catastrophe destroys maize and kills cattle. Claims are filed and
+   the insurer demo role records payment/approval.
+5. KES 200,000 compensation is posted to the recorded wallet and KES 55,000 is
+   disbursed for replanting inputs (balance 17,500 → 162,500).
+6. The farmer recovers through market, logistics, water, carbon, community,
+   county response and a cross-module AI advisory.
+
+Every step is labelled. Insurance decisions and settlement are **simulated** and
+not connected to a real insurer ledger, bank, M-Pesa or carbon registry. The farm
+and module records themselves are real records in the running demo tenant.
+
+The 26 scenario screenshots are named `screenshots/scenario-*.jpg`.
 
 ## Verification environment
 

@@ -1,0 +1,3834 @@
+{
+  "generatedAt": "2026-12-08T01:57:11.942Z",
+  "scenario": "wanjiku-catastrophe-2026",
+  "label": "SIMULATED SCENARIO — records are real tenant records created through the running API; insurance decisions and settlement are simulated and not connected to a real insurer ledger.",
+  "tenant": "org_demo_ke",
+  "sessions": {
+    "farmer": {
+      "userId": "user_demo_farmer",
+      "role": "farmer",
+      "email": "farmer@climateos.africa"
+    },
+    "county": {
+      "userId": "user_demo_county",
+      "role": "government",
+      "email": "county@climateos.africa"
+    },
+    "admin": {
+      "userId": "user_demo_admin",
+      "role": "admin",
+      "email": "admin@climateos.africa"
+    },
+    "insurer": {
+      "userId": "user_demo_insurer",
+      "role": "insurer",
+      "email": "insurer@climateos.africa"
+    },
+    "verifier": {
+      "userId": "user_demo_verifier",
+      "role": "verifier",
+      "email": "verifier@climateos.africa"
+    },
+    "agribusiness": {
+      "userId": "user_demo_agri",
+      "role": "agribusiness",
+      "email": "agri@climateos.africa"
+    }
+  },
+  "timeline": [
+    {
+      "at": "2026-12-08T01:57:10.203Z",
+      "step": 1,
+      "actor": "farmer",
+      "title": "Farm registered",
+      "detail": "Wanjiku Mixed Farm, Nakuru, 5 ha",
+      "recordId": "cmxe1txvc0022lq1z5y2v5ek9"
+    },
+    {
+      "at": "2026-12-08T01:57:10.263Z",
+      "step": 2,
+      "actor": "farmer",
+      "title": "Fields mapped",
+      "detail": "5 crop and poultry fields registered against the farm"
+    },
+    {
+      "at": "2026-12-08T01:57:10.355Z",
+      "step": 3,
+      "actor": "farmer",
+      "title": "Livestock registered",
+      "detail": "6 individual animals and 3 herds (cattle, goats, 120 poultry)"
+    },
+    {
+      "at": "2026-12-08T01:57:10.439Z",
+      "step": 4,
+      "actor": "county",
+      "title": "Climate shock declared",
+      "detail": "Drought, heat-stress and water-shortage alerts issued for Nakuru; crop-stress prediction scores 84/100 (severe)"
+    },
+    {
+      "at": "2026-12-08T01:57:10.502Z",
+      "step": 5,
+      "actor": "farmer",
+      "title": "Insurance applied for",
+      "detail": "Multi-peril bundle submitted for maize, cattle and poultry house"
+    },
+    {
+      "at": "2026-12-08T01:57:10.502Z",
+      "step": 6,
+      "actor": "insurer",
+      "title": "Cover issued",
+      "detail": "Partner insurer recorded active cover: KES 390,000 bundle (simulated underwriting decision)"
+    },
+    {
+      "at": "2026-12-08T01:57:10.545Z",
+      "step": 7,
+      "actor": "farmer",
+      "title": "Loss reported",
+      "detail": "Flood destroyed 1.8 ha maize; 6 cattle died; poultry house damaged; photo evidence attached"
+    },
+    {
+      "at": "2026-12-08T01:57:10.545Z",
+      "step": 8,
+      "actor": "insurer",
+      "title": "Claims adjudicated",
+      "detail": "Maize KES 140,000 paid, cattle KES 60,000 paid, poultry KES 30,000 approved (simulated partner decisions)"
+    },
+    {
+      "at": "2026-12-08T01:57:10.615Z",
+      "step": 9,
+      "actor": "platform",
+      "title": "Compensation posted",
+      "detail": "Wallet credited KES 200,000, then KES 55,000 disbursed for replanting inputs (balance KES 162,500)"
+    },
+    {
+      "at": "2026-12-08T01:57:10.768Z",
+      "step": 10,
+      "actor": "farmer",
+      "title": "Produce sold and moved",
+      "detail": "900 kg beans contracted to East Africa Processors; truck, warehouse and cold chain booked"
+    },
+    {
+      "at": "2026-12-08T01:57:10.854Z",
+      "step": 11,
+      "actor": "farmer",
+      "title": "Water plan activated",
+      "detail": "Water risk 82/100 (high); drip irrigation completed, 5,000 m3 emergency allocation approved"
+    },
+    {
+      "at": "2026-12-08T01:57:11.127Z",
+      "step": 12,
+      "actor": "verifier",
+      "title": "Carbon verified",
+      "detail": "18.5 tCO2e measurement verified; credit registered against a simulated registry record"
+    },
+    {
+      "at": "2026-12-08T01:57:11.217Z",
+      "step": 13,
+      "actor": "farmer",
+      "title": "Community support used",
+      "detail": "Cooperative, resilience course, peer discussion and group finance/insurance accessed"
+    },
+    {
+      "at": "2026-12-08T01:57:11.350Z",
+      "step": 14,
+      "actor": "county",
+      "title": "County response activated",
+      "detail": "Emergency plan active; water trucking and 8 t livestock feed allocated; 3,200 people targeted"
+    },
+    {
+      "at": "2026-12-08T01:57:11.831Z",
+      "step": 15,
+      "actor": "platform",
+      "title": "Unified advisory generated",
+      "detail": "ClimateAI produced a cross-module action plan from the farm, weather, water and insurance records"
+    }
+  ],
+  "wallet": {
+    "before": {
+      "id": "wallet_demo_wanjiku",
+      "balance": 17500,
+      "currency": "KES"
+    },
+    "after": {
+      "id": "wallet_demo_wanjiku",
+      "balance": 162500,
+      "currency": "KES"
+    }
+  },
+  "records": {
+    "farm": {
+      "id": "cmxe1txvc0022lq1z5y2v5ek9",
+      "tenantId": "org_demo_ke",
+      "farmerId": "farmer_demo_wanjiku",
+      "name": "Wanjiku Mixed Farm",
+      "county": "Nakuru",
+      "country": "KE",
+      "areaHa": 5,
+      "lat": -0.3031,
+      "lng": 36.08,
+      "geometry": null,
+      "createdAt": "2026-12-08T01:57:10.200Z",
+      "updatedAt": "2026-12-08T01:57:10.200Z"
+    },
+    "fields": [
+      {
+        "id": "cmxe1txx1002clq1zf27jpl4c",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Fodder and pasture strip",
+        "crop": "Napier grass",
+        "areaHa": 0.8,
+        "soilType": "loam",
+        "plantingWindow": "year-round",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.262Z",
+        "updatedAt": "2026-12-08T01:57:10.262Z"
+      },
+      {
+        "id": "cmxe1txwr002alq1ztq5dfun8",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Poultry run and house",
+        "crop": "Poultry (Kienyeji)",
+        "areaHa": 0.2,
+        "soilType": "loam",
+        "plantingWindow": "year-round",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.252Z",
+        "updatedAt": "2026-12-08T01:57:10.252Z"
+      },
+      {
+        "id": "cmxe1txwc0028lq1z0aueobtt",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Kitchen vegetable plot",
+        "crop": "Kale and spinach",
+        "areaHa": 0.6,
+        "soilType": "sandy loam",
+        "plantingWindow": "year-round with irrigation",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.237Z",
+        "updatedAt": "2026-12-08T01:57:10.237Z"
+      },
+      {
+        "id": "cmxe1txw40026lq1zqvrzsztc",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "River-side bean plot",
+        "crop": "Beans (Rosecoco)",
+        "areaHa": 1.2,
+        "soilType": "clay loam",
+        "plantingWindow": "short rains",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.229Z",
+        "updatedAt": "2026-12-08T01:57:10.229Z"
+      },
+      {
+        "id": "cmxe1txvr0024lq1zzg0bsyx4",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "North maize field",
+        "crop": "Maize",
+        "areaHa": 2,
+        "soilType": "loam",
+        "plantingWindow": "first week after long rains",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.216Z",
+        "updatedAt": "2026-12-08T01:57:10.216Z"
+      }
+    ],
+    "animals": [
+      {
+        "id": "cmxe1txxd002elq1zv7wet05u",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-041",
+        "species": "cattle",
+        "breed": "Friesian",
+        "name": "Mwangaza",
+        "sex": "female",
+        "ageMonths": 48,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.263Z",
+        "metadata": {
+          "key": "animal-KE-NKR-041",
+          "species": "cattle",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.274Z",
+        "updatedAt": "2026-12-08T01:57:10.274Z"
+      },
+      {
+        "id": "cmxe1txxo002glq1zht3smubi",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-042",
+        "species": "cattle",
+        "breed": "Friesian",
+        "name": "Neema",
+        "sex": "female",
+        "ageMonths": 36,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.277Z",
+        "metadata": {
+          "key": "animal-KE-NKR-042",
+          "species": "cattle",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.285Z",
+        "updatedAt": "2026-12-08T01:57:10.285Z"
+      },
+      {
+        "id": "cmxe1txxy002ilq1znbxwzv9u",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-G17",
+        "species": "goat",
+        "breed": "Galla",
+        "name": "Kifaru",
+        "sex": "male",
+        "ageMonths": 24,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.286Z",
+        "metadata": {
+          "key": "animal-KE-NKR-G17",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.294Z",
+        "updatedAt": "2026-12-08T01:57:10.294Z"
+      },
+      {
+        "id": "cmxe1txy8002klq1z02fy2z8q",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-G18",
+        "species": "goat",
+        "breed": "Galla",
+        "name": "Zawadi",
+        "sex": "female",
+        "ageMonths": 20,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.295Z",
+        "metadata": {
+          "key": "animal-KE-NKR-G18",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.304Z",
+        "updatedAt": "2026-12-08T01:57:10.304Z"
+      },
+      {
+        "id": "cmxe1txyj002mlq1z227aze3p",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-G19",
+        "species": "goat",
+        "breed": "Galla",
+        "name": "Tumaini",
+        "sex": "female",
+        "ageMonths": 14,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.306Z",
+        "metadata": {
+          "key": "animal-KE-NKR-G19",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.315Z",
+        "updatedAt": "2026-12-08T01:57:10.315Z"
+      },
+      {
+        "id": "cmxe1txyt002olq1zh79a603a",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-P201",
+        "species": "poultry",
+        "breed": "Kienyeji improved",
+        "name": "Poultry batch A",
+        "sex": "mixed",
+        "ageMonths": 4,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.316Z",
+        "metadata": {
+          "key": "animal-KE-NKR-P201",
+          "species": "poultry",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.325Z",
+        "updatedAt": "2026-12-08T01:57:10.325Z"
+      }
+    ],
+    "herds": [
+      {
+        "id": "cmxe1txz3002qlq1zvfixwwdx",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Wanjiku cattle herd",
+        "species": "cattle",
+        "count": 6,
+        "pasture": "North paddock",
+        "healthStatus": "stable",
+        "metadata": {
+          "key": "herd-cattle",
+          "species": "cattle",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.336Z",
+        "updatedAt": "2026-12-08T01:57:10.336Z"
+      },
+      {
+        "id": "cmxe1txze002slq1zxnlwczvt",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Wanjiku goat herd",
+        "species": "goat",
+        "count": 12,
+        "pasture": "River-side browse",
+        "healthStatus": "watch",
+        "metadata": {
+          "key": "herd-goats",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.346Z",
+        "updatedAt": "2026-12-08T01:57:10.346Z"
+      },
+      {
+        "id": "cmxe1txzm002ulq1zr54tddf1",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Wanjiku poultry flock",
+        "species": "poultry",
+        "count": 120,
+        "pasture": "Poultry house and run",
+        "healthStatus": "stable",
+        "metadata": {
+          "key": "herd-poultry",
+          "species": "poultry",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.354Z",
+        "updatedAt": "2026-12-08T01:57:10.354Z"
+      }
+    ],
+    "policies": {
+      "bundle": {
+        "id": "cmxe1ty29003alq1zqosqu4pc",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "product": "Multi-peril bundle: maize, cattle and poultry house",
+        "premium": 10500,
+        "coverage": 390000,
+        "currency": "KES",
+        "status": "active",
+        "season": "2026 short rains",
+        "metadata": {
+          "key": "policy-bundle-issued",
+          "note": "Recorded by the insurer demo role. Underwriting and pricing are the insurer's decision.",
+          "decision": "issued",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)",
+          "applicationRef": "application-bundle"
+        },
+        "createdAt": "2026-12-08T01:57:10.449Z",
+        "updatedAt": "2026-12-08T01:57:10.449Z"
+      },
+      "crop": {
+        "id": "cmxe1ty2t003elq1zeoyjzfyk",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "crop": "Maize",
+        "sumInsured": 180000,
+        "premium": 4500,
+        "status": "active",
+        "metadata": {
+          "key": "crop-policy",
+          "peril": "drought, hail and flood",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.470Z",
+        "updatedAt": "2026-12-08T01:57:10.470Z"
+      },
+      "livestock": {
+        "id": "cmxe1ty37003glq1zdcrjjyvu",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "species": "cattle",
+        "count": 6,
+        "sumInsured": 120000,
+        "premium": 3600,
+        "status": "active",
+        "metadata": {
+          "key": "livestock-policy",
+          "peril": "heat stress, disease and accident",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.484Z",
+        "updatedAt": "2026-12-08T01:57:10.484Z"
+      },
+      "property": {
+        "id": "cmxe1ty3n003ilq1z9xq4cznl",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "asset": "Poultry house, feeders and water tanks",
+        "sumInsured": 90000,
+        "premium": 2400,
+        "status": "active",
+        "metadata": {
+          "key": "property-policy",
+          "peril": "storm, flood and fire",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.499Z",
+        "updatedAt": "2026-12-08T01:57:10.499Z"
+      }
+    },
+    "claims": {
+      "cropSubmitted": {
+        "id": "cmxe1ty40003klq1zx4jb0pqj",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 18000,
+        "currency": "KES",
+        "status": "submitted",
+        "reason": "Waterlogging destroyed 0.4 ha of beans after the flash flood on the lower plot.",
+        "evidenceUrl": "scenario://evidence/beans-flood-photo-01",
+        "decidedAt": null,
+        "metadata": {
+          "key": "claim-beans-submitted",
+          "note": "Farmer-submitted claim; no decision recorded yet.",
+          "stage": "submitted",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.512Z",
+        "updatedAt": "2026-12-08T01:57:10.512Z"
+      },
+      "cropPaid": {
+        "id": "cmxe1ty4b003mlq1zmo6nwbgq",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 140000,
+        "currency": "KES",
+        "status": "paid",
+        "reason": "Hail and flash flood destroyed 1.8 ha of maize at tasselling. Field inspection and county alert cross-checked.",
+        "evidenceUrl": "scenario://evidence/maize-hail-survey-01",
+        "decidedAt": "2026-12-07T01:57:10.515Z",
+        "metadata": {
+          "key": "claim-maize-paid",
+          "note": "Adjudication recorded by the insurer demo role. No real insurer ledger or bank settlement is connected.",
+          "stage": "paid",
+          "scenario": "wanjiku-catastrophe-2026",
+          "timeline": [
+            "submitted",
+            "under_review",
+            "approved",
+            "paid"
+          ],
+          "settlement": "simulated_no_ledger",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.523Z",
+        "updatedAt": "2026-12-08T01:57:10.523Z"
+      },
+      "livestockPaid": {
+        "id": "cmxe1ty4l003olq1zudgaxzfn",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 60000,
+        "currency": "KES",
+        "status": "paid",
+        "reason": "Six cattle died of heat stress and contaminated water during the dry spell. Veterinary and county records attached.",
+        "evidenceUrl": "scenario://evidence/cattle-postmortem-01",
+        "decidedAt": "2026-12-07T01:57:10.525Z",
+        "metadata": {
+          "key": "claim-cattle-paid",
+          "note": "Adjudication recorded by the insurer demo role. No real insurer ledger or bank settlement is connected.",
+          "stage": "paid",
+          "scenario": "wanjiku-catastrophe-2026",
+          "timeline": [
+            "submitted",
+            "under_review",
+            "approved",
+            "paid"
+          ],
+          "settlement": "simulated_no_ledger",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.534Z",
+        "updatedAt": "2026-12-08T01:57:10.534Z"
+      },
+      "poultryApproved": {
+        "id": "cmxe1ty4v003qlq1zyuvglyyy",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 30000,
+        "currency": "KES",
+        "status": "approved",
+        "reason": "Storm damaged the poultry house roof and two water tanks. Repair quote assessed.",
+        "evidenceUrl": "scenario://evidence/poultry-house-quote-01",
+        "decidedAt": "2026-12-08T01:57:10.535Z",
+        "metadata": {
+          "key": "claim-poultry-approved",
+          "note": "Approved, awaiting simulated payout. No real settlement is connected.",
+          "stage": "approved",
+          "scenario": "wanjiku-catastrophe-2026",
+          "timeline": [
+            "submitted",
+            "under_review",
+            "approved"
+          ],
+          "settlement": "pending",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.544Z",
+        "updatedAt": "2026-12-08T01:57:10.544Z"
+      }
+    },
+    "transactions": {
+      "payout": {
+        "id": "cmxe1ty5h003slq1zroypu5sc",
+        "tenantId": "org_demo_ke",
+        "walletId": "wallet_demo_wanjiku",
+        "amount": 200000,
+        "currency": "KES",
+        "kind": "credit",
+        "reference": "INS-PAYOUT-2026-001",
+        "status": "posted",
+        "metadata": {
+          "key": "txn-claim-payout",
+          "note": "Compensation posted to the recorded wallet as a demonstration. No real money moved.",
+          "claims": [
+            "claim-maize-paid",
+            "claim-cattle-paid"
+          ],
+          "source": "insurer claim settlement",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordedBy": "api",
+          "settlement": "simulated_no_ledger"
+        },
+        "createdAt": "2026-12-08T01:57:10.564Z",
+        "updatedAt": "2026-12-08T01:57:10.564Z"
+      },
+      "replant": {
+        "id": "cmxe1ty5z003ulq1zm2h6um77",
+        "tenantId": "org_demo_ke",
+        "walletId": "wallet_demo_wanjiku",
+        "amount": 55000,
+        "currency": "KES",
+        "kind": "debit",
+        "reference": "REPLANT-2026-001",
+        "status": "posted",
+        "metadata": {
+          "key": "txn-replant-inputs",
+          "note": "Recorded disbursement for recovery inputs. No real money moved.",
+          "purpose": "Certified maize seed, fodder seed and poultry house repair materials",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordedBy": "api",
+          "settlement": "not_connected"
+        },
+        "createdAt": "2026-12-08T01:57:10.584Z",
+        "updatedAt": "2026-12-08T01:57:10.584Z"
+      }
+    },
+    "loan": {
+      "id": "cmxe1ty76003wlq1z91wi8za9",
+      "tenantId": "org_demo_ke",
+      "farmerId": "farmer_demo_wanjiku",
+      "principal": 60000,
+      "currency": "KES",
+      "purpose": "Post-loss recovery loan for fodder, seed and poultry restocking",
+      "status": "approved",
+      "termMonths": 9,
+      "interestRate": 8.5,
+      "creditScore": 712,
+      "decisionNote": "Approved against recorded farm, insurance and repayment history (simulated lender decision).",
+      "issuedAt": null,
+      "metadata": {
+        "key": "loan-recovery",
+        "note": "Record only; no funds disbursed.",
+        "lender": "Demo partner lender (simulated)",
+        "scenario": "wanjiku-catastrophe-2026"
+      },
+      "createdAt": "2026-12-08T01:57:10.627Z",
+      "updatedAt": "2026-12-08T01:57:10.627Z"
+    },
+    "creditScore": {
+      "status": "indicative",
+      "farmerId": "farmer_demo_wanjiku",
+      "score": 712,
+      "band": "fair",
+      "generatedAt": "2026-12-08T01:57:10.642Z",
+      "model": {
+        "name": "stored-profile-score",
+        "version": "1.0.0",
+        "method": "Reads the score recorded on the farmer profile and summarises available record factors. It is not a trained credit model.",
+        "validated": false
+      },
+      "factors": [
+        {
+          "factor": "Recorded profile score",
+          "value": 712,
+          "direction": "base"
+        },
+        {
+          "factor": "Farm size",
+          "value": "4.2 ha",
+          "direction": "positive_context"
+        },
+        {
+          "factor": "Active loan records",
+          "value": 2,
+          "direction": "review_needed"
+        },
+        {
+          "factor": "Overdue loan records",
+          "value": 0,
+          "direction": "none_recorded"
+        },
+        {
+          "factor": "Active insurance records",
+          "value": 2,
+          "direction": "risk_mitigation_context"
+        }
+      ],
+      "explanation": "This indicator summarises records held in ClimateOS. It does not use a validated repayment history, cash-flow model or bureau data.",
+      "notLenderDecision": true,
+      "purpose": "indicative_decision_support_only",
+      "humanReviewRequired": true,
+      "caveats": [
+        "Not a lender decision, credit approval, or guarantee of repayment.",
+        "Fairness and adverse-impact testing have not been completed.",
+        "The farmer can request correction of any inaccurate recorded factor."
+      ]
+    },
+    "market": {
+      "listing": {
+        "id": "cmxe1ty80003ylq1zc786dgls",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "commodity": "Beans (Rosecoco)",
+        "quantityKg": 900,
+        "pricePerKg": 130,
+        "currency": "KES",
+        "county": "Nakuru",
+        "status": "open",
+        "metadata": {
+          "key": "listing-beans",
+          "note": "Salvaged from the flood-affected lower plot.",
+          "grade": "Grade 1",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.656Z",
+        "updatedAt": "2026-12-08T01:57:10.656Z"
+      },
+      "order": {
+        "id": "cmxe1ty8d0040lq1zjz9fzv0s",
+        "tenantId": "org_demo_ke",
+        "listingId": "cmxe1ty80003ylq1zc786dgls",
+        "buyerName": "East Africa Processors",
+        "quantityKg": 900,
+        "pricePerKg": 130,
+        "currency": "KES",
+        "status": "accepted",
+        "metadata": {
+          "key": "order-beans",
+          "note": "Contracted buyer order recorded; transport arranged in ClimateLogistics.",
+          "terms": "Delivery within 14 days; Grade 1; payment on delivery.",
+          "scenario": "wanjiku-catastrophe-2026",
+          "settlement": "not_connected"
+        },
+        "createdAt": "2026-12-08T01:57:10.670Z",
+        "updatedAt": "2026-12-08T01:57:10.670Z"
+      }
+    },
+    "logistics": {
+      "truck": {
+        "id": "cmxe1ty8p0042lq1zsstkxx8f",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "pickup": "Wanjiku Mixed Farm, Nakuru",
+        "dropoff": "Nakuru Cooperative Warehouse",
+        "tonnes": 5,
+        "scheduledFor": "2026-12-11T01:57:10.672Z",
+        "status": "scheduled",
+        "metadata": {
+          "key": "truck-beans",
+          "note": "Truck booked for the contracted bean delivery.",
+          "orderRef": "order-beans",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.682Z",
+        "updatedAt": "2026-12-08T01:57:10.682Z"
+      },
+      "warehouse": {
+        "id": "cmxe1ty920044lq1zwi7a0tih",
+        "tenantId": "org_demo_ke",
+        "warehouse": "Nakuru Cooperative Warehouse",
+        "tonnes": 5,
+        "startDate": "2026-12-11T01:57:10.684Z",
+        "endDate": "2026-12-25T01:57:10.684Z",
+        "status": "confirmed",
+        "metadata": {
+          "key": "warehouse-beans",
+          "note": "Dry storage reserved for graded beans.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.695Z",
+        "updatedAt": "2026-12-08T01:57:10.695Z"
+      },
+      "inventory": {
+        "id": "cmxe1ty9g0046lq1zn24fm5eh",
+        "tenantId": "org_demo_ke",
+        "warehouse": "Nakuru Cooperative Warehouse",
+        "commodity": "Maize (salvaged)",
+        "quantityKg": 1200,
+        "grade": "Grade 2",
+        "status": "stored",
+        "metadata": {
+          "key": "inventory-maize",
+          "note": "Salvaged grain from the surviving 0.2 ha.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.709Z",
+        "updatedAt": "2026-12-08T01:57:10.709Z"
+      },
+      "cold": {
+        "id": "cmxe1ty9u0048lq1zx0e454gt",
+        "tenantId": "org_demo_ke",
+        "facility": "Nakuru Fresh Produce Cold Room",
+        "tonnes": 1.5,
+        "startDate": "2026-12-09T01:57:10.712Z",
+        "endDate": "2026-12-14T01:57:10.712Z",
+        "status": "confirmed",
+        "metadata": {
+          "key": "cold-vegetables",
+          "scenario": "wanjiku-catastrophe-2026",
+          "commodity": "Kale and spinach"
+        },
+        "createdAt": "2026-12-08T01:57:10.722Z",
+        "updatedAt": "2026-12-08T01:57:10.722Z"
+      },
+      "temperature": {
+        "id": "cmxe1tya6004alq1zgobjhuwu",
+        "tenantId": "org_demo_ke",
+        "facility": "Nakuru Fresh Produce Cold Room",
+        "tempC": 4.2,
+        "recordedAt": "2026-12-08T01:57:10.725Z",
+        "metadata": {
+          "key": "temperature-coldroom",
+          "note": "Within the 2-6 C cold-chain target.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.735Z",
+        "updatedAt": "2026-12-08T01:57:10.735Z"
+      },
+      "delivery": {
+        "id": "cmxe1tyal004clq1zl1oo3rxr",
+        "tenantId": "org_demo_ke",
+        "reference": "DEL-BEANS-2026-001",
+        "scheduledFor": "2026-12-11T01:57:10.737Z",
+        "status": "planned",
+        "metadata": {
+          "key": "delivery-beans",
+          "orderRef": "order-beans",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.749Z",
+        "updatedAt": "2026-12-08T01:57:10.749Z"
+      },
+      "tracking": {
+        "id": "cmxe1tyb0004elq1ze5m97k2a",
+        "tenantId": "org_demo_ke",
+        "reference": "DEL-BEANS-2026-001",
+        "lat": -0.2833,
+        "lng": 36.0667,
+        "status": "in_transit",
+        "metadata": {
+          "key": "delivery-tracking-beans",
+          "note": "Illustrative GPS point on the Nakuru-Nairobi corridor.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.765Z",
+        "updatedAt": "2026-12-08T01:57:10.765Z"
+      }
+    },
+    "water": {
+      "waterRisk": {
+        "id": "cmxe1tybf004glq1zpj10m985",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "score": 82,
+        "severity": "high",
+        "summary": "Borehole yield down 31% and river flow below the seasonal minimum. Ration irrigation and protect drinking water.",
+        "metadata": {
+          "key": "water-risk",
+          "method": "rules-on-monitoring",
+          "scenario": "wanjiku-catastrophe-2026",
+          "validated": false
+        },
+        "createdAt": "2026-12-08T01:57:10.779Z",
+        "updatedAt": "2026-12-08T01:57:10.779Z"
+      },
+      "irrigation": {
+        "id": "cmxe1tybs004ilq1z53q7el9w",
+        "tenantId": "org_demo_ke",
+        "fieldId": "cmxe1txvr0024lq1zzg0bsyx4",
+        "method": "drip",
+        "volumeM3": 320,
+        "scheduledFor": "2026-12-07T01:57:10.781Z",
+        "status": "completed",
+        "metadata": {
+          "key": "irrigation-maize",
+          "note": "Deficit irrigation applied to the surviving maize block.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.792Z",
+        "updatedAt": "2026-12-08T01:57:10.792Z"
+      },
+      "borehole": {
+        "id": "cmxe1tyc5004klq1z0nf225x7",
+        "tenantId": "org_demo_ke",
+        "borehole": "Wanjiku main borehole",
+        "depthM": 90,
+        "yieldM3h": 1.8,
+        "observedAt": "2026-12-08T01:57:10.795Z",
+        "metadata": {
+          "key": "borehole-main",
+          "note": "Yield down from 2.6 m3/h at the start of the season.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.805Z",
+        "updatedAt": "2026-12-08T01:57:10.805Z"
+      },
+      "allocation": {
+        "id": "cmxe1tyck004mlq1zb5vnffsn",
+        "tenantId": "org_demo_ke",
+        "source": "Nakuru water users association",
+        "volumeM3": 5000,
+        "period": "2026 short rains",
+        "status": "approved",
+        "metadata": {
+          "key": "water-allocation",
+          "note": "Emergency allocation for livestock drinking water and nursery irrigation.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.820Z",
+        "updatedAt": "2026-12-08T01:57:10.820Z"
+      },
+      "shortage": {
+        "id": "cmxe1tycy004olq1z1bf716az",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "horizonDays": 30,
+        "probability": 0.78,
+        "metadata": {
+          "key": "shortage-prediction",
+          "method": "rules-on-monitoring",
+          "scenario": "wanjiku-catastrophe-2026",
+          "validated": false
+        },
+        "createdAt": "2026-12-08T01:57:10.835Z",
+        "updatedAt": "2026-12-08T01:57:10.835Z"
+      },
+      "demand": {
+        "id": "cmxe1tydf004qlq1z5gs1x3is",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "demandM3": 4200,
+        "period": "next 30 days",
+        "metadata": {
+          "key": "demand-forecast",
+          "note": "Household, livestock and irrigation demand combined.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.851Z",
+        "updatedAt": "2026-12-08T01:57:10.851Z"
+      }
+    },
+    "carbon": {
+      "project": {
+        "id": "cmxe1tyds004slq1zpqc49sra",
+        "tenantId": "org_demo_ke",
+        "name": "Wanjiku agroforestry and soil carbon",
+        "county": "Nakuru",
+        "country": "KE",
+        "methodology": "AR-AMS0007",
+        "status": "verification",
+        "areaHa": 3.2,
+        "metadata": {
+          "key": "carbon-project",
+          "note": "Agroforestry, fodder and soil-carbon practices on the recovered farm.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.864Z",
+        "updatedAt": "2026-12-08T01:57:10.864Z"
+      },
+      "measurement": {
+        "id": "cmxe1tyi7005ilq1zve7c9cw3",
+        "tenantId": "org_demo_ke",
+        "projectId": "cmxe1tyds004slq1zpqc49sra",
+        "metric": "soil_carbon",
+        "value": 18.5,
+        "unit": "tCO2e",
+        "measuredAt": "2026-11-24T01:57:11.013Z",
+        "verified": true,
+        "metadata": {
+          "key": "carbon-measurement",
+          "note": "Tenant MRV record awaiting independent verification.",
+          "method": "soil sampling plus allometric tree estimate",
+          "scenario": "wanjiku-catastrophe-2026",
+          "verifiedAt": "2026-12-08T01:57:11.031Z",
+          "verifiedBy": "user_demo_verifier",
+          "verificationNote": "Independent verifier reviewed the sampling plan and tree measurements.",
+          "verifierOrganization": null
+        },
+        "createdAt": "2026-12-08T01:57:11.023Z",
+        "updatedAt": "2026-12-08T01:57:11.033Z"
+      },
+      "credit": {
+        "id": "cmxe1tyix005llq1z9bb799p5",
+        "tenantId": "org_demo_ke",
+        "projectId": "cmxe1tyds004slq1zpqc49sra",
+        "vintage": 2026,
+        "tonnes": 18.5,
+        "status": "registered",
+        "priceUsd": 12,
+        "metadata": {
+          "note": "Registry details were entered by an authorized verifier. ClimateOS has not independently queried the registry.",
+          "tradable": true,
+          "registryId": "SIM-VCS-2026-WANJIKU-001",
+          "registryName": "Demo Voluntary Registry (simulated)",
+          "registryCheck": "manual_record_not_api_verified",
+          "registryStatus": "registered",
+          "registryRecordedAt": "2026-12-08T01:57:11.056Z",
+          "registryRecordedBy": "user_demo_verifier",
+          "verificationMethod": "tenant MRV records",
+          "verifiedMeasurementCount": 1
+        },
+        "createdAt": "2026-12-08T01:57:11.049Z",
+        "updatedAt": "2026-12-08T01:57:11.057Z"
+      },
+      "verificationSummary": {
+        "generatedAt": "2026-12-08T01:57:49.086Z",
+        "registryIntegration": "manual",
+        "projects": [
+          {
+            "projectId": "carbon_demo_restoration",
+            "projectName": "Nakuru riparian restoration",
+            "verified": 1,
+            "unverified": 0
+          },
+          {
+            "projectId": "cmxe1tyds004slq1zpqc49sra",
+            "projectName": "Wanjiku agroforestry and soil carbon",
+            "verified": 1,
+            "unverified": 0
+          }
+        ],
+        "totals": {
+          "projects": 2,
+          "measurements": 2,
+          "verifiedMeasurements": 2,
+          "unverifiedMeasurements": 0,
+          "credits": 2,
+          "registeredCredits": 2,
+          "retiredCredits": 0
+        },
+        "caveats": [
+          "Internal verification records are not the same as an independent registry issuance.",
+          "A measurement record alone is not a verified carbon credit.",
+          "Registry evidence must be attached before a credit is presented to a buyer."
+        ]
+      }
+    },
+    "community": {
+      "cooperative": {
+        "id": "cmxe1tylh005olq1zp6zyx1xr",
+        "tenantId": "org_demo_ke",
+        "name": "Nakuru Smallholder Cooperative",
+        "county": "Nakuru",
+        "members": 240,
+        "metadata": {
+          "key": "cooperative",
+          "note": "Farmer's cooperative; group buying and collective marketing.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.141Z",
+        "updatedAt": "2026-12-08T01:57:11.141Z"
+      },
+      "course": {
+        "id": "cmxe1tylx005qlq1zkurv0awo",
+        "tenantId": "org_demo_ke",
+        "title": "Climate-smart maize and poultry resilience",
+        "language": "en",
+        "durationMinutes": 45,
+        "metadata": {
+          "key": "course-resilience",
+          "modules": [
+            "drought planning",
+            "heat stress",
+            "record keeping"
+          ],
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.157Z",
+        "updatedAt": "2026-12-08T01:57:11.157Z"
+      },
+      "enrollment": {
+        "id": "cmxe1tymb005slq1zb8g5fcqi",
+        "tenantId": "org_demo_ke",
+        "courseId": "cmxe1tylx005qlq1zkurv0awo",
+        "userId": "user_demo_farmer",
+        "status": "completed",
+        "metadata": {
+          "key": "enrollment-resilience",
+          "scenario": "wanjiku-catastrophe-2026",
+          "completedAt": "2026-12-03T01:57:11.160Z"
+        },
+        "createdAt": "2026-12-08T01:57:11.171Z",
+        "updatedAt": "2026-12-08T01:57:11.171Z"
+      },
+      "discussion": {
+        "id": "cmxe1tymr005ulq1z1yia9i88",
+        "tenantId": "org_demo_ke",
+        "title": "Preparing poultry houses for heat stress",
+        "body": "Shade netting and extra water points cut losses in our group. Sharing the checklist we used during the 38 C week.",
+        "authorId": "user_demo_farmer",
+        "metadata": {
+          "key": "discussion-heat",
+          "replies": 6,
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.188Z",
+        "updatedAt": "2026-12-08T01:57:11.188Z"
+      },
+      "groupInsurance": {
+        "id": "cmxe1tyn4005wlq1zoy7yod8j",
+        "tenantId": "org_demo_ke",
+        "groupName": "Nakuru poultry group cover",
+        "product": "Group poultry heat-stress cover",
+        "premium": 1200,
+        "status": "quoted",
+        "metadata": {
+          "key": "group-insurance",
+          "note": "Quoted group product; individual decision stays with the insurer.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.201Z",
+        "updatedAt": "2026-12-08T01:57:11.201Z"
+      },
+      "groupFinancing": {
+        "id": "cmxe1tyni005ylq1zb1ka29ii",
+        "tenantId": "org_demo_ke",
+        "groupName": "Nakuru replanting input fund",
+        "amount": 150000,
+        "currency": "KES",
+        "status": "open",
+        "metadata": {
+          "key": "group-financing",
+          "note": "Cooperative savings and matching fund for replanting.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.214Z",
+        "updatedAt": "2026-12-08T01:57:11.214Z"
+      }
+    },
+    "gov": {
+      "climateScore": {
+        "id": "cmxe1tynx0060lq1z77z9gsfh",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "score": 68,
+        "metadata": {
+          "key": "county-climate-score",
+          "horizon": "2026 short rains",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.229Z",
+        "updatedAt": "2026-12-08T01:57:11.229Z"
+      },
+      "foodScore": {
+        "id": "cmxe1tyof0062lq1znj4w5wel",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "score": 61,
+        "metadata": {
+          "key": "county-food-score",
+          "note": "Drought-driven decline in maize and pasture.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.248Z",
+        "updatedAt": "2026-12-08T01:57:11.248Z"
+      },
+      "resilienceScore": {
+        "id": "cmxe1tyov0064lq1zp65wi0py",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "score": 57,
+        "metadata": {
+          "key": "county-resilience-score",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.264Z",
+        "updatedAt": "2026-12-08T01:57:11.264Z"
+      },
+      "emergencyPlan": {
+        "id": "cmxe1typ90066lq1zzccduj2s",
+        "tenantId": "org_demo_ke",
+        "title": "Nakuru drought and heat emergency response 2026",
+        "county": "Nakuru",
+        "status": "active",
+        "metadata": {
+          "key": "emergency-plan",
+          "actions": [
+            "water trucking",
+            "feed distribution",
+            "veterinary surge"
+          ],
+          "scenario": "wanjiku-catastrophe-2026",
+          "triggers": [
+            "21-day dry spell",
+            "heat stress above 38 C"
+          ]
+        },
+        "createdAt": "2026-12-08T01:57:11.277Z",
+        "updatedAt": "2026-12-08T01:57:11.277Z"
+      },
+      "allocations": [
+        {
+          "id": "cmxe1typp0068lq1z3wv051mh",
+          "tenantId": "org_demo_ke",
+          "resource": "Water trucking (10,000 L trips)",
+          "quantity": 12,
+          "county": "Nakuru",
+          "status": "approved",
+          "metadata": {
+            "key": "alloc-water-trucking",
+            "unit": "trips",
+            "scenario": "wanjiku-catastrophe-2026"
+          },
+          "createdAt": "2026-12-08T01:57:11.293Z",
+          "updatedAt": "2026-12-08T01:57:11.293Z"
+        },
+        {
+          "id": "cmxe1tyq2006alq1zmtolmqd1",
+          "tenantId": "org_demo_ke",
+          "resource": "Livestock feed",
+          "quantity": 8,
+          "county": "Nakuru",
+          "status": "approved",
+          "metadata": {
+            "key": "alloc-livestock-feed",
+            "unit": "tonnes",
+            "scenario": "wanjiku-catastrophe-2026"
+          },
+          "createdAt": "2026-12-08T01:57:11.306Z",
+          "updatedAt": "2026-12-08T01:57:11.306Z"
+        }
+      ],
+      "humanitarian": {
+        "id": "cmxe1tyqe006clq1ze0xih64t",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "peopleTargeted": 3200,
+        "status": "active",
+        "metadata": {
+          "key": "humanitarian-target",
+          "note": "Households in the drought-affected wards.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.318Z",
+        "updatedAt": "2026-12-08T01:57:11.318Z"
+      },
+      "economic": {
+        "id": "cmxe1tyqs006elq1zdg6npq53",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "gdpImpactPct": -2.4,
+        "metadata": {
+          "key": "economic-impact",
+          "note": "Projected county agricultural output loss if the dry spell continues.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.333Z",
+        "updatedAt": "2026-12-08T01:57:11.333Z"
+      },
+      "adaptation": {
+        "id": "cmxe1tyr7006glq1zn1uqmov1",
+        "tenantId": "org_demo_ke",
+        "title": "Drought-resilient fodder and water programme",
+        "county": "Nakuru",
+        "status": "active",
+        "metadata": {
+          "key": "adaptation-plan",
+          "note": "Fodder banks, borehole rehabilitation and heat-tolerant breeds.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.347Z",
+        "updatedAt": "2026-12-08T01:57:11.347Z"
+      }
+    },
+    "ai": {
+      "modelName": "drought-stress-screening",
+      "result": {
+        "model": "drought-stress-screening",
+        "version": "1.0.0",
+        "prediction": {
+          "label": "For maize in Nakuru: Soil moisture is low at 9%. Irrigate early in the morning and mulch to keep the soil cool. On your question \"Given the drought and heat alerts, what should Wanjiku do this week to protect maize, cattle and poultry?\": keep monitoring the forecast and act before the next rain.",
+          "confidence": 0.64
+        },
+        "drivers": [
+          "weather:open-meteo",
+          "climateos-rules-v1"
+        ],
+        "generated_at": "2026-12-08T01:57:11.830Z",
+        "source": "rules"
+      }
+    }
+  },
+  "evidence": {
+    "farms": [
+      {
+        "id": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "name": "Wanjiku Mixed Farm",
+        "county": "Nakuru",
+        "country": "KE",
+        "areaHa": 5,
+        "lat": -0.3031,
+        "lng": 36.08,
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.200Z",
+        "updatedAt": "2026-12-08T01:57:10.200Z"
+      }
+    ],
+    "fields": [
+      {
+        "id": "cmxe1txx1002clq1zf27jpl4c",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Fodder and pasture strip",
+        "crop": "Napier grass",
+        "areaHa": 0.8,
+        "soilType": "loam",
+        "plantingWindow": "year-round",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.262Z",
+        "updatedAt": "2026-12-08T01:57:10.262Z"
+      },
+      {
+        "id": "cmxe1txwr002alq1ztq5dfun8",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Poultry run and house",
+        "crop": "Poultry (Kienyeji)",
+        "areaHa": 0.2,
+        "soilType": "loam",
+        "plantingWindow": "year-round",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.252Z",
+        "updatedAt": "2026-12-08T01:57:10.252Z"
+      },
+      {
+        "id": "cmxe1txwc0028lq1z0aueobtt",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Kitchen vegetable plot",
+        "crop": "Kale and spinach",
+        "areaHa": 0.6,
+        "soilType": "sandy loam",
+        "plantingWindow": "year-round with irrigation",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.237Z",
+        "updatedAt": "2026-12-08T01:57:10.237Z"
+      },
+      {
+        "id": "cmxe1txw40026lq1zqvrzsztc",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "River-side bean plot",
+        "crop": "Beans (Rosecoco)",
+        "areaHa": 1.2,
+        "soilType": "clay loam",
+        "plantingWindow": "short rains",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.229Z",
+        "updatedAt": "2026-12-08T01:57:10.229Z"
+      },
+      {
+        "id": "cmxe1txvr0024lq1zzg0bsyx4",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "North maize field",
+        "crop": "Maize",
+        "areaHa": 2,
+        "soilType": "loam",
+        "plantingWindow": "first week after long rains",
+        "geometry": null,
+        "createdAt": "2026-12-08T01:57:10.216Z",
+        "updatedAt": "2026-12-08T01:57:10.216Z"
+      }
+    ],
+    "animals": [
+      {
+        "id": "cmxe1txxd002elq1zv7wet05u",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-041",
+        "species": "cattle",
+        "breed": "Friesian",
+        "name": "Mwangaza",
+        "sex": "female",
+        "ageMonths": 48,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.263Z",
+        "metadata": {
+          "key": "animal-KE-NKR-041",
+          "species": "cattle",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.274Z",
+        "updatedAt": "2026-12-08T01:57:10.274Z"
+      },
+      {
+        "id": "cmxe1txxo002glq1zht3smubi",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-042",
+        "species": "cattle",
+        "breed": "Friesian",
+        "name": "Neema",
+        "sex": "female",
+        "ageMonths": 36,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.277Z",
+        "metadata": {
+          "key": "animal-KE-NKR-042",
+          "species": "cattle",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.285Z",
+        "updatedAt": "2026-12-08T01:57:10.285Z"
+      },
+      {
+        "id": "cmxe1txxy002ilq1znbxwzv9u",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-G17",
+        "species": "goat",
+        "breed": "Galla",
+        "name": "Kifaru",
+        "sex": "male",
+        "ageMonths": 24,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.286Z",
+        "metadata": {
+          "key": "animal-KE-NKR-G17",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.294Z",
+        "updatedAt": "2026-12-08T01:57:10.294Z"
+      },
+      {
+        "id": "cmxe1txy8002klq1z02fy2z8q",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-G18",
+        "species": "goat",
+        "breed": "Galla",
+        "name": "Zawadi",
+        "sex": "female",
+        "ageMonths": 20,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.295Z",
+        "metadata": {
+          "key": "animal-KE-NKR-G18",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.304Z",
+        "updatedAt": "2026-12-08T01:57:10.304Z"
+      },
+      {
+        "id": "cmxe1txyj002mlq1z227aze3p",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-G19",
+        "species": "goat",
+        "breed": "Galla",
+        "name": "Tumaini",
+        "sex": "female",
+        "ageMonths": 14,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.306Z",
+        "metadata": {
+          "key": "animal-KE-NKR-G19",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.315Z",
+        "updatedAt": "2026-12-08T01:57:10.315Z"
+      },
+      {
+        "id": "cmxe1txyt002olq1zh79a603a",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "tag": "KE-NKR-P201",
+        "species": "poultry",
+        "breed": "Kienyeji improved",
+        "name": "Poultry batch A",
+        "sex": "mixed",
+        "ageMonths": 4,
+        "healthStatus": "stable",
+        "lastVetVisit": "2026-11-17T01:57:10.316Z",
+        "metadata": {
+          "key": "animal-KE-NKR-P201",
+          "species": "poultry",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "real tenant record"
+        },
+        "createdAt": "2026-12-08T01:57:10.325Z",
+        "updatedAt": "2026-12-08T01:57:10.325Z"
+      }
+    ],
+    "herds": [
+      {
+        "id": "cmxe1txz3002qlq1zvfixwwdx",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Wanjiku cattle herd",
+        "species": "cattle",
+        "count": 6,
+        "pasture": "North paddock",
+        "healthStatus": "stable",
+        "metadata": {
+          "key": "herd-cattle",
+          "species": "cattle",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.336Z",
+        "updatedAt": "2026-12-08T01:57:10.336Z"
+      },
+      {
+        "id": "cmxe1txze002slq1zxnlwczvt",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Wanjiku goat herd",
+        "species": "goat",
+        "count": 12,
+        "pasture": "River-side browse",
+        "healthStatus": "watch",
+        "metadata": {
+          "key": "herd-goats",
+          "species": "goat",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.346Z",
+        "updatedAt": "2026-12-08T01:57:10.346Z"
+      },
+      {
+        "id": "cmxe1txzm002ulq1zr54tddf1",
+        "tenantId": "org_demo_ke",
+        "farmId": "cmxe1txvc0022lq1z5y2v5ek9",
+        "name": "Wanjiku poultry flock",
+        "species": "poultry",
+        "count": 120,
+        "pasture": "Poultry house and run",
+        "healthStatus": "stable",
+        "metadata": {
+          "key": "herd-poultry",
+          "species": "poultry",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.354Z",
+        "updatedAt": "2026-12-08T01:57:10.354Z"
+      }
+    ],
+    "alerts": [
+      {
+        "id": "cmxe1ty1x0038lq1zzc2pzat0",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "county": "Nakuru",
+        "country": "KE",
+        "kind": "water_shortage",
+        "alertType": "alert",
+        "severity": "warning",
+        "message": "Borehole and river levels are falling. Ration irrigation and prioritise drinking water for livestock and households.",
+        "source": "ClimatePulse / Nakuru County",
+        "actionUrl": null,
+        "issuedAt": "2026-12-07T01:57:10.428Z",
+        "expiresAt": "2026-12-21T01:57:10.428Z",
+        "acknowledgedAt": null,
+        "metadata": {
+          "key": "alert-water",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "county advisory"
+        },
+        "createdAt": "2026-12-08T01:57:10.438Z",
+        "updatedAt": "2026-12-08T01:57:10.438Z"
+      },
+      {
+        "id": "cmxe1ty1m0036lq1zgon3aqor",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "county": "Nakuru",
+        "country": "KE",
+        "kind": "heat_stress",
+        "alertType": "alert",
+        "severity": "emergency",
+        "message": "Heat stress alert for poultry and cattle: midday temperatures near 38 C. Move stock to shade, add water points and avoid midday transport.",
+        "source": "ClimatePulse / Nakuru County",
+        "actionUrl": null,
+        "issuedAt": "2026-12-07T01:57:10.417Z",
+        "expiresAt": "2026-12-21T01:57:10.417Z",
+        "acknowledgedAt": null,
+        "metadata": {
+          "key": "alert-heat",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "county advisory"
+        },
+        "createdAt": "2026-12-08T01:57:10.426Z",
+        "updatedAt": "2026-12-08T01:57:10.426Z"
+      },
+      {
+        "id": "cmxe1ty1a0034lq1z9x9zg78q",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "county": "Nakuru",
+        "country": "KE",
+        "kind": "drought",
+        "alertType": "alert",
+        "severity": "warning",
+        "message": "Nakuru dry spell: 21 days without effective rain. Maize is wilting and pasture is short. Harvest risks are high.",
+        "source": "ClimatePulse / Nakuru County",
+        "actionUrl": null,
+        "issuedAt": "2026-12-07T01:57:10.406Z",
+        "expiresAt": "2026-12-21T01:57:10.406Z",
+        "acknowledgedAt": null,
+        "metadata": {
+          "key": "alert-drought",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordType": "county advisory"
+        },
+        "createdAt": "2026-12-08T01:57:10.414Z",
+        "updatedAt": "2026-12-08T01:57:10.414Z"
+      },
+      {
+        "id": "alert_demo_planting",
+        "tenantId": "org_demo_ke",
+        "farmerId": null,
+        "county": "Nakuru",
+        "country": "KE",
+        "kind": "advisory",
+        "alertType": "advisory",
+        "severity": "info",
+        "message": "The planting window opens in two weeks. Prepare your fields now.",
+        "source": "ClimateShield",
+        "actionUrl": null,
+        "issuedAt": "2026-12-07T01:18:11.250Z",
+        "expiresAt": null,
+        "acknowledgedAt": null,
+        "metadata": null,
+        "createdAt": "2026-12-07T01:18:11.250Z",
+        "updatedAt": "2026-12-07T01:18:11.250Z"
+      },
+      {
+        "id": "alert_demo_drought",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "county": "Turkana",
+        "country": "KE",
+        "kind": "weather",
+        "alertType": "advisory",
+        "severity": "watch",
+        "message": "Rainfall is 40% below normal in Turkana. Irrigate early and protect seedlings.",
+        "source": "ClimatePulse",
+        "actionUrl": null,
+        "issuedAt": "2026-12-07T01:18:11.242Z",
+        "expiresAt": null,
+        "acknowledgedAt": null,
+        "metadata": null,
+        "createdAt": "2026-12-07T01:18:11.242Z",
+        "updatedAt": "2026-12-07T01:18:11.242Z"
+      }
+    ],
+    "cropPolicies": [
+      {
+        "id": "cmxe1ty2t003elq1zeoyjzfyk",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "crop": "Maize",
+        "sumInsured": 180000,
+        "premium": 4500,
+        "status": "active",
+        "metadata": {
+          "key": "crop-policy",
+          "peril": "drought, hail and flood",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.470Z",
+        "updatedAt": "2026-12-08T01:57:10.470Z"
+      }
+    ],
+    "livestockPolicies": [
+      {
+        "id": "cmxe1ty37003glq1zdcrjjyvu",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "species": "cattle",
+        "count": 6,
+        "sumInsured": 120000,
+        "premium": 3600,
+        "status": "active",
+        "metadata": {
+          "key": "livestock-policy",
+          "peril": "heat stress, disease and accident",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.484Z",
+        "updatedAt": "2026-12-08T01:57:10.484Z"
+      }
+    ],
+    "propertyPolicies": [
+      {
+        "id": "cmxe1ty3n003ilq1z9xq4cznl",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "asset": "Poultry house, feeders and water tanks",
+        "sumInsured": 90000,
+        "premium": 2400,
+        "status": "active",
+        "metadata": {
+          "key": "property-policy",
+          "peril": "storm, flood and fire",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.499Z",
+        "updatedAt": "2026-12-08T01:57:10.499Z"
+      }
+    ],
+    "policies": [
+      {
+        "id": "cmxe1ty2j003clq1z3vdbxhou",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "product": "Multi-peril bundle: maize, cattle and poultry house",
+        "premium": 10500,
+        "coverage": 390000,
+        "currency": "KES",
+        "status": "applied",
+        "season": "2026 short rains",
+        "metadata": {
+          "key": "policy-bundle-application",
+          "note": "Farmer application submitted through the platform.",
+          "scenario": "wanjiku-catastrophe-2026",
+          "submittedBy": "farmer"
+        },
+        "createdAt": "2026-12-08T01:57:10.459Z",
+        "updatedAt": "2026-12-08T01:57:10.459Z"
+      },
+      {
+        "id": "cmxe1ty29003alq1zqosqu4pc",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "product": "Multi-peril bundle: maize, cattle and poultry house",
+        "premium": 10500,
+        "coverage": 390000,
+        "currency": "KES",
+        "status": "active",
+        "season": "2026 short rains",
+        "metadata": {
+          "key": "policy-bundle-issued",
+          "note": "Recorded by the insurer demo role. Underwriting and pricing are the insurer's decision.",
+          "decision": "issued",
+          "scenario": "wanjiku-catastrophe-2026",
+          "underwriter": "Demo partner insurer (simulated)",
+          "applicationRef": "application-bundle"
+        },
+        "createdAt": "2026-12-08T01:57:10.449Z",
+        "updatedAt": "2026-12-08T01:57:10.449Z"
+      }
+    ],
+    "claims": [
+      {
+        "id": "cmxe1ty4v003qlq1zyuvglyyy",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 30000,
+        "currency": "KES",
+        "status": "approved",
+        "reason": "Storm damaged the poultry house roof and two water tanks. Repair quote assessed.",
+        "evidenceUrl": "scenario://evidence/poultry-house-quote-01",
+        "decidedAt": "2026-12-08T01:57:10.535Z",
+        "metadata": {
+          "key": "claim-poultry-approved",
+          "note": "Approved, awaiting simulated payout. No real settlement is connected.",
+          "stage": "approved",
+          "scenario": "wanjiku-catastrophe-2026",
+          "timeline": [
+            "submitted",
+            "under_review",
+            "approved"
+          ],
+          "settlement": "pending",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.544Z",
+        "updatedAt": "2026-12-08T01:57:10.544Z"
+      },
+      {
+        "id": "cmxe1ty4l003olq1zudgaxzfn",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 60000,
+        "currency": "KES",
+        "status": "paid",
+        "reason": "Six cattle died of heat stress and contaminated water during the dry spell. Veterinary and county records attached.",
+        "evidenceUrl": "scenario://evidence/cattle-postmortem-01",
+        "decidedAt": "2026-12-07T01:57:10.525Z",
+        "metadata": {
+          "key": "claim-cattle-paid",
+          "note": "Adjudication recorded by the insurer demo role. No real insurer ledger or bank settlement is connected.",
+          "stage": "paid",
+          "scenario": "wanjiku-catastrophe-2026",
+          "timeline": [
+            "submitted",
+            "under_review",
+            "approved",
+            "paid"
+          ],
+          "settlement": "simulated_no_ledger",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.534Z",
+        "updatedAt": "2026-12-08T01:57:10.534Z"
+      },
+      {
+        "id": "cmxe1ty4b003mlq1zmo6nwbgq",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 140000,
+        "currency": "KES",
+        "status": "paid",
+        "reason": "Hail and flash flood destroyed 1.8 ha of maize at tasselling. Field inspection and county alert cross-checked.",
+        "evidenceUrl": "scenario://evidence/maize-hail-survey-01",
+        "decidedAt": "2026-12-07T01:57:10.515Z",
+        "metadata": {
+          "key": "claim-maize-paid",
+          "note": "Adjudication recorded by the insurer demo role. No real insurer ledger or bank settlement is connected.",
+          "stage": "paid",
+          "scenario": "wanjiku-catastrophe-2026",
+          "timeline": [
+            "submitted",
+            "under_review",
+            "approved",
+            "paid"
+          ],
+          "settlement": "simulated_no_ledger",
+          "underwriter": "Demo partner insurer (simulated)"
+        },
+        "createdAt": "2026-12-08T01:57:10.523Z",
+        "updatedAt": "2026-12-08T01:57:10.523Z"
+      },
+      {
+        "id": "cmxe1ty40003klq1zx4jb0pqj",
+        "tenantId": "org_demo_ke",
+        "policyId": "cmxe1ty29003alq1zqosqu4pc",
+        "farmerId": "farmer_demo_wanjiku",
+        "amount": 18000,
+        "currency": "KES",
+        "status": "submitted",
+        "reason": "Waterlogging destroyed 0.4 ha of beans after the flash flood on the lower plot.",
+        "evidenceUrl": "scenario://evidence/beans-flood-photo-01",
+        "decidedAt": null,
+        "metadata": {
+          "key": "claim-beans-submitted",
+          "note": "Farmer-submitted claim; no decision recorded yet.",
+          "stage": "submitted",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.512Z",
+        "updatedAt": "2026-12-08T01:57:10.512Z"
+      }
+    ],
+    "wallets": [
+      {
+        "id": "wallet_demo_wanjiku",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "currency": "KES",
+        "balance": 162500,
+        "createdAt": "2026-12-07T01:18:11.200Z",
+        "updatedAt": "2026-12-08T01:57:10.584Z"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "cmxe1ty5z003ulq1zm2h6um77",
+        "tenantId": "org_demo_ke",
+        "walletId": "wallet_demo_wanjiku",
+        "amount": 55000,
+        "currency": "KES",
+        "kind": "debit",
+        "reference": "REPLANT-2026-001",
+        "status": "posted",
+        "metadata": {
+          "key": "txn-replant-inputs",
+          "note": "Recorded disbursement for recovery inputs. No real money moved.",
+          "purpose": "Certified maize seed, fodder seed and poultry house repair materials",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordedBy": "api",
+          "settlement": "not_connected"
+        },
+        "createdAt": "2026-12-08T01:57:10.584Z",
+        "updatedAt": "2026-12-08T01:57:10.584Z"
+      },
+      {
+        "id": "cmxe1ty5h003slq1zroypu5sc",
+        "tenantId": "org_demo_ke",
+        "walletId": "wallet_demo_wanjiku",
+        "amount": 200000,
+        "currency": "KES",
+        "kind": "credit",
+        "reference": "INS-PAYOUT-2026-001",
+        "status": "posted",
+        "metadata": {
+          "key": "txn-claim-payout",
+          "note": "Compensation posted to the recorded wallet as a demonstration. No real money moved.",
+          "claims": [
+            "claim-maize-paid",
+            "claim-cattle-paid"
+          ],
+          "source": "insurer claim settlement",
+          "scenario": "wanjiku-catastrophe-2026",
+          "recordedBy": "api",
+          "settlement": "simulated_no_ledger"
+        },
+        "createdAt": "2026-12-08T01:57:10.564Z",
+        "updatedAt": "2026-12-08T01:57:10.564Z"
+      }
+    ],
+    "listings": [
+      {
+        "id": "cmxe1ty80003ylq1zc786dgls",
+        "tenantId": "org_demo_ke",
+        "farmerId": "farmer_demo_wanjiku",
+        "commodity": "Beans (Rosecoco)",
+        "quantityKg": 900,
+        "pricePerKg": 130,
+        "currency": "KES",
+        "county": "Nakuru",
+        "status": "open",
+        "metadata": {
+          "key": "listing-beans",
+          "note": "Salvaged from the flood-affected lower plot.",
+          "grade": "Grade 1",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.656Z",
+        "updatedAt": "2026-12-08T01:57:10.656Z"
+      }
+    ],
+    "orders": [
+      {
+        "id": "cmxe1ty8d0040lq1zjz9fzv0s",
+        "tenantId": "org_demo_ke",
+        "listingId": "cmxe1ty80003ylq1zc786dgls",
+        "buyerName": "East Africa Processors",
+        "quantityKg": 900,
+        "pricePerKg": 130,
+        "currency": "KES",
+        "status": "accepted",
+        "metadata": {
+          "key": "order-beans",
+          "note": "Contracted buyer order recorded; transport arranged in ClimateLogistics.",
+          "terms": "Delivery within 14 days; Grade 1; payment on delivery.",
+          "scenario": "wanjiku-catastrophe-2026",
+          "settlement": "not_connected"
+        },
+        "createdAt": "2026-12-08T01:57:10.670Z",
+        "updatedAt": "2026-12-08T01:57:10.670Z"
+      }
+    ],
+    "waterRisks": [
+      {
+        "id": "cmxe1tybf004glq1zpj10m985",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "score": 82,
+        "severity": "high",
+        "summary": "Borehole yield down 31% and river flow below the seasonal minimum. Ration irrigation and protect drinking water.",
+        "metadata": {
+          "key": "water-risk",
+          "method": "rules-on-monitoring",
+          "scenario": "wanjiku-catastrophe-2026",
+          "validated": false
+        },
+        "createdAt": "2026-12-08T01:57:10.779Z",
+        "updatedAt": "2026-12-08T01:57:10.779Z"
+      }
+    ],
+    "carbonProjects": [
+      {
+        "id": "cmxe1tyds004slq1zpqc49sra",
+        "tenantId": "org_demo_ke",
+        "name": "Wanjiku agroforestry and soil carbon",
+        "county": "Nakuru",
+        "country": "KE",
+        "methodology": "AR-AMS0007",
+        "status": "verification",
+        "areaHa": 3.2,
+        "metadata": {
+          "key": "carbon-project",
+          "note": "Agroforestry, fodder and soil-carbon practices on the recovered farm.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:10.864Z",
+        "updatedAt": "2026-12-08T01:57:10.864Z"
+      }
+    ],
+    "credits": [
+      {
+        "id": "cmxe1tyix005llq1z9bb799p5",
+        "tenantId": "org_demo_ke",
+        "projectId": "cmxe1tyds004slq1zpqc49sra",
+        "vintage": 2026,
+        "tonnes": 18.5,
+        "status": "registered",
+        "priceUsd": 12,
+        "metadata": {
+          "note": "Registry details were entered by an authorized verifier. ClimateOS has not independently queried the registry.",
+          "tradable": true,
+          "registryId": "SIM-VCS-2026-WANJIKU-001",
+          "registryName": "Demo Voluntary Registry (simulated)",
+          "registryCheck": "manual_record_not_api_verified",
+          "registryStatus": "registered",
+          "registryRecordedAt": "2026-12-08T01:57:11.056Z",
+          "registryRecordedBy": "user_demo_verifier",
+          "verificationMethod": "tenant MRV records",
+          "verifiedMeasurementCount": 1
+        },
+        "createdAt": "2026-12-08T01:57:11.049Z",
+        "updatedAt": "2026-12-08T01:57:11.057Z"
+      }
+    ],
+    "cooperatives": [
+      {
+        "id": "cmxe1tylh005olq1zp6zyx1xr",
+        "tenantId": "org_demo_ke",
+        "name": "Nakuru Smallholder Cooperative",
+        "county": "Nakuru",
+        "members": 240,
+        "metadata": {
+          "key": "cooperative",
+          "note": "Farmer's cooperative; group buying and collective marketing.",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.141Z",
+        "updatedAt": "2026-12-08T01:57:11.141Z"
+      }
+    ],
+    "countyScores": [
+      {
+        "id": "cmxe1tynx0060lq1z77z9gsfh",
+        "tenantId": "org_demo_ke",
+        "county": "Nakuru",
+        "score": 68,
+        "metadata": {
+          "key": "county-climate-score",
+          "horizon": "2026 short rains",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.229Z",
+        "updatedAt": "2026-12-08T01:57:11.229Z"
+      }
+    ],
+    "emergencyPlans": [
+      {
+        "id": "cmxe1typ90066lq1zzccduj2s",
+        "tenantId": "org_demo_ke",
+        "title": "Nakuru drought and heat emergency response 2026",
+        "county": "Nakuru",
+        "status": "active",
+        "metadata": {
+          "key": "emergency-plan",
+          "actions": [
+            "water trucking",
+            "feed distribution",
+            "veterinary surge"
+          ],
+          "scenario": "wanjiku-catastrophe-2026",
+          "triggers": [
+            "21-day dry spell",
+            "heat stress above 38 C"
+          ]
+        },
+        "createdAt": "2026-12-08T01:57:11.277Z",
+        "updatedAt": "2026-12-08T01:57:11.277Z"
+      }
+    ],
+    "allocations": [
+      {
+        "id": "cmxe1typp0068lq1z3wv051mh",
+        "tenantId": "org_demo_ke",
+        "resource": "Water trucking (10,000 L trips)",
+        "quantity": 12,
+        "county": "Nakuru",
+        "status": "approved",
+        "metadata": {
+          "key": "alloc-water-trucking",
+          "unit": "trips",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.293Z",
+        "updatedAt": "2026-12-08T01:57:11.293Z"
+      },
+      {
+        "id": "cmxe1tyq2006alq1zmtolmqd1",
+        "tenantId": "org_demo_ke",
+        "resource": "Livestock feed",
+        "quantity": 8,
+        "county": "Nakuru",
+        "status": "approved",
+        "metadata": {
+          "key": "alloc-livestock-feed",
+          "unit": "tonnes",
+          "scenario": "wanjiku-catastrophe-2026"
+        },
+        "createdAt": "2026-12-08T01:57:11.306Z",
+        "updatedAt": "2026-12-08T01:57:11.306Z"
+      }
+    ]
+  },
+  "reused": [],
+  "apiCalls": [
+    {
+      "at": "2026-12-08T01:57:10.186Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/farmers",
+      "label": "load farmer profile",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.195Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/farms",
+      "label": "list farm Wanjiku Mixed Farm",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.203Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateshield/farms",
+      "label": "create farm Wanjiku Mixed Farm",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.211Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/fields",
+      "label": "list field North maize field",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.220Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateshield/fields",
+      "label": "create field North maize field",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.225Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/fields",
+      "label": "list field River-side bean plot",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.229Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateshield/fields",
+      "label": "create field River-side bean plot",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.233Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/fields",
+      "label": "list field Kitchen vegetable plot",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.238Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateshield/fields",
+      "label": "create field Kitchen vegetable plot",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.248Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/fields",
+      "label": "list field Poultry run and house",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.252Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateshield/fields",
+      "label": "create field Poultry run and house",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.258Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/fields",
+      "label": "list field Fodder and pasture strip",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.263Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateshield/fields",
+      "label": "create field Fodder and pasture strip",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.269Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "list animal KE-NKR-041",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.277Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/animals",
+      "label": "create animal KE-NKR-041",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.281Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "list animal KE-NKR-042",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.286Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/animals",
+      "label": "create animal KE-NKR-042",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.290Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "list animal KE-NKR-G17",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.295Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/animals",
+      "label": "create animal KE-NKR-G17",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.300Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "list animal KE-NKR-G18",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.306Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/animals",
+      "label": "create animal KE-NKR-G18",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.311Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "list animal KE-NKR-G19",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.316Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/animals",
+      "label": "create animal KE-NKR-G19",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.321Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "list animal KE-NKR-P201",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.326Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/animals",
+      "label": "create animal KE-NKR-P201",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.332Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/herds",
+      "label": "list herd Wanjiku cattle herd",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.339Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/herds",
+      "label": "create herd Wanjiku cattle herd",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.342Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/herds",
+      "label": "list herd Wanjiku goat herd",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.347Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/herds",
+      "label": "create herd Wanjiku goat herd",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.350Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/herds",
+      "label": "list herd Wanjiku poultry flock",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.355Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelivestock/herds",
+      "label": "create herd Wanjiku poultry flock",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.362Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climatepulse/observations",
+      "label": "list observation rainfall",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.370Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climatepulse/observations",
+      "label": "create observation rainfall",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.375Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climatepulse/observations",
+      "label": "list observation temperature",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.380Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climatepulse/observations",
+      "label": "create observation temperature",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.386Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climatepulse/observations",
+      "label": "list observation soil_moisture",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.391Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climatepulse/observations",
+      "label": "create observation soil_moisture",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.399Z",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/climatepulse/predictions",
+      "label": "list prediction drought stress",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.405Z",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/climatepulse/predictions",
+      "label": "create prediction drought stress",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.411Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climatepulse/alerts",
+      "label": "list alert drought",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.417Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climatepulse/alerts",
+      "label": "create alert drought",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.422Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climatepulse/alerts",
+      "label": "list alert heat_stress",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.427Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climatepulse/alerts",
+      "label": "create alert heat_stress",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.434Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climatepulse/alerts",
+      "label": "list alert water_shortage",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.439Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climatepulse/alerts",
+      "label": "create alert water_shortage",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.445Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climatefinance/policies",
+      "label": "list issued bundle policy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.451Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climatefinance/policies",
+      "label": "create issued bundle policy",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.455Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/policies",
+      "label": "list policy application",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.460Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatefinance/policies",
+      "label": "create policy application",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.466Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climateinsurance/crop-policies",
+      "label": "list crop policy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.473Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climateinsurance/crop-policies",
+      "label": "create crop policy",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.480Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climateinsurance/livestock-policies",
+      "label": "list livestock policy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.487Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climateinsurance/livestock-policies",
+      "label": "create livestock policy",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.495Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climateinsurance/property-policies",
+      "label": "list property policy",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.502Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climateinsurance/property-policies",
+      "label": "create property policy",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.508Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/claims",
+      "label": "list bean loss claim submitted",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.515Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatefinance/claims",
+      "label": "create bean loss claim submitted",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.519Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climatefinance/claims",
+      "label": "list maize loss claim paid",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.525Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climatefinance/claims",
+      "label": "create maize loss claim paid",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.530Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climatefinance/claims",
+      "label": "list cattle death claim paid",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.535Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climatefinance/claims",
+      "label": "create cattle death claim paid",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.540Z",
+      "actor": "insurer",
+      "method": "GET",
+      "path": "/climatefinance/claims",
+      "label": "list poultry house claim approved",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.545Z",
+      "actor": "insurer",
+      "method": "POST",
+      "path": "/climatefinance/claims",
+      "label": "create poultry house claim approved",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.551Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/wallets",
+      "label": "wallet before compensation",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.557Z",
+      "actor": "admin",
+      "method": "GET",
+      "path": "/climatefinance/transactions",
+      "label": "list claim compensation credit",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.573Z",
+      "actor": "admin",
+      "method": "POST",
+      "path": "/climatefinance/transactions",
+      "label": "create claim compensation credit",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.578Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/transactions",
+      "label": "list replanting input debit",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.585Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatefinance/transactions",
+      "label": "create replanting input debit",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.590Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/wallets",
+      "label": "wallet after compensation",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.622Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/loans",
+      "label": "list recovery loan",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.629Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatefinance/loans",
+      "label": "create recovery loan",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.645Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/credit-score",
+      "label": "credit score",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.652Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatemarket/listings",
+      "label": "list beans listing",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.659Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatemarket/listings",
+      "label": "create beans listing",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.666Z",
+      "actor": "agribusiness",
+      "method": "GET",
+      "path": "/climatemarket/orders",
+      "label": "list beans buyer order",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.672Z",
+      "actor": "agribusiness",
+      "method": "POST",
+      "path": "/climatemarket/orders",
+      "label": "create beans buyer order",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.678Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/truck-bookings",
+      "label": "list truck booking",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.684Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/truck-bookings",
+      "label": "create truck booking",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.691Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/warehouse-bookings",
+      "label": "list warehouse booking",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.698Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/warehouse-bookings",
+      "label": "create warehouse booking",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.705Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/inventory",
+      "label": "list inventory record",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.712Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/inventory",
+      "label": "create inventory record",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.718Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/cold-storage-bookings",
+      "label": "list cold storage booking",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.725Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/cold-storage-bookings",
+      "label": "create cold storage booking",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.731Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/temperature-records",
+      "label": "list cold room temperature",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.737Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/temperature-records",
+      "label": "create cold room temperature",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.745Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/delivery-schedules",
+      "label": "list delivery schedule",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.752Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/delivery-schedules",
+      "label": "create delivery schedule",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.759Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelogistics/delivery-tracking",
+      "label": "list delivery tracking",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.768Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatelogistics/delivery-tracking",
+      "label": "create delivery tracking",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.775Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/risk-analyses",
+      "label": "list water risk analysis",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.781Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatewater/risk-analyses",
+      "label": "create water risk analysis",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.788Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/irrigation",
+      "label": "list irrigation record",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.795Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatewater/irrigation",
+      "label": "create irrigation record",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.801Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/borehole-monitoring",
+      "label": "list borehole monitoring",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.809Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatewater/borehole-monitoring",
+      "label": "create borehole monitoring",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.816Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/allocations",
+      "label": "list water allocation",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.823Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatewater/allocations",
+      "label": "create water allocation",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.831Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/shortage-predictions",
+      "label": "list water shortage prediction",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.838Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatewater/shortage-predictions",
+      "label": "create water shortage prediction",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.847Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/demand-forecasts",
+      "label": "list water demand forecast",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.854Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatewater/demand-forecasts",
+      "label": "create water demand forecast",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.860Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/projects",
+      "label": "list carbon project",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.867Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/projects",
+      "label": "create carbon project",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.875Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 1",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.882Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 1",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.889Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 2",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.894Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 2",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.901Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 3",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.909Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 3",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.916Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 4",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.922Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 4",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.927Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 5",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.933Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 5",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.939Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 6",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.945Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 6",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.951Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 7",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.956Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 7",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.961Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 8",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.967Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 8",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.973Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 9",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.979Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 9",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.985Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 10",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.990Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 10",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:10.996Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 11",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.001Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 11",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.008Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/trees",
+      "label": "list tree 12",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.013Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/trees",
+      "label": "create tree 12",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.019Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/measurements",
+      "label": "list carbon measurement",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.026Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/measurements",
+      "label": "create carbon measurement",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.035Z",
+      "actor": "verifier",
+      "method": "POST",
+      "path": "/climatecarbon/measurements/cmxe1tyi7005ilq1zve7c9cw3/verify",
+      "label": "verify measurement",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.042Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/credits",
+      "label": "list carbon credit",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.051Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecarbon/credits",
+      "label": "create carbon credit",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.059Z",
+      "actor": "verifier",
+      "method": "POST",
+      "path": "/climatecarbon/credits/cmxe1tyix005llq1z9bb799p5/register",
+      "label": "register credit",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.127Z",
+      "actor": "verifier",
+      "method": "GET",
+      "path": "/climatecarbon/verification-summary",
+      "label": "verification summary",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.137Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/cooperatives",
+      "label": "list cooperative",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.147Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecommunity/cooperatives",
+      "label": "create cooperative",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.153Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/courses",
+      "label": "list course",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.160Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecommunity/courses",
+      "label": "create course",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.166Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/enrollments",
+      "label": "list enrollment",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.175Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecommunity/enrollments",
+      "label": "create enrollment",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.183Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/discussions",
+      "label": "list discussion",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.191Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecommunity/discussions",
+      "label": "create discussion",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.197Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/group-insurance",
+      "label": "list group insurance",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.204Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecommunity/group-insurance",
+      "label": "create group insurance",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.210Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/group-financing",
+      "label": "list group financing",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.217Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climatecommunity/group-financing",
+      "label": "create group financing",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.225Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/county/climate-score",
+      "label": "list county climate score",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.232Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/county/climate-score",
+      "label": "create county climate score",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.243Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/county/food-security",
+      "label": "list county food security score",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.250Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/county/food-security",
+      "label": "create county food security score",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.259Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/county/resilience-score",
+      "label": "list county resilience score",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.265Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/county/resilience-score",
+      "label": "create county resilience score",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.273Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/emergency-plans",
+      "label": "list emergency plan",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.281Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/emergency-plans",
+      "label": "create emergency plan",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.289Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/resource-allocations",
+      "label": "list allocation Water trucking (10,000 L trips)",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.298Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/resource-allocations",
+      "label": "create allocation Water trucking (10,000 L trips)",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.302Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/resource-allocations",
+      "label": "list allocation Livestock feed",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.307Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/resource-allocations",
+      "label": "create allocation Livestock feed",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.314Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/humanitarian-targets",
+      "label": "list humanitarian target",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.321Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/humanitarian-targets",
+      "label": "create humanitarian target",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.329Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/economic-impact-forecasts",
+      "label": "list economic impact forecast",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.335Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/economic-impact-forecasts",
+      "label": "create economic impact forecast",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.342Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/adaptation-plans",
+      "label": "list adaptation plan",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.350Z",
+      "actor": "county",
+      "method": "POST",
+      "path": "/climategov/adaptation-plans",
+      "label": "create adaptation plan",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.353Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateai/models",
+      "label": "list AI models",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.831Z",
+      "actor": "farmer",
+      "method": "POST",
+      "path": "/climateai/predict/drought-stress-screening",
+      "label": "AI advisory prediction",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.836Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/farms",
+      "label": "collect /climateshield/farms",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.841Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateshield/fields",
+      "label": "collect /climateshield/fields",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.846Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/animals",
+      "label": "collect /climatelivestock/animals",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.850Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatelivestock/herds",
+      "label": "collect /climatelivestock/herds",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.854Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatepulse/alerts",
+      "label": "collect /climatepulse/alerts",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.858Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateinsurance/crop-policies",
+      "label": "collect /climateinsurance/crop-policies",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.862Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateinsurance/livestock-policies",
+      "label": "collect /climateinsurance/livestock-policies",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.866Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climateinsurance/property-policies",
+      "label": "collect /climateinsurance/property-policies",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.870Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/policies",
+      "label": "collect /climatefinance/policies",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.875Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/claims",
+      "label": "collect /climatefinance/claims",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.878Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/wallets",
+      "label": "final wallets",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.883Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatefinance/transactions",
+      "label": "collect /climatefinance/transactions",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.890Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatemarket/listings",
+      "label": "collect /climatemarket/listings",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.897Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatemarket/orders",
+      "label": "collect /climatemarket/orders",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.902Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatewater/risk-analyses",
+      "label": "collect /climatewater/risk-analyses",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.911Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/projects",
+      "label": "collect /climatecarbon/projects",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.917Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecarbon/credits",
+      "label": "collect /climatecarbon/credits",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.921Z",
+      "actor": "farmer",
+      "method": "GET",
+      "path": "/climatecommunity/cooperatives",
+      "label": "collect /climatecommunity/cooperatives",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.928Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/county/climate-score",
+      "label": "collect /climategov/county/climate-score",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.934Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/emergency-plans",
+      "label": "collect /climategov/emergency-plans",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "at": "2026-12-08T01:57:11.941Z",
+      "actor": "county",
+      "method": "GET",
+      "path": "/climategov/resource-allocations",
+      "label": "collect /climategov/resource-allocations",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "totals": {
+    "apiCalls": 188,
+    "timelineSteps": 15,
+    "recordsCreated": 82,
+    "claimsPaid": 2,
+    "compensationKes": 200000
+  },
+  "aiAnswer": "For maize in Nakuru: Soil moisture is low at 9%. Irrigate early in the morning and mulch to keep the soil cool. On your question \"Given the drought and heat alerts, what should Wanjiku do this week to protect maize, cattle and poultry?\": keep monitoring the forecast and act before the next rain."
+}

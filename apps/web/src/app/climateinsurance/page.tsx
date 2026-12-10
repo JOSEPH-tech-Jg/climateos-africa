@@ -153,6 +153,12 @@ export default function ClimateInsurancePage() {
                     </tbody>
                   </table>
                 </div>
+                <Link
+                  href="/climatefinance/claims"
+                  className="mt-3 inline-flex min-h-[40px] items-center text-xs font-semibold text-[#FFE2A8] underline hover:text-white"
+                >
+                  Open live claim records
+                </Link>
               </CardContent>
             </Card>
             <Card>

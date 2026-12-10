@@ -24,6 +24,7 @@ const MODULE_NAV: Record<string, Array<{ href: string; label: string }>> = {
     { href: "/climatefinance", label: "Overview" },
     { href: "/climatefinance/loans", label: "Loans" },
     { href: "/climatefinance/insurance", label: "Insurance" },
+    { href: "/climatefinance/claims", label: "Claims" },
     { href: "/climatefinance/credit-score", label: "Credit score" },
     { href: "/climatefinance/wallet", label: "Wallet" },
     { href: "/climatefinance/transactions", label: "Transactions" },
